@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>THE MERRY TIMES — Pasko sa Shu-Te 2026 | Liwanag ng Pasko</title>
+<title>THE MERRY TIMES — Pasko sa Shu-Te 2026 | DSLR Booth &amp; Print Station</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
@@ -15,13 +15,14 @@
     --ink-muted: #4A453F;
     --crimson: #9E2A2B;
     --crimson-dark: #751C1D;
-    --ui-bg: #151311;
-    --ui-panel: #211E1B;
-    --ui-panel-2: #2B2723;
+    --ui-bg: #12100E;
+    --ui-panel: #1E1B18;
+    --ui-panel-2: #282420;
     --ui-border: rgba(246, 239, 224, 0.14);
     --ui-text: #F6EFE0;
     --ui-muted: #B8AEA0;
     --gold: #D4A853;
+    --green: #3D8B5E;
     --a4-w: 794px;
     --a4-h: 1123px;
   }
@@ -34,30 +35,30 @@
 
   body {
     font-family: 'Libre Baskerville', Georgia, serif;
-    background: radial-gradient(circle at top, #27221E 0%, var(--ui-bg) 70%);
+    background: radial-gradient(circle at top, #241F1B 0%, var(--ui-bg) 72%);
     color: var(--ui-text);
     min-height: 100vh;
     line-height: 1.5;
   }
 
   .app-shell {
-    max-width: 1560px;
+    max-width: 1620px;
     margin: 0 auto;
-    padding: 16px 20px 44px;
+    padding: 14px 18px 40px;
   }
 
-  /* Top Header */
+  /* Top Mode & Status Bar */
   .top-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 14px;
-    padding: 14px 20px;
+    gap: 12px;
+    padding: 12px 18px;
     background: var(--ui-panel);
     border: 1px solid var(--ui-border);
     border-radius: 12px;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
   }
 
   .brand-lockup {
@@ -67,29 +68,62 @@
   }
 
   .brand-star {
-    width: 40px;
-    height: 40px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    background: rgba(158, 42, 43, 0.22);
+    background: rgba(158, 42, 43, 0.25);
     border: 1px solid rgba(212, 168, 83, 0.5);
     display: grid;
     place-items: center;
     color: var(--gold);
-    font-size: 19px;
+    font-size: 18px;
     flex-shrink: 0;
   }
 
   .brand-title {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 1.22rem;
+    font-size: 1.15rem;
     font-weight: 900;
     letter-spacing: 0.04em;
     color: var(--paper);
   }
 
   .brand-sub {
-    font-size: 0.76rem;
+    font-size: 0.72rem;
     color: var(--ui-muted);
+  }
+
+  .mode-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: #141210;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid var(--ui-border);
+  }
+
+  .mode-btn {
+    padding: 7px 13px;
+    border-radius: 7px;
+    border: none;
+    background: transparent;
+    color: var(--ui-muted);
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .mode-btn:hover {
+    color: var(--paper);
+  }
+
+  .mode-btn.active {
+    background: var(--crimson);
+    color: #FFFDF9;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.35);
   }
 
   .top-actions {
@@ -106,14 +140,14 @@
     background: #141210;
     border: 1px solid rgba(212, 168, 83, 0.45);
     border-radius: 8px;
-    padding: 5px 10px;
-    font-size: 0.76rem;
+    padding: 6px 10px;
+    font-size: 0.75rem;
     color: var(--gold);
     font-weight: 700;
   }
 
   .claim-pill input {
-    width: 58px;
+    width: 54px;
     background: transparent;
     border: none;
     border-bottom: 1px solid var(--gold);
@@ -128,28 +162,247 @@
     outline: none;
   }
 
-  /* 3-Column Booth Workstation */
-  .workstation {
+  .btn {
+    padding: 8px 13px;
+    border-radius: 8px;
+    border: 1px solid var(--ui-border);
+    background: var(--ui-panel-2);
+    color: var(--paper);
+    font-family: inherit;
+    font-size: 0.76rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn:hover {
+    border-color: var(--gold);
+  }
+
+  .btn-primary {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    color: #FFFDF9;
+    font-weight: 700;
+  }
+
+  .btn-primary:hover {
+    background: var(--crimson-dark);
+    border-color: var(--gold);
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #191510;
+    font-weight: 700;
+  }
+
+  .btn-gold:hover {
+    filter: brightness(1.06);
+  }
+
+  .btn-green {
+    background: var(--green);
+    border-color: var(--green);
+    color: #FFFDF9;
+    font-weight: 700;
+  }
+
+  /* =========================================================
+     VIEW 1: TV MONITOR / DSLR BOOTH STAGE
+     ========================================================= */
+  .tv-stage {
     display: grid;
-    grid-template-columns: 340px minmax(420px, 1fr) 360px;
+    grid-template-columns: 1fr 370px;
     gap: 18px;
-    align-items: start;
+    align-items: stretch;
   }
 
-  @media (max-width: 1280px) {
-    .workstation {
-      grid-template-columns: 1fr 1fr;
-    }
-    .preview-col {
-      grid-column: 1 / -1;
-      order: 3;
-    }
-  }
-
-  @media (max-width: 780px) {
-    .workstation {
+  @media (max-width: 1120px) {
+    .tv-stage {
       grid-template-columns: 1fr;
     }
+  }
+
+  .tv-monitor-frame {
+    background: #0D0C0B;
+    border: 2px solid rgba(212, 168, 83, 0.35);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    min-height: 680px;
+  }
+
+  .tv-hud-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .dslr-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    font-size: 0.76rem;
+    color: var(--paper);
+  }
+
+  .status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #888;
+  }
+
+  .status-dot.live {
+    background: #38C172;
+    box-shadow: 0 0 10px #38C172;
+  }
+
+  .tv-live-box {
+    flex: 1;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #070606;
+    border: 1px solid rgba(246, 239, 224, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+  }
+
+  video.tv-video {
+    width: 100%;
+    height: 100%;
+    max-height: 72vh;
+    object-fit: cover;
+    display: block;
+  }
+
+  video.tv-video.mirrored {
+    transform: scaleX(-1);
+  }
+
+  .tv-placeholder {
+    text-align: center;
+    padding: 28px;
+    max-width: 540px;
+    color: var(--ui-muted);
+  }
+
+  .tv-placeholder h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.5rem;
+    color: var(--paper);
+    margin-bottom: 8px;
+  }
+
+  .tv-placeholder p {
+    font-size: 0.85rem;
+    margin-bottom: 14px;
+  }
+
+  /* Huge TV Overlay Banner for Guests */
+  .tv-guest-banner {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    background: rgba(18, 16, 14, 0.82);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(212, 168, 83, 0.45);
+    z-index: 4;
+  }
+
+  .tv-guest-banner .now-posing {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .tv-guest-banner .pose-sub {
+    font-size: 0.76rem;
+    color: var(--paper);
+  }
+
+  .countdown-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(12, 10, 9, 0.52);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 6;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .countdown-overlay.show {
+    display: flex;
+  }
+
+  .countdown-num {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 6.5rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--gold);
+    text-shadow: 0 6px 28px rgba(0, 0, 0, 0.9);
+  }
+
+  .countdown-label {
+    font-size: 1.1rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #FFFDF8;
+    margin-top: 8px;
+    font-weight: 700;
+  }
+
+  .flash-overlay {
+    position: absolute;
+    inset: 0;
+    background: #FFFDF7;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 7;
+  }
+
+  .flash-overlay.pop {
+    opacity: 0.96;
+    transition: none;
+  }
+
+  .tv-hud-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
   }
 
   .panel-card {
@@ -170,7 +423,7 @@
 
   .panel-heading {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     font-weight: 700;
     color: var(--paper);
     margin-bottom: 12px;
@@ -213,7 +466,7 @@
   }
 
   .textarea-ctrl {
-    min-height: 70px;
+    min-height: 68px;
     resize: vertical;
   }
 
@@ -224,120 +477,11 @@
     margin-bottom: 10px;
   }
 
-  .btn {
-    padding: 9px 12px;
-    border-radius: 8px;
-    border: 1px solid var(--ui-border);
-    background: var(--ui-panel-2);
-    color: var(--paper);
-    font-family: inherit;
-    font-size: 0.78rem;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-  }
-
-  .btn:hover {
-    border-color: var(--gold);
-  }
-
-  .btn-primary {
-    background: var(--crimson);
-    border-color: var(--crimson);
-    color: #FFFDF9;
-    font-weight: 700;
-  }
-
-  .btn-primary:hover {
-    background: var(--crimson-dark);
-    border-color: var(--gold);
-  }
-
-  .btn-gold {
-    background: var(--gold);
-    border-color: var(--gold);
-    color: #191510;
-    font-weight: 700;
-  }
-
-  .btn-gold:hover {
-    filter: brightness(1.06);
-  }
-
-  /* Camera & Slots */
-  .camera-box {
-    background: #110F0D;
-    border: 1px solid var(--ui-border);
-    border-radius: 10px;
-    overflow: hidden;
-    position: relative;
-    margin-bottom: 10px;
-    aspect-ratio: 4 / 3;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  video.cam-video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  video.cam-video.mirrored {
-    transform: scaleX(-1);
-  }
-
-  .cam-placeholder {
-    text-align: center;
-    padding: 16px;
-    color: var(--ui-muted);
-    font-size: 0.78rem;
-  }
-
-  .countdown-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(15, 13, 11, 0.6);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 4rem;
-    font-weight: 900;
-    color: var(--gold);
-    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
-    z-index: 5;
-  }
-
-  .countdown-overlay.show {
-    display: flex;
-  }
-
-  .flash-overlay {
-    position: absolute;
-    inset: 0;
-    background: #FFFDF7;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s ease;
-    z-index: 6;
-  }
-
-  .flash-overlay.pop {
-    opacity: 0.95;
-    transition: none;
-  }
-
   .slot-strip {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
 
   .slot-card {
@@ -369,7 +513,36 @@
     color: var(--ui-muted);
   }
 
-  /* 4 Layout Selector Cards */
+  .dslr-guide-box {
+    background: #141210;
+    border: 1px solid rgba(212, 168, 83, 0.3);
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 0.74rem;
+    color: var(--ui-muted);
+    margin-bottom: 12px;
+  }
+
+  .dslr-guide-box strong {
+    color: var(--gold);
+  }
+
+  /* =========================================================
+     VIEW 2: BACK-STATION PRINT DESK (2-COLUMN: PREVIEW + EDITOR)
+     ========================================================= */
+  .print-desk {
+    display: grid;
+    grid-template-columns: minmax(440px, 1fr) 390px;
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 1120px) {
+    .print-desk {
+      grid-template-columns: 1fr;
+    }
+  }
+
   .layout-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -420,7 +593,6 @@
     line-height: 1.32;
   }
 
-  /* Category Pills */
   .category-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -460,7 +632,7 @@
     border-radius: 8px;
     background: #141210;
     border: 1px solid var(--ui-border);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     font-size: 0.76rem;
   }
 
@@ -471,7 +643,6 @@
     cursor: pointer;
   }
 
-  /* Preview Stage */
   .preview-col {
     display: flex;
     flex-direction: column;
@@ -638,7 +809,6 @@
     color: var(--ink-muted);
   }
 
-  /* Custom Guest Spotlight Strip */
   .guest-spotlight-bar {
     border: 1px solid var(--ink);
     background: rgba(237, 226, 204, 0.6);
@@ -666,9 +836,7 @@
     color: var(--ink);
   }
 
-  /* =========================================================
-     LAYOUT 1: CLASSIC FRONT PAGE
-     ========================================================= */
+  /* Layout 1: Classic Front Page */
   .frontpage-grid {
     display: grid;
     grid-template-columns: 162px 1fr 162px;
@@ -816,9 +984,7 @@
     margin-top: 2px;
   }
 
-  /* =========================================================
-     LAYOUT 2: 3-PHOTO STRIP CHRONICLE (anddsnap Style)
-     ========================================================= */
+  /* Layout 2: 3-Photo Strip Chronicle */
   .strip-chronicle-grid {
     display: grid;
     grid-template-columns: 235px 1fr;
@@ -920,9 +1086,7 @@
     text-align: left;
   }
 
-  /* =========================================================
-     LAYOUT 3: THE FULL BROADSHEET EDITION
-     ========================================================= */
+  /* Layout 3: Full Broadsheet Edition */
   .full-top-grid {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
@@ -1083,9 +1247,7 @@
     line-height: 1.36;
   }
 
-  /* =========================================================
-     LAYOUT 4: FESTIVE MAGAZINE / TABLOID COVER
-     ========================================================= */
+  /* Layout 4: Festive Magazine / Tabloid Cover */
   .mag-cover-wrap {
     position: relative;
     border: 2.5px solid var(--ink);
@@ -1224,10 +1386,10 @@
       margin: 0 !important;
       padding: 0 !important;
     }
-    .top-bar, .left-col, .right-col, .preview-toolbar {
+    .top-bar, .tv-stage, .editor-col, .preview-toolbar {
       display: none !important;
     }
-    .app-shell, .workstation, .preview-col, .sheet-viewport {
+    .app-shell, .print-desk, .preview-col, .sheet-viewport {
       display: block !important;
       width: 100% !important;
       max-width: none !important;
@@ -1250,94 +1412,172 @@
 </head>
 <body>
 <div class="app-shell">
+  <!-- TOP NAVIGATION & STATION MODE SWITCHER -->
   <header class="top-bar">
     <div class="brand-lockup">
       <div class="brand-star">✦</div>
       <div>
-        <div class="brand-title">THE MERRY TIMES — Back-Station &amp; Booth Studio</div>
-        <div class="brand-sub">Pasko sa Shu-Te 2026 • Liwanag ng Pasko • Dec 24, 2026 (16:00–21:30) • Admin Bldg. B2 Outdoor Plaza</div>
+        <div class="brand-title">THE MERRY TIMES — Pasko sa Shu-Te 2026</div>
+        <div class="brand-sub">Liwanag ng Pasko • Dec 24, 2026 (16:00–21:30) • Admin Bldg. B2 Outdoor Plaza</div>
       </div>
     </div>
+
+    <!-- Switch between TV Monitor DSLR Booth and Back-Laptop Print Desk -->
+    <div class="mode-switcher" role="tablist">
+      <button type="button" class="mode-btn active" id="tabTvMode">1. TV Monitor &amp; DSLR Booth</button>
+      <button type="button" class="mode-btn" id="tabPrintMode">2. Print Laptop &amp; Layouts</button>
+    </div>
+
     <div class="top-actions">
       <label class="claim-pill" title="Edition / Claim Ticket Number">
         CLAIM #
         <input type="text" id="claimNumInput" value="001" maxlength="8" />
       </label>
       <button type="button" class="btn" id="btnNextGuest">Next Guest (+1)</button>
-      <button type="button" class="btn btn-primary" id="btnDownloadPng">Save High-Res PNG</button>
       <button type="button" class="btn btn-gold" id="btnTopPrint">Print A4</button>
     </div>
   </header>
 
-  <main class="workstation">
-    <!-- COLUMN 1: CAMERA / DSLR / PHOTO SLOTS -->
-    <section class="panel-card left-col">
-      <div class="panel-kicker">Station 1 • Capture &amp; Photos</div>
-      <h2 class="panel-heading">Camera, DSLR &amp; Photo Slots</h2>
-
-      <div class="field-group">
-        <label class="field-label" for="cameraSelect">Webcam / DSLR Video Input</label>
-        <select id="cameraSelect" class="select-ctrl">
-          <option value="">Default Camera / Select Device</option>
-        </select>
+  <!-- =========================================================
+       STATION 1: TV MONITOR & DSLR CAMERA VIEW
+       (Cast or extend this screen to your TV monitor!)
+       ========================================================= -->
+  <section class="tv-stage" id="tvStageView">
+    <div class="tv-monitor-frame">
+      <div class="tv-hud-top">
+        <div class="dslr-status">
+          <span class="status-dot" id="dslrStatusDot"></span>
+          <span id="dslrStatusText">DSLR / Camera Standby</span>
+        </div>
+        <div class="btn-row" style="margin-bottom:0;">
+          <button type="button" class="btn btn-green" id="btnConnectDslr">Connect DSLR / Webcam</button>
+          <button type="button" class="btn btn-gold" id="btnTvSingleSnap">3-2-1 Snap (1 Shot)</button>
+          <button type="button" class="btn btn-primary" id="btnTvBurst3">3-Pose Burst (Strip)</button>
+          <button type="button" class="btn" id="btnTvFullscreen">Full-Screen TV</button>
+        </div>
       </div>
 
-      <div class="camera-box">
-        <video id="camVideo" class="cam-video mirrored" autoplay playsinline muted></video>
-        <div class="cam-placeholder" id="camPlaceholder">
-          Click <strong>Start Camera</strong> for webcam/DSLR live view, <strong>Watch DSLR Folder</strong> for tethered shots, or <strong>Upload Photo(s)</strong>.
+      <div class="tv-live-box" id="tvLiveBox">
+        <div class="tv-guest-banner">
+          <div>
+            <div class="now-posing" id="tvNowPosing">NOW POSING: Maria Santos &amp; Barkada</div>
+            <div class="pose-sub" id="tvLayoutBadge">Selected Template: Layout 1 — Classic Front Page • Claim #001</div>
+          </div>
+          <div style="text-align:right; font-size:0.74rem; color:var(--gold); font-weight:700;">
+            LIWANAG NG PASKO 2026<br />
+            <span style="color:var(--paper); font-weight:400;">Look at the DSLR Lens!</span>
+          </div>
         </div>
-        <div class="countdown-overlay" id="countdownOverlay">3</div>
+
+        <video id="camVideo" class="tv-video mirrored" autoplay playsinline muted></video>
+
+        <div class="tv-placeholder" id="camPlaceholder">
+          <h3>Ready for Your Plugged-In DSLR Camera</h3>
+          <p>
+            Plug your DSLR into this laptop via <strong>USB (EOS Webcam Utility / Nikon Webcam / Imaging Edge)</strong> or an <strong>HDMI Capture Card</strong>, then click <strong>Connect DSLR / Webcam</strong> above.<br /><br />
+            Prefer shooting with your DSLR shutter button directly? Click <strong>Watch Tethered DSLR Folder</strong> on the right to auto-import full-resolution RAW/JPEG shots!
+          </p>
+          <button type="button" class="btn btn-gold" id="btnPlaceholderStart">Connect DSLR / Camera Now</button>
+        </div>
+
+        <div class="countdown-overlay" id="countdownOverlay">
+          <div class="countdown-num" id="countdownNum">3</div>
+          <div class="countdown-label" id="countdownLabel">POSE 1 OF 3 • SMILE!</div>
+        </div>
+
         <div class="flash-overlay" id="flashOverlay"></div>
       </div>
 
+      <div class="tv-hud-bottom">
+        <div style="font-size:0.76rem; color:var(--ui-muted);">
+          Tip: Drag or cast this browser tab to your <strong>TV Monitor</strong> so guests see themselves big &amp; clear!
+        </div>
+        <div class="btn-row" style="margin-bottom:0;">
+          <button type="button" class="btn" id="btnMirrorToggle">Mirror TV View: ON</button>
+          <button type="button" class="btn btn-primary" id="btnGoToPrintStation">Send Shots to Print Desk →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right-side DSLR & Transfer Controls -->
+    <aside class="panel-card">
+      <div class="panel-kicker">DSLR &amp; File Transfer</div>
+      <h2 class="panel-heading">Camera Source &amp; Captured Shots</h2>
+
+      <div class="dslr-guide-box">
+        <strong>2 Ways to Use Your DSLR:</strong><br />
+        1. <strong>Live TV Feed:</strong> Plug DSLR via USB Webcam Utility or HDMI Capture Card and pick it below.<br />
+        2. <strong>Tethered Full-Res:</strong> Shoot with EOS Utility / Lightroom into a laptop folder &amp; click <strong>Watch DSLR Folder</strong>.
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="cameraSelect">Select Plugged-In DSLR / Camera</label>
+        <select id="cameraSelect" class="select-ctrl">
+          <option value="">Click Connect DSLR / Refresh Devices</option>
+        </select>
+      </div>
+
       <div class="btn-row">
-        <button type="button" class="btn" id="btnStartCam">Start Camera</button>
-        <button type="button" class="btn btn-gold" id="btnSnapCountdown">3-2-1 Snap</button>
-        <button type="button" class="btn" id="btnMirrorToggle">Mirror: ON</button>
+        <button type="button" class="btn" id="btnRefreshDevices">Refresh Cameras</button>
+        <button type="button" class="btn" id="btnWatchFolder">Watch DSLR Folder</button>
       </div>
 
       <div class="btn-row">
         <label class="btn" style="cursor:pointer;">
-          Upload Photo(s)
+          Import DSLR Files
           <input type="file" id="fileInput" accept="image/*" multiple hidden />
         </label>
-        <button type="button" class="btn" id="btnWatchFolder">Watch DSLR Folder</button>
-        <button type="button" class="btn" id="btnDemoPhotos">Reset Sample</button>
+        <button type="button" class="btn" id="btnDemoPhotos">Sample Photos</button>
       </div>
 
-      <div class="field-label">Photo Slots <span class="field-hint">(Click slot to target next shot)</span></div>
+      <div class="field-label">Captured Shots <span class="field-hint">(Click slot to retake/replace)</span></div>
       <div class="slot-strip">
         <div class="slot-card active-slot" data-slot="0" id="slotCard0">
-          <img id="slotThumb0" class="slot-thumb" alt="Slot 1" />
-          <div class="slot-label">Photo 1 (Hero)</div>
+          <img id="slotThumb0" class="slot-thumb" alt="Shot 1" />
+          <div class="slot-label">Shot 1 (Hero)</div>
         </div>
         <div class="slot-card" data-slot="1" id="slotCard1">
-          <img id="slotThumb1" class="slot-thumb" alt="Slot 2" />
-          <div class="slot-label">Photo 2</div>
+          <img id="slotThumb1" class="slot-thumb" alt="Shot 2" />
+          <div class="slot-label">Shot 2</div>
         </div>
         <div class="slot-card" data-slot="2" id="slotCard2">
-          <img id="slotThumb2" class="slot-thumb" alt="Slot 3" />
-          <div class="slot-label">Photo 3</div>
+          <img id="slotThumb2" class="slot-thumb" alt="Shot 3" />
+          <div class="slot-label">Shot 3</div>
         </div>
       </div>
 
-      <div class="field-group" style="margin-top:10px;">
-        <label class="field-label" for="inkToneSelect">Print Ink &amp; Photo Filter</label>
-        <select id="inkToneSelect" class="select-ctrl">
-          <option value="newsprint-bw">Vintage Newsprint B&amp;W</option>
-          <option value="newsprint-warm">Warm Editorial Sepia / Color</option>
-        </select>
+      <div class="field-group">
+        <label class="field-label" for="tvQuickNames">Guest Name(s) on TV Banner</label>
+        <input type="text" id="tvQuickNames" class="input-ctrl" placeholder="e.g., Maria Santos &amp; Barkada" />
       </div>
-    </section>
 
-    <!-- COLUMN 2: LIVE PORTRAIT A4 NEWSPAPER PREVIEW -->
-    <section class="panel-card preview-col">
+      <div class="panel-kicker" style="margin-top:14px;">Transfer to Printing Laptop</div>
+      <p style="font-size:0.74rem; color:var(--ui-muted); margin-bottom:10px;">
+        Using a separate laptop for printing? Export a <strong>Guest Print Package (.json)</strong> (contains photos + names + layout) to AirDrop/Google Drive/USB to the print laptop, or save the ready-to-print A4 PNG!
+      </p>
+      <div class="btn-row">
+        <button type="button" class="btn btn-gold" id="btnExportPackage">Export Print File (.json)</button>
+        <button type="button" class="btn btn-primary" id="btnDownloadPngTop">Save A4 PNG</button>
+      </div>
+    </aside>
+  </section>
+
+  <!-- =========================================================
+       STATION 2: BACK-LAPTOP PRINT DESK & 4 NEWSPAPER LAYOUTS
+       ========================================================= -->
+  <section class="print-desk hidden" id="printDeskView">
+    <!-- Left: Live Portrait A4 Preview -->
+    <div class="panel-card preview-col">
       <div class="preview-toolbar">
         <div class="preview-meta" id="previewMeta">
           Active: <strong>Layout 1 — Classic Front Page</strong> • Portrait A4 (210 × 297 mm)
         </div>
         <div class="btn-row" style="margin-bottom:0;">
+          <label class="btn" style="cursor:pointer;">
+            Load Print File (.json)
+            <input type="file" id="importPackageInput" accept=".json,application/json" hidden />
+          </label>
+          <button type="button" class="btn btn-primary" id="btnDownloadPngDesk">Save High-Res PNG</button>
           <button type="button" class="btn btn-gold" id="btnPrintA4">Print A4 Edition</button>
         </div>
       </div>
@@ -1357,7 +1597,6 @@
             <span>FiSO SPECIAL • <strong>PRICELESS</strong></span>
           </div>
 
-          <!-- Shared Headline Block (Layouts 1, 2, 3) -->
           <div class="headline-block" id="sharedHeadlineBlock">
             <div class="cat-tag" id="outCategory">CHRISTMAS</div>
             <h1 class="main-headline" id="outHeadline">LIWANAG NG PASKO SHINES BRIGHT!</h1>
@@ -1366,15 +1605,12 @@
             </div>
           </div>
 
-          <!-- Dedicated Featured Names Banner (Toggleable) -->
           <div class="guest-spotlight-bar" id="guestSpotlightBar">
-            <span class="guest-spotlight-label" id="outSpotlightTitle">★ IN THE SPOTLIGHT TONIGHT:</span>
-            <span class="guest-spotlight-names" id="outSpotlightNames">Maria Santos, Juan Dela Cruz &amp; Barkada • FiSO Shu-Te</span>
+            <span class="guest-spotlight-label">★ IN THE SPOTLIGHT TONIGHT:</span>
+            <span class="guest-spotlight-names" id="outSpotlightNames">Maria Santos &amp; Barkada • FiSO Shu-Te</span>
           </div>
 
-          <!-- =================================================
-               LAYOUT 1: CLASSIC FRONT PAGE
-               ================================================= -->
+          <!-- LAYOUT 1: CLASSIC FRONT PAGE -->
           <div id="layoutView1">
             <div class="frontpage-grid">
               <aside class="side-col">
@@ -1448,9 +1684,7 @@
             </div>
           </div>
 
-          <!-- =================================================
-               LAYOUT 2: 3-PHOTO STRIP CHRONICLE
-               ================================================= -->
+          <!-- LAYOUT 2: 3-PHOTO STRIP CHRONICLE -->
           <div id="layoutView2" class="hidden">
             <div class="strip-chronicle-grid">
               <div class="strip-column">
@@ -1468,7 +1702,7 @@
 
               <div class="chronicle-story-col">
                 <article class="chronicle-article">
-                  <h3 id="outStripTitle">Three Poses, One Unforgettable Christmas Night at Shu-Te</h3>
+                  <h3>Three Poses, One Unforgettable Christmas Night at Shu-Te</h3>
                   <div class="byline-strip">
                     Starring <strong id="outStripNames">Maria Santos &amp; Barkada</strong> • <span id="outStripGroup">FiSO Shu-Te</span>
                   </div>
@@ -1505,13 +1739,11 @@
             </div>
           </div>
 
-          <!-- =================================================
-               LAYOUT 3: THE FULL BROADSHEET EDITION
-               ================================================= -->
+          <!-- LAYOUT 3: THE FULL BROADSHEET EDITION -->
           <div id="layoutView3" class="hidden">
             <div class="full-top-grid">
               <article class="lead-story">
-                <h3 id="outLeadTitle">Liwanag ng Pasko Brings Home Away From Home</h3>
+                <h3>Liwanag ng Pasko Brings Home Away From Home</h3>
                 <div class="byline-strip">
                   Featuring <strong id="outBylineGuest">Featured Guest</strong> • <span id="outBylineGroup">FiSO Shu-Te</span> • Dec 24, 2026
                 </div>
@@ -1603,9 +1835,7 @@
             </div>
           </div>
 
-          <!-- =================================================
-               LAYOUT 4: FESTIVE MAGAZINE / TABLOID COVER
-               ================================================= -->
+          <!-- LAYOUT 4: FESTIVE MAGAZINE / TABLOID COVER -->
           <div id="layoutView4" class="hidden">
             <div class="mag-cover-wrap">
               <img id="l4CoverImg" class="mag-cover-img photo-render" alt="Magazine Cover Portrait" />
@@ -1645,15 +1875,15 @@
           </footer>
         </article>
       </div>
-    </section>
+    </div>
 
-    <!-- COLUMN 3: LAYOUT PICKER & GUEST CUSTOMIZATION -->
-    <section class="panel-card right-col">
-      <div class="panel-kicker">Station 2 • Layout &amp; Names</div>
-      <h2 class="panel-heading">Choose Layout &amp; Personalize</h2>
+    <!-- Right: Back-Laptop Layout & Customization Controls -->
+    <aside class="panel-card editor-col">
+      <div class="panel-kicker">Printing Laptop Controls</div>
+      <h2 class="panel-heading">4 Newspaper Layouts &amp; Names</h2>
 
-      <div class="field-label">Select Newspaper Layout (4 Templates)</div>
-      <div class="layout-grid" id="layoutGrid">
+      <div class="field-label">1. Pick Guest’s Chosen Layout</div>
+      <div class="layout-grid">
         <button type="button" class="layout-card selected" data-layout="1">
           <div class="layout-num">Layout 1</div>
           <div class="layout-name">Classic Front Page</div>
@@ -1678,7 +1908,7 @@
 
       <div class="field-group">
         <label class="field-label" for="guestNamesInput">
-          Guest Name(s) in Newspaper <span class="field-hint">(Printed in headline &amp; story)</span>
+          2. Guest Name(s) <span class="field-hint">(Printed in headline &amp; story)</span>
         </label>
         <input type="text" id="guestNamesInput" class="input-ctrl" placeholder="e.g., Maria Santos, Juan Dela Cruz &amp; Barkada" />
       </div>
@@ -1689,7 +1919,7 @@
       </div>
 
       <div class="toggle-row">
-        <span>Include Guest Names in Main Headline</span>
+        <span>Put Guest Names in Main Headline</span>
         <input type="checkbox" id="chkNameInHeadline" />
       </div>
 
@@ -1698,16 +1928,16 @@
         <input type="checkbox" id="chkSpotlightBanner" checked />
       </div>
 
-      <div class="field-label">Headline Category Presets</div>
+      <div class="field-label">3. Headline Category Presets</div>
       <div class="category-grid" id="categoryGrid"></div>
 
       <div class="field-group">
-        <label class="field-label" for="headlineInput">Custom Headline Text</label>
+        <label class="field-label" for="headlineInput">Custom Headline</label>
         <input type="text" id="headlineInput" class="input-ctrl" />
       </div>
 
       <div class="field-group">
-        <label class="field-label" for="storyInput">Story / Caption / Message</label>
+        <label class="field-label" for="storyInput">Custom Story / Caption</label>
         <textarea id="storyInput" class="textarea-ctrl"></textarea>
       </div>
 
@@ -1715,8 +1945,24 @@
         <label class="field-label" for="cheersInput">Cheers / Quote Box</label>
         <input type="text" id="cheersInput" class="input-ctrl" />
       </div>
-    </section>
-  </main>
+
+      <div class="field-group">
+        <label class="field-label" for="inkToneSelect">Newsprint Filter</label>
+        <select id="inkToneSelect" class="select-ctrl">
+          <option value="newsprint-bw">Vintage Newsprint B&amp;W</option>
+          <option value="newsprint-warm">Warm Editorial Sepia / Color</option>
+        </select>
+      </div>
+
+      <div class="btn-row">
+        <label class="btn" style="cursor:pointer;">
+          Upload Photos Directly
+          <input type="file" id="deskFileInput" accept="image/*" multiple hidden />
+        </label>
+        <button type="button" class="btn btn-gold" id="btnPrintA4Bottom">Print A4 Now</button>
+      </div>
+    </aside>
+  </section>
 </div>
 
 <script>
@@ -1731,7 +1977,6 @@
     { key: "Funny News", headline: "OFFICIALLY HERE FOR THE CHRISTMAS FOOD!" }
   ];
 
-  // Crisp HTML5 Canvas Sample Photos (never break on GitHub Pages or offline)
   function generateCanvasSample(title, subtitle, bgHex, accentHex) {
     const c = document.createElement("canvas");
     c.width = 900;
@@ -1741,7 +1986,6 @@
     ctx.fillStyle = bgHex;
     ctx.fillRect(0, 0, c.width, c.height);
 
-    // Decorative border
     ctx.strokeStyle = accentHex;
     ctx.lineWidth = 8;
     ctx.strokeRect(28, 28, c.width - 56, c.height - 56);
@@ -1750,7 +1994,6 @@
     ctx.lineWidth = 2;
     ctx.strokeRect(44, 44, c.width - 88, c.height - 88);
 
-    // Festive Star Emblem
     ctx.fillStyle = accentHex;
     ctx.font = "bold 46px Georgia, serif";
     ctx.textAlign = "center";
@@ -1778,6 +2021,7 @@
   ];
 
   const state = {
+    mode: "tv", // "tv" | "print"
     layout: "1",
     claimNum: "001",
     category: "Christmas",
@@ -1794,29 +2038,8 @@
     mirrored: true,
     stream: null,
     watchedFiles: new Set(),
-    watchTimer: null
-  };
-
-  const els = {
-    claimNumInput: document.getElementById("claimNumInput"),
-    cameraSelect: document.getElementById("cameraSelect"),
-    camVideo: document.getElementById("camVideo"),
-    camPlaceholder: document.getElementById("camPlaceholder"),
-    countdownOverlay: document.getElementById("countdownOverlay"),
-    flashOverlay: document.getElementById("flashOverlay"),
-    btnMirrorToggle: document.getElementById("btnMirrorToggle"),
-    fileInput: document.getElementById("fileInput"),
-    inkToneSelect: document.getElementById("inkToneSelect"),
-    newspaperSheet: document.getElementById("newspaperSheet"),
-    previewMeta: document.getElementById("previewMeta"),
-    guestNamesInput: document.getElementById("guestNamesInput"),
-    groupNameInput: document.getElementById("groupNameInput"),
-    chkNameInHeadline: document.getElementById("chkNameInHeadline"),
-    chkSpotlightBanner: document.getElementById("chkSpotlightBanner"),
-    categoryGrid: document.getElementById("categoryGrid"),
-    headlineInput: document.getElementById("headlineInput"),
-    storyInput: document.getElementById("storyInput"),
-    cheersInput: document.getElementById("cheersInput")
+    watchTimer: null,
+    isBurstRunning: false
   };
 
   const LAYOUT_LABELS = {
@@ -1825,6 +2048,49 @@
     "3": "Layout 3 — The Full Broadsheet Edition",
     "4": "Layout 4 — Festive Magazine / Tabloid Cover"
   };
+
+  const els = {
+    tabTvMode: document.getElementById("tabTvMode"),
+    tabPrintMode: document.getElementById("tabPrintMode"),
+    tvStageView: document.getElementById("tvStageView"),
+    printDeskView: document.getElementById("printDeskView"),
+    claimNumInput: document.getElementById("claimNumInput"),
+    cameraSelect: document.getElementById("cameraSelect"),
+    camVideo: document.getElementById("camVideo"),
+    camPlaceholder: document.getElementById("camPlaceholder"),
+    dslrStatusDot: document.getElementById("dslrStatusDot"),
+    dslrStatusText: document.getElementById("dslrStatusText"),
+    countdownOverlay: document.getElementById("countdownOverlay"),
+    countdownNum: document.getElementById("countdownNum"),
+    countdownLabel: document.getElementById("countdownLabel"),
+    flashOverlay: document.getElementById("flashOverlay"),
+    btnMirrorToggle: document.getElementById("btnMirrorToggle"),
+    fileInput: document.getElementById("fileInput"),
+    deskFileInput: document.getElementById("deskFileInput"),
+    importPackageInput: document.getElementById("importPackageInput"),
+    tvQuickNames: document.getElementById("tvQuickNames"),
+    guestNamesInput: document.getElementById("guestNamesInput"),
+    groupNameInput: document.getElementById("groupNameInput"),
+    chkNameInHeadline: document.getElementById("chkNameInHeadline"),
+    chkSpotlightBanner: document.getElementById("chkSpotlightBanner"),
+    categoryGrid: document.getElementById("categoryGrid"),
+    headlineInput: document.getElementById("headlineInput"),
+    storyInput: document.getElementById("storyInput"),
+    cheersInput: document.getElementById("cheersInput"),
+    inkToneSelect: document.getElementById("inkToneSelect"),
+    newspaperSheet: document.getElementById("newspaperSheet"),
+    previewMeta: document.getElementById("previewMeta")
+  };
+
+  function switchMode(mode) {
+    state.mode = mode;
+    const isTv = mode === "tv";
+    els.tabTvMode.classList.toggle("active", isTv);
+    els.tabPrintMode.classList.toggle("active", !isTv);
+    els.tvStageView.classList.toggle("hidden", !isTv);
+    els.printDeskView.classList.toggle("hidden", isTv);
+    syncAll();
+  }
 
   function selectLayout(layoutId) {
     state.layout = String(layoutId);
@@ -1835,12 +2101,12 @@
       document.getElementById("layoutView" + id).classList.toggle("hidden", id !== state.layout);
     });
 
-    // Layout 4 uses its own full-bleed cover banner instead of top headline/spotlight
     const isCover = state.layout === "4";
     document.getElementById("sharedHeadlineBlock").classList.toggle("hidden", isCover);
     document.getElementById("guestSpotlightBar").classList.toggle("hidden", isCover || !state.showSpotlight);
 
     els.previewMeta.innerHTML = `Active: <strong>${LAYOUT_LABELS[state.layout]}</strong> • Portrait A4 (210 × 297 mm)`;
+    syncTvBanner();
   }
 
   function selectSlot(idx) {
@@ -1862,7 +2128,7 @@
         state.headline = cat.headline;
         els.headlineInput.value = state.headline;
         renderCategories();
-        syncNewspaper();
+        syncAll();
       });
       els.categoryGrid.appendChild(btn);
     });
@@ -1874,7 +2140,14 @@
     }[m]));
   }
 
-  function syncNewspaper() {
+  function syncTvBanner() {
+    const names = state.guestNames.trim() || "Our Valued Pasko Guests";
+    const claim = state.claimNum.trim() || "001";
+    document.getElementById("tvNowPosing").textContent = `NOW POSING: ${names}`;
+    document.getElementById("tvLayoutBadge").textContent = `Selected Template: ${LAYOUT_LABELS[state.layout]} • Claim #${claim}`;
+  }
+
+  function syncAll() {
     const names = state.guestNames.trim() || "Our Valued Pasko Guests";
     const group = state.groupName.trim() || "FiSO • Shu-Te University";
     const baseHeadline = state.headline.trim() || "LIWANAG NG PASKO SHINES BRIGHT!";
@@ -1885,13 +2158,14 @@
     const cheers = state.cheers.trim() || "Wishing you a bright, joyful Pasko!";
     const claim = state.claimNum.trim() || "001";
 
+    syncTvBanner();
+
     document.getElementById("outClaimStamp").textContent = `EDITION #${claim}`;
     document.getElementById("outCategory").textContent = state.category.toUpperCase();
     document.getElementById("outHeadline").textContent = finalHeadline;
     document.getElementById("outDeck").innerHTML =
       `Special Christmas Edition Featuring <strong>${escapeHtml(names)}</strong> — ${escapeHtml(group)}`;
 
-    // Spotlight bar
     const isCover = state.layout === "4";
     document.getElementById("guestSpotlightBar").classList.toggle("hidden", isCover || !state.showSpotlight);
     document.getElementById("outSpotlightNames").textContent = `${names} • ${group}`;
@@ -1922,7 +2196,6 @@
     document.getElementById("outMagStory").textContent = story;
     document.getElementById("outMagNames").textContent = `STARRING: ${names} • ${group}`;
 
-    // Photos across slots and all 4 layouts
     [0, 1, 2].forEach(i => {
       const src = state.photos[i] || SAMPLE_PHOTOS[i];
       document.getElementById("slotThumb" + i).src = src;
@@ -1933,12 +2206,11 @@
     document.getElementById("l1InsetImg").src = state.photos[1] || state.photos[0] || SAMPLE_PHOTOS[1];
     document.getElementById("l4CoverImg").src = state.photos[0] || SAMPLE_PHOTOS[0];
 
-    // Filter tone
     els.newspaperSheet.classList.remove("newsprint-bw", "newsprint-warm");
     els.newspaperSheet.classList.add(state.inkTone);
   }
 
-  // Camera & Countdown Capture
+  // DSLR / Camera Device Enumeration & Connection
   async function refreshCameras() {
     if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
     const devices = await navigator.mediaDevices.enumerateDevices();
@@ -1946,16 +2218,22 @@
     const current = els.cameraSelect.value;
     els.cameraSelect.innerHTML = "";
     if (!cams.length) {
-      els.cameraSelect.innerHTML = '<option value="">Default / Webcam</option>';
+      els.cameraSelect.innerHTML = '<option value="">No Camera Detected Yet</option>';
       return;
     }
     cams.forEach((c, idx) => {
       const opt = document.createElement("option");
       opt.value = c.deviceId;
-      opt.textContent = c.label || `Camera ${idx + 1}`;
+      opt.textContent = c.label || `DSLR / Camera Input ${idx + 1}`;
       els.cameraSelect.appendChild(opt);
     });
-    if (current) els.cameraSelect.value = current;
+    if (current && cams.some(c => c.deviceId === current)) {
+      els.cameraSelect.value = current;
+    } else {
+      // Auto-prefer external DSLR / HDMI capture card over built-in FaceTime webcam if labeled
+      const external = cams.find(c => /eos|nikon|sony|fuji|cam link|capture|usb|hdmi/i.test(c.label));
+      if (external) els.cameraSelect.value = external.deviceId;
+    }
   }
 
   async function startCamera() {
@@ -1966,8 +2244,8 @@
       const deviceId = els.cameraSelect.value;
       const constraints = {
         video: deviceId
-          ? { deviceId: { exact: deviceId }, width: { ideal: 1280 }, height: { ideal: 960 } }
-          : { width: { ideal: 1280 }, height: { ideal: 960 } },
+          ? { deviceId: { exact: deviceId }, width: { ideal: 1920 }, height: { ideal: 1080 } }
+          : { width: { ideal: 1920 }, height: { ideal: 1080 } },
         audio: false
       };
       const stream = await navigator.mediaDevices.getUserMedia(constraints);
@@ -1975,15 +2253,22 @@
       els.camVideo.srcObject = stream;
       els.camPlaceholder.style.display = "none";
       await refreshCameras();
+
+      const activeTrack = stream.getVideoTracks()[0];
+      const label = activeTrack ? activeTrack.label : "DSLR / Camera Live";
+      els.dslrStatusDot.classList.add("live");
+      els.dslrStatusText.textContent = `LIVE FEED: ${label}`;
     } catch (err) {
+      els.dslrStatusDot.classList.remove("live");
+      els.dslrStatusText.textContent = "Camera Permission Needed";
       els.camPlaceholder.style.display = "block";
-      els.camPlaceholder.innerHTML = `Camera unavailable (${escapeHtml(err.message)}). Use <strong>Upload Photo(s)</strong> or <strong>Watch DSLR Folder</strong>.`;
+      els.camPlaceholder.innerHTML = `<h3>Could Not Open Camera</h3><p>${escapeHtml(err.message)} — Check browser camera permissions or use <strong>Watch DSLR Folder</strong> / <strong>Import DSLR Files</strong>.</p>`;
     }
   }
 
-  function captureFromVideo() {
+  function captureFrameToSlot(slotIdx) {
     const video = els.camVideo;
-    if (!state.stream || !video.videoWidth) return;
+    if (!state.stream || !video.videoWidth) return false;
     const canvas = document.createElement("canvas");
     canvas.width = video.videoWidth;
     canvas.height = video.videoHeight;
@@ -1993,38 +2278,70 @@
       ctx.scale(-1, 1);
     }
     ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-    state.photos[state.activeSlot] = canvas.toDataURL("image/jpeg", 0.92);
-    selectSlot((state.activeSlot + 1) % 3);
-    syncNewspaper();
+    state.photos[slotIdx] = canvas.toDataURL("image/jpeg", 0.95);
+    syncAll();
 
     els.flashOverlay.classList.add("pop");
-    setTimeout(() => els.flashOverlay.classList.remove("pop"), 120);
+    setTimeout(() => els.flashOverlay.classList.remove("pop"), 140);
+    return true;
   }
 
-  function runCountdownSnap() {
-    if (!state.stream || !els.camVideo.videoWidth) {
-      captureFromVideo();
-      return;
+  function countdownStep(seconds, labelText) {
+    return new Promise(resolve => {
+      let count = seconds;
+      els.countdownNum.textContent = count;
+      els.countdownLabel.textContent = labelText;
+      els.countdownOverlay.classList.add("show");
+      const timer = setInterval(() => {
+        count -= 1;
+        if (count > 0) {
+          els.countdownNum.textContent = count;
+        } else {
+          clearInterval(timer);
+          els.countdownOverlay.classList.remove("show");
+          resolve();
+        }
+      }, 900);
+    });
+  }
+
+  async function runSingleSnap() {
+    if (!state.stream) {
+      await startCamera();
+      if (!state.stream) return;
     }
-    let count = 3;
-    els.countdownOverlay.textContent = count;
-    els.countdownOverlay.classList.add("show");
-    const timer = setInterval(() => {
-      count -= 1;
-      if (count > 0) {
-        els.countdownOverlay.textContent = count;
-      } else {
-        clearInterval(timer);
-        els.countdownOverlay.classList.remove("show");
-        captureFromVideo();
+    if (state.isBurstRunning) return;
+    state.isBurstRunning = true;
+    await countdownStep(3, `POSE FOR SHOT #${state.activeSlot + 1} • LOOK AT THE DSLR!`);
+    captureFrameToSlot(state.activeSlot);
+    selectSlot((state.activeSlot + 1) % 3);
+    state.isBurstRunning = false;
+  }
+
+  async function runThreePoseBurst() {
+    if (!state.stream) {
+      await startCamera();
+      if (!state.stream) return;
+    }
+    if (state.isBurstRunning) return;
+    state.isBurstRunning = true;
+
+    for (let i = 0; i < 3; i++) {
+      selectSlot(i);
+      await countdownStep(3, `POSE ${i + 1} OF 3 • GET READY!`);
+      captureFrameToSlot(i);
+      if (i < 2) {
+        await new Promise(r => setTimeout(r, 900));
       }
-    }, 850);
+    }
+    selectSlot(0);
+    state.isBurstRunning = false;
   }
 
   // Tethered DSLR Hot Folder Watch (Chrome / Edge)
   async function watchDslrFolder() {
     if (!window.showDirectoryPicker) {
-      alert("Folder watching works in Chrome or Edge on desktop. In Safari or mobile, use Upload Photo(s).");
+      alert("Tethered folder watching works in Chrome or Edge on desktop. In Safari, use Import DSLR Files.");
       return;
     }
     try {
@@ -2038,7 +2355,9 @@
         }
       }
 
-      alert(`Watching "${dirHandle.name}" for new DSLR shots. New photos saved there will drop into Slot #${state.activeSlot + 1}.`);
+      els.dslrStatusDot.classList.add("live");
+      els.dslrStatusText.textContent = `TETHERED FOLDER: ${dirHandle.name}`;
+      alert(`Watching "${dirHandle.name}". Every photo shot on your DSLR will auto-load into Shot #${state.activeSlot + 1}.`);
 
       state.watchTimer = setInterval(async () => {
         for await (const [name, handle] of dirHandle.entries()) {
@@ -2049,17 +2368,83 @@
             reader.onload = ev => {
               state.photos[state.activeSlot] = ev.target.result;
               selectSlot((state.activeSlot + 1) % 3);
-              syncNewspaper();
+              syncAll();
             };
             reader.readAsDataURL(file);
           }
         }
-      }, 1500);
+      }, 1200);
     } catch (err) {
       if (err.name !== "AbortError") {
         alert("Could not watch folder: " + err.message);
       }
     }
+  }
+
+  // Export & Import Guest Print Package (.json) between TV Laptop and Print Laptop
+  function exportGuestPackage() {
+    const payload = {
+      app: "THE_MERRY_TIMES_2026",
+      exportedAt: new Date().toISOString(),
+      claimNum: state.claimNum,
+      layout: state.layout,
+      category: state.category,
+      headline: state.headline,
+      guestNames: state.guestNames,
+      groupName: state.groupName,
+      nameInHeadline: state.nameInHeadline,
+      showSpotlight: state.showSpotlight,
+      story: state.story,
+      cheers: state.cheers,
+      inkTone: state.inkTone,
+      photos: state.photos
+    };
+    const blob = new Blob([JSON.stringify(payload)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `Claim-${state.claimNum || "001"}-MerryTimes.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+
+  function handleImportPackage(file) {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        if (data.claimNum) state.claimNum = data.claimNum;
+        if (data.layout) state.layout = String(data.layout);
+        if (data.category) state.category = data.category;
+        if (data.headline) state.headline = data.headline;
+        if (typeof data.guestNames === "string") state.guestNames = data.guestNames;
+        if (typeof data.groupName === "string") state.groupName = data.groupName;
+        if (typeof data.nameInHeadline === "boolean") state.nameInHeadline = data.nameInHeadline;
+        if (typeof data.showSpotlight === "boolean") state.showSpotlight = data.showSpotlight;
+        if (typeof data.story === "string") state.story = data.story;
+        if (typeof data.cheers === "string") state.cheers = data.cheers;
+        if (data.inkTone) state.inkTone = data.inkTone;
+        if (Array.isArray(data.photos) && data.photos.length) state.photos = data.photos;
+
+        els.claimNumInput.value = state.claimNum;
+        els.tvQuickNames.value = state.guestNames;
+        els.guestNamesInput.value = state.guestNames;
+        els.groupNameInput.value = state.groupName;
+        els.chkNameInHeadline.checked = state.nameInHeadline;
+        els.chkSpotlightBanner.checked = state.showSpotlight;
+        els.headlineInput.value = state.headline;
+        els.storyInput.value = state.story;
+        els.cheersInput.value = state.cheers;
+        els.inkToneSelect.value = state.inkTone;
+
+        renderCategories();
+        selectLayout(state.layout);
+        syncAll();
+      } catch (err) {
+        alert("Invalid print package file: " + err.message);
+      }
+    };
+    reader.readAsText(file);
   }
 
   // High-Res PNG Export
@@ -2097,69 +2482,109 @@
         if (!pngBlob) return;
         const a = document.createElement("a");
         a.href = URL.createObjectURL(pngBlob);
-        a.download = `THE-MERRY-TIMES-Edition-${state.claimNum || "001"}.png`;
+        a.download = `THE-MERRY-TIMES-Claim-${state.claimNum || "001"}.png`;
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 2000);
       }, "image/png");
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);
-      alert("Tip: Use Print A4 -> Save as PDF for guaranteed rendering in all browsers.");
+      alert("Tip: Click Print A4 -> Save as PDF for guaranteed rendering in all browsers.");
     };
     img.src = url;
   }
 
+  function handleUploadedFiles(fileList) {
+    const files = Array.from(fileList || []);
+    files.forEach((file, idx) => {
+      const targetSlot = files.length > 1 ? idx % 3 : state.activeSlot;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        state.photos[targetSlot] = ev.target.result;
+        syncAll();
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   // Event Bindings
-  document.querySelectorAll(".layout-card").forEach(card => {
-    card.addEventListener("click", () => selectLayout(card.dataset.layout));
+  els.tabTvMode.addEventListener("click", () => switchMode("tv"));
+  els.tabPrintMode.addEventListener("click", () => switchMode("print"));
+  document.getElementById("btnGoToPrintStation").addEventListener("click", () => switchMode("print"));
+
+  document.getElementById("btnConnectDslr").addEventListener("click", startCamera);
+  document.getElementById("btnPlaceholderStart").addEventListener("click", startCamera);
+  document.getElementById("btnRefreshDevices").addEventListener("click", refreshCameras);
+  els.cameraSelect.addEventListener("change", () => { if (state.stream) startCamera(); });
+
+  document.getElementById("btnTvSingleSnap").addEventListener("click", runSingleSnap);
+  document.getElementById("btnTvBurst3").addEventListener("click", runThreePoseBurst);
+
+  document.getElementById("btnTvFullscreen").addEventListener("click", () => {
+    const box = document.getElementById("tvLiveBox");
+    if (!document.fullscreenElement) {
+      box.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  });
+
+  els.btnMirrorToggle.addEventListener("click", () => {
+    state.mirrored = !state.mirrored;
+    els.camVideo.classList.toggle("mirrored", state.mirrored);
+    els.btnMirrorToggle.textContent = "Mirror TV View: " + (state.mirrored ? "ON" : "OFF");
+  });
+
+  document.getElementById("btnWatchFolder").addEventListener("click", watchDslrFolder);
+  els.fileInput.addEventListener("change", e => { handleUploadedFiles(e.target.files); e.target.value = ""; });
+  els.deskFileInput.addEventListener("change", e => { handleUploadedFiles(e.target.files); e.target.value = ""; });
+
+  document.getElementById("btnDemoPhotos").addEventListener("click", () => {
+    state.photos = [...SAMPLE_PHOTOS];
+    selectSlot(0);
+    syncAll();
   });
 
   [0, 1, 2].forEach(i => {
     document.getElementById("slotCard" + i).addEventListener("click", () => selectSlot(i));
   });
 
-  document.getElementById("btnStartCam").addEventListener("click", startCamera);
-  document.getElementById("btnSnapCountdown").addEventListener("click", runCountdownSnap);
-  els.btnMirrorToggle.addEventListener("click", () => {
-    state.mirrored = !state.mirrored;
-    els.camVideo.classList.toggle("mirrored", state.mirrored);
-    els.btnMirrorToggle.textContent = "Mirror: " + (state.mirrored ? "ON" : "OFF");
+  document.querySelectorAll(".layout-card").forEach(card => {
+    card.addEventListener("click", () => selectLayout(card.dataset.layout));
   });
 
-  els.fileInput.addEventListener("change", e => {
-    const files = Array.from(e.target.files || []);
-    files.forEach((file, idx) => {
-      const targetSlot = files.length > 1 ? idx % 3 : state.activeSlot;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        state.photos[targetSlot] = ev.target.result;
-        syncNewspaper();
-      };
-      reader.readAsDataURL(file);
-    });
+  // Sync name inputs across TV HUD and Print Desk
+  els.tvQuickNames.addEventListener("input", e => {
+    state.guestNames = e.target.value;
+    els.guestNamesInput.value = state.guestNames;
+    syncAll();
+  });
+  els.guestNamesInput.addEventListener("input", e => {
+    state.guestNames = e.target.value;
+    els.tvQuickNames.value = state.guestNames;
+    syncAll();
+  });
+
+  els.claimNumInput.addEventListener("input", e => { state.claimNum = e.target.value; syncAll(); });
+  els.groupNameInput.addEventListener("input", e => { state.groupName = e.target.value; syncAll(); });
+  els.chkNameInHeadline.addEventListener("change", e => { state.nameInHeadline = e.target.checked; syncAll(); });
+  els.chkSpotlightBanner.addEventListener("change", e => { state.showSpotlight = e.target.checked; syncAll(); });
+  els.headlineInput.addEventListener("input", e => { state.headline = e.target.value; syncAll(); });
+  els.storyInput.addEventListener("input", e => { state.story = e.target.value; syncAll(); });
+  els.cheersInput.addEventListener("input", e => { state.cheers = e.target.value; syncAll(); });
+  els.inkToneSelect.addEventListener("change", e => { state.inkTone = e.target.value; syncAll(); });
+
+  document.getElementById("btnExportPackage").addEventListener("click", exportGuestPackage);
+  els.importPackageInput.addEventListener("change", e => {
+    handleImportPackage(e.target.files[0]);
     e.target.value = "";
   });
 
-  document.getElementById("btnWatchFolder").addEventListener("click", watchDslrFolder);
-  document.getElementById("btnDemoPhotos").addEventListener("click", () => {
-    state.photos = [...SAMPLE_PHOTOS];
-    selectSlot(0);
-    syncNewspaper();
-  });
-
-  els.claimNumInput.addEventListener("input", e => { state.claimNum = e.target.value; syncNewspaper(); });
-  els.guestNamesInput.addEventListener("input", e => { state.guestNames = e.target.value; syncNewspaper(); });
-  els.groupNameInput.addEventListener("input", e => { state.groupName = e.target.value; syncNewspaper(); });
-  els.chkNameInHeadline.addEventListener("change", e => { state.nameInHeadline = e.target.checked; syncNewspaper(); });
-  els.chkSpotlightBanner.addEventListener("change", e => { state.showSpotlight = e.target.checked; syncNewspaper(); });
-  els.headlineInput.addEventListener("input", e => { state.headline = e.target.value; syncNewspaper(); });
-  els.storyInput.addEventListener("input", e => { state.story = e.target.value; syncNewspaper(); });
-  els.cheersInput.addEventListener("input", e => { state.cheers = e.target.value; syncNewspaper(); });
-  els.inkToneSelect.addEventListener("change", e => { state.inkTone = e.target.value; syncNewspaper(); });
-
   document.getElementById("btnPrintA4").addEventListener("click", () => window.print());
+  document.getElementById("btnPrintA4Bottom").addEventListener("click", () => window.print());
   document.getElementById("btnTopPrint").addEventListener("click", () => window.print());
-  document.getElementById("btnDownloadPng").addEventListener("click", downloadHighResPng);
+  document.getElementById("btnDownloadPngTop").addEventListener("click", downloadHighResPng);
+  document.getElementById("btnDownloadPngDesk").addEventListener("click", downloadHighResPng);
 
   document.getElementById("btnNextGuest").addEventListener("click", () => {
     const nextInt = (parseInt(state.claimNum, 10) || 0) + 1;
@@ -2167,12 +2592,14 @@
     els.claimNumInput.value = state.claimNum;
     state.guestNames = "";
     els.guestNamesInput.value = "";
+    els.tvQuickNames.value = "";
     selectSlot(0);
-    syncNewspaper();
+    syncAll();
   });
 
-  // Init
+  // Initialize
   els.claimNumInput.value = state.claimNum;
+  els.tvQuickNames.value = state.guestNames;
   els.guestNamesInput.value = state.guestNames;
   els.groupNameInput.value = state.groupName;
   els.headlineInput.value = state.headline;
@@ -2180,7 +2607,7 @@
   els.cheersInput.value = state.cheers;
   renderCategories();
   selectLayout("1");
-  syncNewspaper();
+  syncAll();
   refreshCameras();
 </script>
 </body>
