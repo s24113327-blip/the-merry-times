@@ -15,9 +15,9 @@
     --ink-muted: #4A453F;
     --crimson: #9E2A2B;
     --crimson-dark: #751C1D;
-    --ui-bg: #171513;
-    --ui-panel: #23201D;
-    --ui-panel-2: #2D2925;
+    --ui-bg: #151311;
+    --ui-panel: #211E1B;
+    --ui-panel-2: #2B2723;
     --ui-border: rgba(246, 239, 224, 0.14);
     --ui-text: #F6EFE0;
     --ui-muted: #B8AEA0;
@@ -34,16 +34,16 @@
 
   body {
     font-family: 'Libre Baskerville', Georgia, serif;
-    background: radial-gradient(circle at top, #27221E 0%, var(--ui-bg) 65%);
+    background: radial-gradient(circle at top, #27221E 0%, var(--ui-bg) 70%);
     color: var(--ui-text);
     min-height: 100vh;
     line-height: 1.5;
   }
 
   .app-shell {
-    max-width: 1400px;
+    max-width: 1560px;
     margin: 0 auto;
-    padding: 20px 24px 48px;
+    padding: 16px 20px 44px;
   }
 
   /* Top Header */
@@ -52,206 +52,159 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    padding: 16px 22px;
+    gap: 14px;
+    padding: 14px 20px;
     background: var(--ui-panel);
     border: 1px solid var(--ui-border);
     border-radius: 12px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
 
   .brand-lockup {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
   }
 
   .brand-star {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
-    background: rgba(158, 42, 43, 0.18);
-    border: 1px solid rgba(212, 168, 83, 0.45);
+    background: rgba(158, 42, 43, 0.22);
+    border: 1px solid rgba(212, 168, 83, 0.5);
     display: grid;
     place-items: center;
     color: var(--gold);
-    font-size: 20px;
+    font-size: 19px;
     flex-shrink: 0;
   }
 
   .brand-title {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 1.25rem;
+    font-size: 1.22rem;
     font-weight: 900;
     letter-spacing: 0.04em;
     color: var(--paper);
   }
 
   .brand-sub {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     color: var(--ui-muted);
   }
 
-  .step-pills {
+  .top-actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .claim-pill {
+    display: inline-flex;
+    align-items: center;
     gap: 6px;
-  }
-
-  .step-pill {
-    font-size: 0.72rem;
-    padding: 6px 11px;
-    border-radius: 999px;
-    background: var(--ui-panel-2);
-    color: var(--ui-muted);
-    border: 1px solid transparent;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    font-family: inherit;
-  }
-
-  .step-pill:hover {
-    color: var(--paper);
-    border-color: var(--ui-border);
-  }
-
-  .step-pill.active {
-    background: var(--crimson);
-    color: #FFFDF9;
-    border-color: var(--gold);
+    background: #141210;
+    border: 1px solid rgba(212, 168, 83, 0.45);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.76rem;
+    color: var(--gold);
     font-weight: 700;
   }
 
-  .step-pill.done {
-    color: var(--gold);
-    border-color: rgba(212, 168, 83, 0.3);
+  .claim-pill input {
+    width: 58px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--gold);
+    color: var(--paper);
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-align: center;
   }
 
-  /* Main Two-Column Workspace */
-  .workspace {
+  .claim-pill input:focus {
+    outline: none;
+  }
+
+  /* 3-Column Booth Workstation */
+  .workstation {
     display: grid;
-    grid-template-columns: minmax(340px, 440px) 1fr;
-    gap: 24px;
+    grid-template-columns: 340px minmax(420px, 1fr) 360px;
+    gap: 18px;
     align-items: start;
   }
 
-  @media (max-width: 1080px) {
-    .workspace {
+  @media (max-width: 1280px) {
+    .workstation {
+      grid-template-columns: 1fr 1fr;
+    }
+    .preview-col {
+      grid-column: 1 / -1;
+      order: 3;
+    }
+  }
+
+  @media (max-width: 780px) {
+    .workstation {
       grid-template-columns: 1fr;
     }
   }
 
-  .control-card {
+  .panel-card {
     background: var(--ui-panel);
     border: 1px solid var(--ui-border);
     border-radius: 14px;
-    padding: 22px;
+    padding: 18px;
   }
 
-  .stage-kicker {
-    font-size: 0.7rem;
+  .panel-kicker {
+    font-size: 0.68rem;
     text-transform: uppercase;
     letter-spacing: 0.12em;
     color: var(--gold);
     font-weight: 700;
-    margin-bottom: 6px;
-  }
-
-  .stage-title {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 1.35rem;
-    font-weight: 700;
-    color: var(--paper);
-    margin-bottom: 8px;
-  }
-
-  .stage-desc {
-    font-size: 0.84rem;
-    color: var(--ui-muted);
-    margin-bottom: 18px;
-  }
-
-  .option-stack {
-    display: grid;
-    gap: 12px;
-    margin-bottom: 18px;
-  }
-
-  .choice-box {
-    text-align: left;
-    width: 100%;
-    padding: 14px 16px;
-    border-radius: 10px;
-    background: var(--ui-panel-2);
-    border: 1px solid var(--ui-border);
-    color: var(--paper);
-    cursor: pointer;
-    transition: all 0.15s ease;
-    font-family: inherit;
-  }
-
-  .choice-box:hover {
-    border-color: rgba(212, 168, 83, 0.55);
-    transform: translateY(-1px);
-  }
-
-  .choice-box.selected {
-    background: rgba(158, 42, 43, 0.22);
-    border-color: var(--gold);
-    box-shadow: inset 0 0 0 1px rgba(212, 168, 83, 0.35);
-  }
-
-  .choice-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
     margin-bottom: 4px;
   }
 
-  .choice-name {
+  .panel-heading {
     font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.15rem;
     font-weight: 700;
-    font-size: 1rem;
-  }
-
-  .badge {
-    font-size: 0.66rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: rgba(212, 168, 83, 0.16);
-    color: var(--gold);
-    border: 1px solid rgba(212, 168, 83, 0.35);
-  }
-
-  .choice-sub {
-    font-size: 0.78rem;
-    color: var(--ui-muted);
+    color: var(--paper);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--ui-border);
   }
 
   .field-group {
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   .field-label {
     display: block;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     color: var(--paper);
-    margin-bottom: 6px;
+    margin-bottom: 5px;
     font-weight: 700;
+  }
+
+  .field-hint {
+    font-size: 0.68rem;
+    color: var(--ui-muted);
+    font-weight: 400;
   }
 
   .input-ctrl, .select-ctrl, .textarea-ctrl {
     width: 100%;
-    padding: 10px 12px;
+    padding: 9px 11px;
     border-radius: 8px;
     background: #141210;
     border: 1px solid rgba(246, 239, 224, 0.2);
     color: var(--paper);
     font-family: inherit;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
   }
 
   .input-ctrl:focus, .select-ctrl:focus, .textarea-ctrl:focus {
@@ -260,128 +213,31 @@
   }
 
   .textarea-ctrl {
-    min-height: 78px;
+    min-height: 70px;
     resize: vertical;
-  }
-
-  .category-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    margin-bottom: 16px;
-  }
-
-  .cat-btn {
-    padding: 9px 10px;
-    border-radius: 8px;
-    background: var(--ui-panel-2);
-    border: 1px solid var(--ui-border);
-    color: var(--paper);
-    font-size: 0.76rem;
-    text-align: left;
-    cursor: pointer;
-    font-family: inherit;
-    transition: all 0.15s ease;
-  }
-
-  .cat-btn:hover {
-    border-color: var(--gold);
-  }
-
-  .cat-btn.active {
-    background: var(--crimson);
-    border-color: var(--gold);
-    color: #FFFDF9;
-    font-weight: 700;
-  }
-
-  /* Camera & Photo Slots */
-  .camera-box {
-    background: #110F0D;
-    border: 1px solid var(--ui-border);
-    border-radius: 10px;
-    overflow: hidden;
-    position: relative;
-    margin-bottom: 12px;
-    aspect-ratio: 4 / 3;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  video.cam-video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  video.cam-video.mirrored {
-    transform: scaleX(-1);
-  }
-
-  .cam-placeholder {
-    text-align: center;
-    padding: 20px;
-    color: var(--ui-muted);
-    font-size: 0.8rem;
-  }
-
-  .countdown-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(15, 13, 11, 0.55);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 4.5rem;
-    font-weight: 900;
-    color: var(--gold);
-    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
-    z-index: 5;
-  }
-
-  .countdown-overlay.show {
-    display: flex;
-  }
-
-  .flash-overlay {
-    position: absolute;
-    inset: 0;
-    background: #FFFDF7;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.25s ease;
-    z-index: 6;
-  }
-
-  .flash-overlay.pop {
-    opacity: 0.95;
-    transition: none;
   }
 
   .btn-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
+    gap: 7px;
+    margin-bottom: 10px;
   }
 
   .btn {
-    padding: 9px 14px;
+    padding: 9px 12px;
     border-radius: 8px;
     border: 1px solid var(--ui-border);
     background: var(--ui-panel-2);
     color: var(--paper);
     font-family: inherit;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     cursor: pointer;
     transition: all 0.15s ease;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 5px;
   }
 
   .btn:hover {
@@ -411,21 +267,86 @@
     filter: brightness(1.06);
   }
 
+  /* Camera & Slots */
+  .camera-box {
+    background: #110F0D;
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 10px;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  video.cam-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  video.cam-video.mirrored {
+    transform: scaleX(-1);
+  }
+
+  .cam-placeholder {
+    text-align: center;
+    padding: 16px;
+    color: var(--ui-muted);
+    font-size: 0.78rem;
+  }
+
+  .countdown-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 13, 11, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    z-index: 5;
+  }
+
+  .countdown-overlay.show {
+    display: flex;
+  }
+
+  .flash-overlay {
+    position: absolute;
+    inset: 0;
+    background: #FFFDF7;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 6;
+  }
+
+  .flash-overlay.pop {
+    opacity: 0.95;
+    transition: none;
+  }
+
   .slot-strip {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
 
   .slot-card {
     background: #141210;
     border: 1px dashed rgba(246, 239, 224, 0.25);
     border-radius: 8px;
-    padding: 6px;
+    padding: 5px;
     text-align: center;
     cursor: pointer;
-    position: relative;
   }
 
   .slot-card.active-slot {
@@ -433,40 +354,125 @@
     border-style: solid;
   }
 
-  .slot-card.hidden-slot {
-    display: none;
-  }
-
   .slot-thumb {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    border-radius: 5px;
+    border-radius: 4px;
     background: #1E1B18;
     display: block;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
 
   .slot-label {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     color: var(--ui-muted);
   }
 
-  .nav-footer {
+  /* 4 Layout Selector Cards */
+  .layout-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .layout-card {
+    text-align: left;
+    padding: 10px 11px;
+    border-radius: 9px;
+    background: var(--ui-panel-2);
+    border: 1px solid var(--ui-border);
+    color: var(--paper);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .layout-card:hover {
+    border-color: rgba(212, 168, 83, 0.55);
+  }
+
+  .layout-card.selected {
+    background: rgba(158, 42, 43, 0.28);
+    border-color: var(--gold);
+    box-shadow: inset 0 0 0 1px rgba(212, 168, 83, 0.35);
+  }
+
+  .layout-num {
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .layout-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 0.86rem;
+    font-weight: 700;
+    margin: 2px 0;
+  }
+
+  .layout-desc {
+    font-size: 0.68rem;
+    color: var(--ui-muted);
+    line-height: 1.32;
+  }
+
+  /* Category Pills */
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .cat-btn {
+    padding: 7px 9px;
+    border-radius: 7px;
+    background: var(--ui-panel-2);
+    border: 1px solid var(--ui-border);
+    color: var(--paper);
+    font-size: 0.72rem;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .cat-btn:hover {
+    border-color: var(--gold);
+  }
+
+  .cat-btn.active {
+    background: var(--crimson);
+    border-color: var(--gold);
+    color: #FFFDF9;
+    font-weight: 700;
+  }
+
+  .toggle-row {
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-top: 18px;
-    padding-top: 14px;
-    border-top: 1px solid var(--ui-border);
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: #141210;
+    border: 1px solid var(--ui-border);
+    margin-bottom: 12px;
+    font-size: 0.76rem;
+  }
+
+  .toggle-row input[type="checkbox"] {
+    accent-color: var(--gold);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
   }
 
   /* Preview Stage */
-  .preview-panel {
-    background: var(--ui-panel);
-    border: 1px solid var(--ui-border);
-    border-radius: 14px;
-    padding: 18px;
+  .preview-col {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -478,14 +484,14 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 16px;
-    padding-bottom: 12px;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
     border-bottom: 1px solid var(--ui-border);
   }
 
   .preview-meta {
-    font-size: 0.78rem;
+    font-size: 0.75rem;
     color: var(--ui-muted);
   }
 
@@ -494,19 +500,19 @@
     overflow-x: auto;
     display: flex;
     justify-content: center;
-    padding: 8px 0 16px;
+    padding: 4px 0 12px;
   }
 
   /* =========================================================
-     PORTRAIT A4 NEWSPAPER SHEET (210mm x 297mm)
+     PORTRAIT A4 NEWSPAPER SHEET (210mm x 297mm -> 794px x 1123px)
      ========================================================= */
   .newspaper-sheet {
     width: var(--a4-w);
     min-height: var(--a4-h);
     background: var(--paper);
     color: var(--ink);
-    padding: 28px 34px;
-    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+    padding: 26px 32px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.6);
     position: relative;
     border: 1px solid #C8B89A;
     flex-shrink: 0;
@@ -518,6 +524,7 @@
     inset: 10px;
     border: 1px solid rgba(26, 24, 22, 0.35);
     pointer-events: none;
+    z-index: 3;
   }
 
   .newsprint-bw .photo-render {
@@ -525,55 +532,69 @@
   }
 
   .newsprint-warm .photo-render {
-    filter: sepia(32%) contrast(1.08) saturate(0.95);
+    filter: sepia(28%) contrast(1.08) saturate(0.95);
   }
 
-  /* Masthead */
+  /* Shared Masthead */
   .masthead {
     text-align: center;
     border-bottom: 3px double var(--ink);
-    padding-bottom: 10px;
-    margin-bottom: 12px;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+
+  .claim-stamp {
+    position: absolute;
+    top: 0;
+    right: 0;
+    border: 1.5px solid var(--crimson);
+    color: var(--crimson);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 2px 7px;
+    text-transform: uppercase;
+    background: rgba(255, 253, 248, 0.8);
   }
 
   .masthead-kicker {
-    font-size: 9.5px;
-    letter-spacing: 0.2em;
+    font-size: 9px;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--crimson);
     font-weight: 700;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
   }
 
   .masthead-title {
     font-family: 'UnifrakturMaguntia', 'Playfair Display', Georgia, serif;
-    font-size: 46px;
+    font-size: 44px;
     line-height: 1.02;
     color: var(--ink);
-    letter-spacing: 0.01em;
   }
 
   .masthead-sub {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
     color: var(--crimson-dark);
-    margin-top: 4px;
+    margin-top: 3px;
   }
 
   .dateline-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 9px;
+    font-size: 8.8px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     border-top: 1px solid var(--ink);
     border-bottom: 1px solid var(--ink);
-    padding: 5px 8px;
-    margin-bottom: 14px;
+    padding: 4px 8px;
+    margin-bottom: 12px;
     background: rgba(237, 226, 204, 0.55);
   }
 
@@ -581,11 +602,10 @@
     color: var(--crimson);
   }
 
-  /* Headline Zone */
   .headline-block {
     text-align: center;
-    margin-bottom: 14px;
-    padding-bottom: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 9px;
     border-bottom: 1.5px solid var(--ink);
   }
 
@@ -593,43 +613,73 @@
     display: inline-block;
     background: var(--crimson);
     color: #FFFDF8;
-    font-size: 9px;
+    font-size: 8.8px;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     padding: 2px 10px;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
 
   .main-headline {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 30px;
+    font-size: 28px;
     font-weight: 900;
     line-height: 1.08;
     text-transform: uppercase;
     color: var(--ink);
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
 
   .deck-line {
     font-family: 'Playfair Display', Georgia, serif;
     font-style: italic;
-    font-size: 13px;
+    font-size: 12.5px;
     color: var(--ink-muted);
   }
 
-  /* Option 1: Front Page Layout */
+  /* Custom Guest Spotlight Strip */
+  .guest-spotlight-bar {
+    border: 1px solid var(--ink);
+    background: rgba(237, 226, 204, 0.6);
+    padding: 7px 12px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .guest-spotlight-label {
+    font-size: 8.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    color: var(--crimson);
+  }
+
+  .guest-spotlight-names {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* =========================================================
+     LAYOUT 1: CLASSIC FRONT PAGE
+     ========================================================= */
   .frontpage-grid {
     display: grid;
-    grid-template-columns: 165px 1fr 165px;
-    gap: 14px;
-    margin-bottom: 14px;
+    grid-template-columns: 162px 1fr 162px;
+    gap: 13px;
+    margin-bottom: 12px;
     align-items: stretch;
   }
 
   .side-col {
     border: 1px solid rgba(26, 24, 22, 0.45);
-    padding: 10px;
+    padding: 9px;
     background: rgba(237, 226, 204, 0.35);
     display: flex;
     flex-direction: column;
@@ -638,46 +688,45 @@
 
   .side-col-title {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     text-transform: uppercase;
     text-align: center;
     border-bottom: 1px solid var(--ink);
     padding-bottom: 4px;
-    margin-bottom: 7px;
+    margin-bottom: 6px;
     color: var(--crimson-dark);
   }
 
   .side-col-sub {
-    font-size: 8.5px;
+    font-size: 8px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     text-align: center;
     color: var(--ink-muted);
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
 
   .side-col p, .side-col li {
-    font-size: 9.5px;
-    line-height: 1.42;
+    font-size: 9.2px;
+    line-height: 1.4;
     color: var(--ink);
   }
 
   .side-col ul {
     padding-left: 13px;
-    margin-top: 4px;
   }
 
   .side-col li {
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
 
   .mini-inset-img {
     width: 100%;
-    height: 92px;
+    height: 86px;
     object-fit: cover;
     border: 1px solid var(--ink);
-    margin-top: 8px;
+    margin-top: 7px;
   }
 
   .hero-center {
@@ -688,7 +737,7 @@
 
   .hero-frame {
     width: 100%;
-    height: 365px;
+    height: 345px;
     border: 2px solid var(--ink);
     padding: 4px;
     background: #FFFDF8;
@@ -703,11 +752,11 @@
   }
 
   .hero-caption {
-    font-size: 9.5px;
+    font-size: 9.2px;
     font-style: italic;
     color: var(--ink-muted);
     text-align: center;
-    margin-top: 6px;
+    margin-top: 5px;
   }
 
   .frontpage-bottom {
@@ -715,8 +764,8 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
     border-top: 2px solid var(--ink);
-    padding-top: 12px;
-    margin-bottom: 12px;
+    padding-top: 10px;
+    margin-bottom: 10px;
   }
 
   .bottom-box {
@@ -731,16 +780,16 @@
 
   .bottom-box h4 {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 10.5px;
+    font-size: 10px;
     text-transform: uppercase;
     text-align: center;
     color: var(--crimson-dark);
-    margin-bottom: 5px;
+    margin-bottom: 4px;
   }
 
   .bottom-box p, .bottom-box li {
-    font-size: 9.2px;
-    line-height: 1.4;
+    font-size: 9px;
+    line-height: 1.38;
   }
 
   .bottom-box ul {
@@ -750,9 +799,9 @@
   .signoff-banner {
     text-align: center;
     border-top: 1.5px solid var(--ink);
-    padding-top: 8px;
+    padding-top: 7px;
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -760,20 +809,126 @@
 
   .signoff-sub {
     font-family: 'Libre Baskerville', Georgia, serif;
-    font-size: 9px;
+    font-size: 8.8px;
     font-weight: 400;
     text-transform: none;
     color: var(--ink-muted);
     margin-top: 2px;
   }
 
-  /* Option 2: Full A4 Christmas Edition */
+  /* =========================================================
+     LAYOUT 2: 3-PHOTO STRIP CHRONICLE (anddsnap Style)
+     ========================================================= */
+  .strip-chronicle-grid {
+    display: grid;
+    grid-template-columns: 235px 1fr;
+    gap: 18px;
+    margin-bottom: 12px;
+  }
+
+  .strip-column {
+    background: #1A1816;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    border: 1.5px solid var(--ink);
+  }
+
+  .strip-frame {
+    background: #FFFDF8;
+    padding: 4px;
+  }
+
+  .strip-frame img {
+    width: 100%;
+    height: 195px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .strip-footer-tag {
+    color: var(--paper);
+    text-align: center;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 9.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding-top: 2px;
+  }
+
+  .chronicle-story-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .chronicle-article h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--ink);
+    margin-bottom: 5px;
+    line-height: 1.15;
+  }
+
+  .chronicle-article p {
+    font-size: 9.8px;
+    line-height: 1.52;
+    text-align: justify;
+    margin-bottom: 9px;
+  }
+
+  .pull-quote-box {
+    border-top: 2px solid var(--crimson);
+    border-bottom: 2px solid var(--crimson);
+    padding: 10px 12px;
+    margin: 10px 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 13px;
+    text-align: center;
+    color: var(--crimson-dark);
+    background: rgba(237, 226, 204, 0.45);
+  }
+
+  .chronicle-meta-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 8px;
+  }
+
+  .mini-card {
+    border: 1px solid var(--ink);
+    padding: 8px 10px;
+    background: rgba(255, 253, 248, 0.5);
+  }
+
+  .mini-card h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--crimson-dark);
+    margin-bottom: 4px;
+  }
+
+  .mini-card p {
+    font-size: 8.8px;
+    line-height: 1.4;
+    margin-bottom: 0;
+    text-align: left;
+  }
+
+  /* =========================================================
+     LAYOUT 3: THE FULL BROADSHEET EDITION
+     ========================================================= */
   .full-top-grid {
     display: grid;
-    grid-template-columns: 1.25fr 1fr;
-    gap: 16px;
-    margin-bottom: 12px;
-    padding-bottom: 12px;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 15px;
+    margin-bottom: 11px;
+    padding-bottom: 11px;
     border-bottom: 1.5px solid var(--ink);
   }
 
@@ -782,11 +937,11 @@
     font-size: 15px;
     font-weight: 700;
     color: var(--crimson-dark);
-    margin-bottom: 5px;
+    margin-bottom: 4px;
   }
 
   .byline-strip {
-    font-size: 8.5px;
+    font-size: 8.4px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--ink-muted);
@@ -796,8 +951,8 @@
   }
 
   .lead-story p {
-    font-size: 9.6px;
-    line-height: 1.48;
+    font-size: 9.4px;
+    line-height: 1.45;
     text-align: justify;
     margin-bottom: 6px;
   }
@@ -805,7 +960,7 @@
   .gallery-3 {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    gap: 7px;
   }
 
   .gallery-item {
@@ -822,7 +977,7 @@
   }
 
   .gallery-cap {
-    font-size: 8px;
+    font-size: 7.8px;
     text-align: center;
     padding: 3px 2px 1px;
     font-style: italic;
@@ -833,8 +988,8 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
-    margin-bottom: 12px;
-    padding-bottom: 12px;
+    margin-bottom: 11px;
+    padding-bottom: 11px;
     border-bottom: 1.5px solid var(--ink);
   }
 
@@ -850,18 +1005,18 @@
 
   .col-box h4 {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 700;
     text-transform: uppercase;
     color: var(--crimson-dark);
     border-bottom: 1px solid var(--ink);
     padding-bottom: 3px;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
 
   .col-box p, .col-box li {
-    font-size: 9px;
-    line-height: 1.42;
+    font-size: 8.9px;
+    line-height: 1.4;
     margin-bottom: 4px;
   }
 
@@ -872,50 +1027,116 @@
   .full-low-grid {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
-    gap: 14px;
+    gap: 13px;
   }
 
   .classifieds-box {
     background: rgba(237, 226, 204, 0.45);
     border: 1px solid var(--ink);
-    padding: 9px 11px;
+    padding: 8px 10px;
   }
 
   .classifieds-box h4 {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 10.5px;
+    font-size: 10px;
     text-transform: uppercase;
     text-align: center;
     letter-spacing: 0.08em;
     color: var(--crimson-dark);
     border-bottom: 1px solid var(--ink);
     padding-bottom: 3px;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
 
   .ad-item {
-    font-size: 8.8px;
-    line-height: 1.38;
-    margin-bottom: 5px;
+    font-size: 8.6px;
+    line-height: 1.36;
+    margin-bottom: 4px;
   }
 
   .ad-item strong {
     text-transform: uppercase;
-    font-size: 8.4px;
+    font-size: 8.2px;
   }
 
   .weather-horoscope {
     display: grid;
-    gap: 8px;
+    gap: 7px;
   }
 
   .wh-card {
     border: 1px solid rgba(26, 24, 22, 0.45);
-    padding: 8px 10px;
+    padding: 7px 9px;
     background: rgba(255, 253, 248, 0.45);
   }
 
   .wh-card h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 9.6px;
+    text-transform: uppercase;
+    color: var(--crimson-dark);
+    margin-bottom: 2px;
+  }
+
+  .wh-card p {
+    font-size: 8.6px;
+    line-height: 1.36;
+  }
+
+  /* =========================================================
+     LAYOUT 4: FESTIVE MAGAZINE / TABLOID COVER
+     ========================================================= */
+  .mag-cover-wrap {
+    position: relative;
+    border: 2.5px solid var(--ink);
+    background: #1A1816;
+    height: 755px;
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+
+  .mag-cover-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0.92;
+  }
+
+  .mag-overlay-top {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .mag-badge-box {
+    background: var(--crimson);
+    color: #FFFDF8;
+    padding: 7px 12px;
+    border: 1.5px solid #FFFDF8;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  }
+
+  .mag-callout-box {
+    background: rgba(246, 239, 224, 0.94);
+    color: var(--ink);
+    border: 1.5px solid var(--ink);
+    padding: 8px 11px;
+    max-width: 215px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  }
+
+  .mag-callout-box h4 {
     font-family: 'Playfair Display', Georgia, serif;
     font-size: 10px;
     text-transform: uppercase;
@@ -923,13 +1144,62 @@
     margin-bottom: 3px;
   }
 
-  .wh-card p {
-    font-size: 8.8px;
-    line-height: 1.38;
+  .mag-callout-box p {
+    font-size: 8.6px;
+    line-height: 1.35;
+  }
+
+  .mag-overlay-bottom {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 26px 20px 18px;
+    background: linear-gradient(to top, rgba(20, 18, 16, 0.96) 0%, rgba(20, 18, 16, 0.78) 65%, transparent 100%);
+    color: #FFFDF8;
+  }
+
+  .mag-cover-kicker {
+    display: inline-block;
+    background: var(--gold);
+    color: #191510;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 2px 9px;
+    margin-bottom: 6px;
+  }
+
+  .mag-cover-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.05;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+  }
+
+  .mag-cover-sub {
+    font-size: 10.5px;
+    line-height: 1.42;
+    color: #F6EFE0;
+    max-width: 640px;
+  }
+
+  .mag-cover-names {
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(246, 239, 224, 0.35);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 700;
   }
 
   .sheet-footer {
-    margin-top: 12px;
+    margin-top: 10px;
     padding-top: 6px;
     border-top: 1px solid var(--ink);
     display: flex;
@@ -954,10 +1224,10 @@
       margin: 0 !important;
       padding: 0 !important;
     }
-    .top-bar, .control-card, .preview-toolbar, .nav-footer {
+    .top-bar, .left-col, .right-col, .preview-toolbar {
       display: none !important;
     }
-    .app-shell, .workspace, .preview-panel, .sheet-viewport {
+    .app-shell, .workstation, .preview-col, .sheet-viewport {
       display: block !important;
       width: 100% !important;
       max-width: none !important;
@@ -984,249 +1254,98 @@
     <div class="brand-lockup">
       <div class="brand-star">✦</div>
       <div>
-        <div class="brand-title">THE MERRY TIMES</div>
-        <div class="brand-sub">Pasko sa Shu-Te 2026 • Liwanag ng Pasko • Filipino Student Organization (FiSO)</div>
+        <div class="brand-title">THE MERRY TIMES — Back-Station &amp; Booth Studio</div>
+        <div class="brand-sub">Pasko sa Shu-Te 2026 • Liwanag ng Pasko • Dec 24, 2026 (16:00–21:30) • Admin Bldg. B2 Outdoor Plaza</div>
       </div>
     </div>
-    <nav class="step-pills" id="stepPills" aria-label="Booth Steps">
-      <button type="button" class="step-pill active" data-step="0">1. Welcome</button>
-      <button type="button" class="step-pill" data-step="1">2. Format</button>
-      <button type="button" class="step-pill" data-step="2">3. Photo</button>
-      <button type="button" class="step-pill" data-step="3">4. Headline</button>
-      <button type="button" class="step-pill" data-step="4">5. Personalize</button>
-      <button type="button" class="step-pill" data-step="5">6. Preview &amp; Print</button>
-    </nav>
+    <div class="top-actions">
+      <label class="claim-pill" title="Edition / Claim Ticket Number">
+        CLAIM #
+        <input type="text" id="claimNumInput" value="001" maxlength="8" />
+      </label>
+      <button type="button" class="btn" id="btnNextGuest">Next Guest (+1)</button>
+      <button type="button" class="btn btn-primary" id="btnDownloadPng">Save High-Res PNG</button>
+      <button type="button" class="btn btn-gold" id="btnTopPrint">Print A4</button>
+    </div>
   </header>
 
-  <main class="workspace">
-    <!-- Left Control Panel -->
-    <section class="control-card" id="controlPanel">
-      <!-- Step 0: Welcome -->
-      <div class="step-view" data-step-view="0">
-        <div class="stage-kicker">Welcome to the Booth</div>
-        <h2 class="stage-title">THE MERRY TIMES – FiSO Christmas Special Edition</h2>
-        <p class="stage-desc">
-          Celebrate <strong>Liwanag ng Pasko</strong> at Shu-Te University on <strong>December 24, 2026 (16:00–21:30)</strong> at the Admin Building B2 Outdoor Plaza. Snap a photo via webcam, tethered DSLR hot folder, or upload from your device to print a classic vintage A4 newspaper souvenir.
-        </p>
-        <div class="option-stack">
-          <div class="choice-box selected" style="cursor:default;">
-            <div class="choice-top">
-              <span class="choice-name">Event Highlights</span>
-              <span class="badge">Dec 24, 2026</span>
-            </div>
-            <div class="choice-sub">
-              Karaoke showdown, festive dinner, party games, 25 mystery raffle prizes, and NT$200 unisex exchange gift swap.
-            </div>
-          </div>
-          <div class="choice-box" style="cursor:default;">
-            <div class="choice-top">
-              <span class="choice-name">DSLR &amp; Printer Ready</span>
-              <span class="badge">Portrait A4</span>
-            </div>
-            <div class="choice-sub">
-              Works with webcam, USB webcam utility / HDMI capture DSLR, or Chrome/Edge tethered hot-folder watching, plus PNG &amp; A4 print output.
-            </div>
-          </div>
+  <main class="workstation">
+    <!-- COLUMN 1: CAMERA / DSLR / PHOTO SLOTS -->
+    <section class="panel-card left-col">
+      <div class="panel-kicker">Station 1 • Capture &amp; Photos</div>
+      <h2 class="panel-heading">Camera, DSLR &amp; Photo Slots</h2>
+
+      <div class="field-group">
+        <label class="field-label" for="cameraSelect">Webcam / DSLR Video Input</label>
+        <select id="cameraSelect" class="select-ctrl">
+          <option value="">Default Camera / Select Device</option>
+        </select>
+      </div>
+
+      <div class="camera-box">
+        <video id="camVideo" class="cam-video mirrored" autoplay playsinline muted></video>
+        <div class="cam-placeholder" id="camPlaceholder">
+          Click <strong>Start Camera</strong> for webcam/DSLR live view, <strong>Watch DSLR Folder</strong> for tethered shots, or <strong>Upload Photo(s)</strong>.
         </div>
-        <div class="btn-row">
-          <button type="button" class="btn" id="btnLoadSample">Load Sample Pasko Photos</button>
+        <div class="countdown-overlay" id="countdownOverlay">3</div>
+        <div class="flash-overlay" id="flashOverlay"></div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn" id="btnStartCam">Start Camera</button>
+        <button type="button" class="btn btn-gold" id="btnSnapCountdown">3-2-1 Snap</button>
+        <button type="button" class="btn" id="btnMirrorToggle">Mirror: ON</button>
+      </div>
+
+      <div class="btn-row">
+        <label class="btn" style="cursor:pointer;">
+          Upload Photo(s)
+          <input type="file" id="fileInput" accept="image/*" multiple hidden />
+        </label>
+        <button type="button" class="btn" id="btnWatchFolder">Watch DSLR Folder</button>
+        <button type="button" class="btn" id="btnDemoPhotos">Reset Sample</button>
+      </div>
+
+      <div class="field-label">Photo Slots <span class="field-hint">(Click slot to target next shot)</span></div>
+      <div class="slot-strip">
+        <div class="slot-card active-slot" data-slot="0" id="slotCard0">
+          <img id="slotThumb0" class="slot-thumb" alt="Slot 1" />
+          <div class="slot-label">Photo 1 (Hero)</div>
         </div>
-        <div class="nav-footer">
-          <span></span>
-          <button type="button" class="btn btn-primary" data-next="1">Choose Newspaper Format →</button>
+        <div class="slot-card" data-slot="1" id="slotCard1">
+          <img id="slotThumb1" class="slot-thumb" alt="Slot 2" />
+          <div class="slot-label">Photo 2</div>
+        </div>
+        <div class="slot-card" data-slot="2" id="slotCard2">
+          <img id="slotThumb2" class="slot-thumb" alt="Slot 3" />
+          <div class="slot-label">Photo 3</div>
         </div>
       </div>
 
-      <!-- Step 1: Choose Format -->
-      <div class="step-view hidden" data-step-view="1">
-        <div class="stage-kicker">Step 2 of 6</div>
-        <h2 class="stage-title">Choose Your Newspaper Format</h2>
-        <p class="stage-desc">Pick a personalized single-hero front page or a multi-column full A4 Christmas edition.</p>
-        <div class="option-stack">
-          <button type="button" class="choice-box selected" id="fmtFrontPage" data-format="frontpage">
-            <div class="choice-top">
-              <span class="choice-name">Option 1: My Christmas Front Page</span>
-              <span class="badge">1 Photo</span>
-            </div>
-            <div class="choice-sub">
-              Personalized front page featuring one main portrait, custom headline &amp; story, side event/extra columns, and cheers/details boxes.
-            </div>
-          </button>
-          <button type="button" class="choice-box" id="fmtFullEdition" data-format="full">
-            <div class="choice-top">
-              <span class="choice-name">Option 2: The Full Christmas Edition</span>
-              <span class="badge">Up to 3 Photos</span>
-            </div>
-            <div class="choice-sub">
-              Full A4 broadsheet with lead story, 3-photo gallery, program highlights, department thanks, trivia, classifieds, and weather/horoscope.
-            </div>
-          </button>
-        </div>
-        <div class="nav-footer">
-          <button type="button" class="btn" data-prev="0">← Back</button>
-          <button type="button" class="btn btn-primary" data-next="2">Take or Upload Photo →</button>
-        </div>
-      </div>
-
-      <!-- Step 2: Take or Upload Photo -->
-      <div class="step-view hidden" data-step-view="2">
-        <div class="stage-kicker">Step 3 of 6</div>
-        <h2 class="stage-title">Take, Watch DSLR, or Upload Photo</h2>
-        <p class="stage-desc">Capture live with countdown, watch a tethered DSLR folder, or upload photos from your device.</p>
-
-        <div class="field-group">
-          <label class="field-label" for="cameraSelect">Camera / DSLR Webcam Input</label>
-          <select id="cameraSelect" class="select-ctrl">
-            <option value="">Select camera or click Start Camera</option>
-          </select>
-        </div>
-
-        <div class="camera-box">
-          <video id="camVideo" class="cam-video mirrored" autoplay playsinline muted></video>
-          <div class="cam-placeholder" id="camPlaceholder">
-            Camera is off. Click <strong>Start Camera</strong> for webcam/DSLR live view, <strong>Watch DSLR Folder</strong> for tethered shooting, or <strong>Upload Photo</strong>.
-          </div>
-          <div class="countdown-overlay" id="countdownOverlay">3</div>
-          <div class="flash-overlay" id="flashOverlay"></div>
-        </div>
-
-        <div class="btn-row">
-          <button type="button" class="btn" id="btnStartCam">Start Camera</button>
-          <button type="button" class="btn btn-gold" id="btnSnapCountdown">3-2-1 Snap</button>
-          <button type="button" class="btn" id="btnMirrorToggle">Mirror: ON</button>
-        </div>
-
-        <div class="btn-row">
-          <label class="btn" style="cursor:pointer;">
-            Upload Photo(s)
-            <input type="file" id="fileInput" accept="image/*" multiple hidden />
-          </label>
-          <button type="button" class="btn" id="btnWatchFolder">Watch DSLR Folder</button>
-          <button type="button" class="btn" id="btnDemoPhotos">Sample Photos</button>
-        </div>
-
-        <div class="slot-strip">
-          <div class="slot-card active-slot" data-slot="0" id="slotCard0">
-            <img id="slotThumb0" class="slot-thumb" alt="Photo 1" />
-            <div class="slot-label">Photo 1 (Main)</div>
-          </div>
-          <div class="slot-card hidden-slot" data-slot="1" id="slotCard1">
-            <img id="slotThumb1" class="slot-thumb" alt="Photo 2" />
-            <div class="slot-label">Photo 2</div>
-          </div>
-          <div class="slot-card hidden-slot" data-slot="2" id="slotCard2">
-            <img id="slotThumb2" class="slot-thumb" alt="Photo 3" />
-            <div class="slot-label">Photo 3</div>
-          </div>
-        </div>
-
-        <div class="nav-footer">
-          <button type="button" class="btn" data-prev="1">← Back</button>
-          <button type="button" class="btn btn-primary" data-next="3">Choose Headline →</button>
-        </div>
-      </div>
-
-      <!-- Step 3: Choose Headline -->
-      <div class="step-view hidden" data-step-view="3">
-        <div class="stage-kicker">Step 4 of 6</div>
-        <h2 class="stage-title">Choose Your Headline Category</h2>
-        <p class="stage-desc">Select one of the preloaded Pasko categories or customize the headline directly.</p>
-
-        <div class="category-grid" id="categoryGrid"></div>
-
-        <div class="field-group">
-          <label class="field-label" for="headlineInput">Front-Page Headline</label>
-          <input type="text" id="headlineInput" class="input-ctrl" />
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="deckInput">Subheadline / Deck</label>
-          <input type="text" id="deckInput" class="input-ctrl" />
-        </div>
-
-        <div class="nav-footer">
-          <button type="button" class="btn" data-prev="2">← Back</button>
-          <button type="button" class="btn btn-primary" data-next="4">Personalize Copy →</button>
-        </div>
-      </div>
-
-      <!-- Step 4: Personalize -->
-      <div class="step-view hidden" data-step-view="4">
-        <div class="stage-kicker">Step 5 of 6</div>
-        <h2 class="stage-title">Personalize Your Edition</h2>
-        <p class="stage-desc">Add guest details, group/department name, and your festive story or caption.</p>
-
-        <div class="field-group">
-          <label class="field-label" for="guestNameInput">Guest Name(s)</label>
-          <input type="text" id="guestNameInput" class="input-ctrl" placeholder="e.g., Maria Santos &amp; Barkada" />
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="groupNameInput">Group / Department / Organization</label>
-          <input type="text" id="groupNameInput" class="input-ctrl" placeholder="e.g., FiSO Shu-Te • Dept. of CSIE" />
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="storyInput">Custom Story / Christmas Message</label>
-          <textarea id="storyInput" class="textarea-ctrl" placeholder="Write your Christmas shoutout, favorite Pasko memory, or photo caption..."></textarea>
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="cheersInput">Cheers / Wishes Box Text</label>
-          <input type="text" id="cheersInput" class="input-ctrl" placeholder="Warmest Pasko wishes from Shu-Te!" />
-        </div>
-
-        <div class="nav-footer">
-          <button type="button" class="btn" data-prev="3">← Back</button>
-          <button type="button" class="btn btn-primary" data-next="5">Preview &amp; Print →</button>
-        </div>
-      </div>
-
-      <!-- Step 5: Preview & Print -->
-      <div class="step-view hidden" data-step-view="5">
-        <div class="stage-kicker">Step 6 of 6</div>
-        <h2 class="stage-title">Preview, Save PNG &amp; Print A4</h2>
-        <p class="stage-desc">Adjust ink tone, export a high-resolution A4 PNG, or print directly to your connected printer.</p>
-
-        <div class="field-group">
-          <label class="field-label" for="inkToneSelect">Photo &amp; Print Tone</label>
-          <select id="inkToneSelect" class="select-ctrl">
-            <option value="newsprint-bw">Vintage Newsprint B&amp;W</option>
-            <option value="newsprint-warm">Warm Editorial Sepia/Color</option>
-          </select>
-        </div>
-
-        <div class="btn-row">
-          <button type="button" class="btn btn-gold" id="btnPrintA4">Print A4 Newspaper</button>
-          <button type="button" class="btn btn-primary" id="btnDownloadPng">Download High-Res PNG</button>
-        </div>
-
-        <div class="btn-row">
-          <button type="button" class="btn" id="btnNewGuest">Next Guest (Reset)</button>
-        </div>
-
-        <div class="nav-footer">
-          <button type="button" class="btn" data-prev="4">← Back to Edit</button>
-          <button type="button" class="btn" data-next="1">Switch Format</button>
-        </div>
+      <div class="field-group" style="margin-top:10px;">
+        <label class="field-label" for="inkToneSelect">Print Ink &amp; Photo Filter</label>
+        <select id="inkToneSelect" class="select-ctrl">
+          <option value="newsprint-bw">Vintage Newsprint B&amp;W</option>
+          <option value="newsprint-warm">Warm Editorial Sepia / Color</option>
+        </select>
       </div>
     </section>
 
-    <!-- Right Live A4 Newspaper Preview -->
-    <section class="preview-panel">
+    <!-- COLUMN 2: LIVE PORTRAIT A4 NEWSPAPER PREVIEW -->
+    <section class="panel-card preview-col">
       <div class="preview-toolbar">
         <div class="preview-meta" id="previewMeta">
-          Format: <strong>My Christmas Front Page</strong> • Portrait A4 (210 × 297 mm)
+          Active: <strong>Layout 1 — Classic Front Page</strong> • Portrait A4 (210 × 297 mm)
         </div>
         <div class="btn-row" style="margin-bottom:0;">
-          <button type="button" class="btn" id="btnQuickFormatToggle">Switch to Full Edition</button>
-          <button type="button" class="btn btn-gold" id="btnTopPrint">Print A4</button>
+          <button type="button" class="btn btn-gold" id="btnPrintA4">Print A4 Edition</button>
         </div>
       </div>
 
       <div class="sheet-viewport">
         <article class="newspaper-sheet newsprint-bw" id="newspaperSheet">
           <header class="masthead">
+            <div class="claim-stamp" id="outClaimStamp">EDITION #001</div>
             <div class="masthead-kicker">Tatler &amp; Broadsheet Special • Est. Shu-Te 2026</div>
             <div class="masthead-title">THE MERRY TIMES</div>
             <div class="masthead-sub">PASKO SA SHU-TE 2026 • LIWANAG NG PASKO • SPECIAL CHRISTMAS EDITION</div>
@@ -1238,14 +1357,25 @@
             <span>FiSO SPECIAL • <strong>PRICELESS</strong></span>
           </div>
 
-          <div class="headline-block">
+          <!-- Shared Headline Block (Layouts 1, 2, 3) -->
+          <div class="headline-block" id="sharedHeadlineBlock">
             <div class="cat-tag" id="outCategory">CHRISTMAS</div>
             <h1 class="main-headline" id="outHeadline">LIWANAG NG PASKO SHINES BRIGHT!</h1>
-            <div class="deck-line" id="outDeck">Featuring <span id="outGuestInline">Our Valued Pasko Guest</span> — <span id="outGroupInline">FiSO Shu-Te Community</span></div>
+            <div class="deck-line" id="outDeck">
+              Special Christmas Edition Featuring <strong id="outDeckNames">Our Valued Pasko Guests</strong>
+            </div>
           </div>
 
-          <!-- Option 1: Front Page Body -->
-          <div id="frontPageBody">
+          <!-- Dedicated Featured Names Banner (Toggleable) -->
+          <div class="guest-spotlight-bar" id="guestSpotlightBar">
+            <span class="guest-spotlight-label" id="outSpotlightTitle">★ IN THE SPOTLIGHT TONIGHT:</span>
+            <span class="guest-spotlight-names" id="outSpotlightNames">Maria Santos, Juan Dela Cruz &amp; Barkada • FiSO Shu-Te</span>
+          </div>
+
+          <!-- =================================================
+               LAYOUT 1: CLASSIC FRONT PAGE
+               ================================================= -->
+          <div id="layoutView1">
             <div class="frontpage-grid">
               <aside class="side-col">
                 <div>
@@ -1259,14 +1389,14 @@
                     <li>Games, 25 mystery raffle prizes &amp; NT$200 exchange gift</li>
                   </ul>
                 </div>
-                <img id="sideInsetImg" class="mini-inset-img photo-render" alt="Festive inset" />
+                <img id="l1InsetImg" class="mini-inset-img photo-render" alt="Festive inset" />
               </aside>
 
               <div class="hero-center">
                 <div class="hero-frame">
-                  <img id="heroPhotoImg" class="photo-render" alt="Main Christmas Photo" />
+                  <img id="l1HeroImg" class="photo-render" alt="Main Christmas Portrait" />
                 </div>
-                <div class="hero-caption" id="outCaption">
+                <div class="hero-caption" id="outCaption1">
                   Captured live at Pasko sa Shu-Te 2026 — where every star feels like home.
                 </div>
               </div>
@@ -1275,13 +1405,13 @@
                 <div>
                   <div class="side-col-title">Special Day Extra!</div>
                   <div class="side-col-sub">Holiday Bulletin</div>
-                  <p id="outExtraStory">
+                  <p id="outExtraStory1">
                     Tonight’s spotlight shines on holiday cheer, warm laughter, and the spirit of bayanihan far from home as Shu-Te gathers under the Christmas lights.
                   </p>
                 </div>
                 <div style="border-top:1px dashed var(--ink); padding-top:6px; margin-top:8px;">
-                  <div class="side-col-sub" style="margin-bottom:2px;">Spotlight By</div>
-                  <p style="text-align:center; font-weight:700;" id="outGuestSide">Guest of Honor</p>
+                  <div class="side-col-sub" style="margin-bottom:2px;">Featured Guests</div>
+                  <p style="text-align:center; font-weight:700;" id="outSideNames1">Maria Santos &amp; Barkada</p>
                 </div>
               </aside>
             </div>
@@ -1297,7 +1427,7 @@
               </div>
               <div class="bottom-box">
                 <h4>Cheers to You!</h4>
-                <p style="text-align:center;" id="outCheers">
+                <p style="text-align:center;" id="outCheers1">
                   Wishing you a bright, joyful Pasko filled with warmth, music, and friendship!
                 </p>
               </div>
@@ -1318,13 +1448,72 @@
             </div>
           </div>
 
-          <!-- Option 2: Full A4 Christmas Edition Body -->
-          <div id="fullEditionBody" class="hidden">
+          <!-- =================================================
+               LAYOUT 2: 3-PHOTO STRIP CHRONICLE
+               ================================================= -->
+          <div id="layoutView2" class="hidden">
+            <div class="strip-chronicle-grid">
+              <div class="strip-column">
+                <div class="strip-frame">
+                  <img id="l2StripImg0" class="photo-render" alt="Pose 1" />
+                </div>
+                <div class="strip-frame">
+                  <img id="l2StripImg1" class="photo-render" alt="Pose 2" />
+                </div>
+                <div class="strip-frame">
+                  <img id="l2StripImg2" class="photo-render" alt="Pose 3" />
+                </div>
+                <div class="strip-footer-tag">PASKO SA SHU-TE • PHOTO STRIP</div>
+              </div>
+
+              <div class="chronicle-story-col">
+                <article class="chronicle-article">
+                  <h3 id="outStripTitle">Three Poses, One Unforgettable Christmas Night at Shu-Te</h3>
+                  <div class="byline-strip">
+                    Starring <strong id="outStripNames">Maria Santos &amp; Barkada</strong> • <span id="outStripGroup">FiSO Shu-Te</span>
+                  </div>
+                  <p id="outStripStory">
+                    Captured inside the Pasko sa Shu-Te Photo Booth on December 24, 2026, these three snapshots freeze the laughter, holiday outfits, and warm camaraderie of Liwanag ng Pasko at the Admin Building B2 Outdoor Plaza.
+                  </p>
+                  <p>
+                    From singing timeless Christmas classics on the karaoke stage to sharing dinner and trading NT$200 mystery gifts, every frame tells the story of a Filipino community celebrating home away from home.
+                  </p>
+
+                  <div class="pull-quote-box" id="outStripQuote">
+                    “Wishing you a bright, joyful Pasko filled with warmth, music, and friendship!”
+                  </div>
+                </article>
+
+                <div class="chronicle-meta-cards">
+                  <div class="mini-card">
+                    <h4>Tonight’s Lineup</h4>
+                    <p>
+                      • 16:00 Plaza Opening<br />
+                      • Festive Dinner &amp; Karaoke<br />
+                      • Games &amp; 25 Mystery Prizes<br />
+                      • NT$200 Exchange Gift
+                    </p>
+                  </div>
+                  <div class="mini-card">
+                    <h4>Souvenir Note</h4>
+                    <p>
+                      Printed exclusively for <strong id="outStripNoteNames">our guests</strong> by the Filipino Student Organization (FiSO) at Shu-Te University.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- =================================================
+               LAYOUT 3: THE FULL BROADSHEET EDITION
+               ================================================= -->
+          <div id="layoutView3" class="hidden">
             <div class="full-top-grid">
               <article class="lead-story">
                 <h3 id="outLeadTitle">Liwanag ng Pasko Brings Home Away From Home</h3>
                 <div class="byline-strip">
-                  By <strong id="outBylineGuest">Featured Guest</strong> • <span id="outBylineGroup">FiSO Shu-Te</span> • Dec 24, 2026
+                  Featuring <strong id="outBylineGuest">Featured Guest</strong> • <span id="outBylineGroup">FiSO Shu-Te</span> • Dec 24, 2026
                 </div>
                 <p id="outFullStory">
                   Students, friends, and faculty gathered at the Admin Building B2 Outdoor Plaza for Pasko sa Shu-Te 2026 under the theme "Liwanag ng Pasko." From soulful karaoke performances and hearty holiday dinner tables to lively games and gift exchanges, the night celebrated togetherness and Christmas joy.
@@ -1337,15 +1526,15 @@
               <div>
                 <div class="gallery-3">
                   <div class="gallery-item">
-                    <img id="galImg0" class="photo-render" alt="Gallery Photo 1" />
+                    <img id="l3GalImg0" class="photo-render" alt="Gallery 1" />
                     <div class="gallery-cap">Scene I</div>
                   </div>
                   <div class="gallery-item">
-                    <img id="galImg1" class="photo-render" alt="Gallery Photo 2" />
+                    <img id="l3GalImg1" class="photo-render" alt="Gallery 2" />
                     <div class="gallery-cap">Scene II</div>
                   </div>
                   <div class="gallery-item">
-                    <img id="galImg2" class="photo-render" alt="Gallery Photo 3" />
+                    <img id="l3GalImg2" class="photo-render" alt="Gallery 3" />
                     <div class="gallery-cap">Scene III</div>
                   </div>
                 </div>
@@ -1366,7 +1555,7 @@
               <div class="col-box">
                 <h4>Department &amp; FiSO Thanks</h4>
                 <p>
-                  Sincere gratitude to the <strong>Filipino Student Organization (FiSO)</strong> officers, event volunteers, student departments, and all participants making Pasko sa Shu-Te unforgettable.
+                  Sincere gratitude to the <strong>Filipino Student Organization (FiSO)</strong> officers, event volunteers, student departments, and <strong id="outThanksNames">all our guests</strong> making Pasko sa Shu-Te unforgettable.
                 </p>
                 <p id="outCheersFull" style="font-style:italic; color:var(--crimson-dark);">
                   Wishing you a bright, joyful Pasko!
@@ -1414,6 +1603,42 @@
             </div>
           </div>
 
+          <!-- =================================================
+               LAYOUT 4: FESTIVE MAGAZINE / TABLOID COVER
+               ================================================= -->
+          <div id="layoutView4" class="hidden">
+            <div class="mag-cover-wrap">
+              <img id="l4CoverImg" class="mag-cover-img photo-render" alt="Magazine Cover Portrait" />
+
+              <div class="mag-overlay-top">
+                <div class="mag-badge-box">
+                  SPECIAL COLLECTOR’S COVER<br />
+                  DEC 24, 2026 • SHU-TE
+                </div>
+                <div class="mag-callout-box">
+                  <h4>Inside Tonight’s Issue</h4>
+                  <p>
+                    ★ Karaoke Battle &amp; Dinner<br />
+                    ★ 25 Mystery Raffle Prizes<br />
+                    ★ NT$200 Gift Exchange<br />
+                    ★ Admin Bldg. B2 Plaza
+                  </p>
+                </div>
+              </div>
+
+              <div class="mag-overlay-bottom">
+                <div class="mag-cover-kicker" id="outMagCategory">CHRISTMAS COVER STORY</div>
+                <div class="mag-cover-title" id="outMagHeadline">LIWANAG NG PASKO SHINES BRIGHT!</div>
+                <div class="mag-cover-sub" id="outMagStory">
+                  Celebrating Pasko sa Shu-Te 2026 under Liwanag ng Pasko with karaoke, dinner, games, 25 mystery raffle prizes, and our NT$200 exchange gift swap!
+                </div>
+                <div class="mag-cover-names" id="outMagNames">
+                  STARRING: Maria Santos &amp; Barkada • FiSO Shu-Te
+                </div>
+              </div>
+            </div>
+          </div>
+
           <footer class="sheet-footer">
             <span>THE MERRY TIMES • PASKO SA SHU-TE 2026</span>
             <span>LIWANAG NG PASKO • PORTRAIT A4 EDITION</span>
@@ -1421,50 +1646,150 @@
         </article>
       </div>
     </section>
+
+    <!-- COLUMN 3: LAYOUT PICKER & GUEST CUSTOMIZATION -->
+    <section class="panel-card right-col">
+      <div class="panel-kicker">Station 2 • Layout &amp; Names</div>
+      <h2 class="panel-heading">Choose Layout &amp; Personalize</h2>
+
+      <div class="field-label">Select Newspaper Layout (4 Templates)</div>
+      <div class="layout-grid" id="layoutGrid">
+        <button type="button" class="layout-card selected" data-layout="1">
+          <div class="layout-num">Layout 1</div>
+          <div class="layout-name">Classic Front Page</div>
+          <div class="layout-desc">1 hero portrait + flanking event &amp; extra columns</div>
+        </button>
+        <button type="button" class="layout-card" data-layout="2">
+          <div class="layout-num">Layout 2</div>
+          <div class="layout-name">3-Photo Strip Chronicle</div>
+          <div class="layout-desc">Vertical 3-pose photobooth strip alongside story</div>
+        </button>
+        <button type="button" class="layout-card" data-layout="3">
+          <div class="layout-num">Layout 3</div>
+          <div class="layout-name">Full Broadsheet Edition</div>
+          <div class="layout-desc">Multi-column news, 3-photo gallery, trivia &amp; ads</div>
+        </button>
+        <button type="button" class="layout-card" data-layout="4">
+          <div class="layout-num">Layout 4</div>
+          <div class="layout-name">Festive Magazine Cover</div>
+          <div class="layout-desc">Full-bleed cover portrait with banner &amp; callouts</div>
+        </button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="guestNamesInput">
+          Guest Name(s) in Newspaper <span class="field-hint">(Printed in headline &amp; story)</span>
+        </label>
+        <input type="text" id="guestNamesInput" class="input-ctrl" placeholder="e.g., Maria Santos, Juan Dela Cruz &amp; Barkada" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="groupNameInput">Group / Department / Section</label>
+        <input type="text" id="groupNameInput" class="input-ctrl" placeholder="e.g., FiSO • Dept. of CSIE" />
+      </div>
+
+      <div class="toggle-row">
+        <span>Include Guest Names in Main Headline</span>
+        <input type="checkbox" id="chkNameInHeadline" />
+      </div>
+
+      <div class="toggle-row">
+        <span>Show Dedicated Spotlight Banner</span>
+        <input type="checkbox" id="chkSpotlightBanner" checked />
+      </div>
+
+      <div class="field-label">Headline Category Presets</div>
+      <div class="category-grid" id="categoryGrid"></div>
+
+      <div class="field-group">
+        <label class="field-label" for="headlineInput">Custom Headline Text</label>
+        <input type="text" id="headlineInput" class="input-ctrl" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="storyInput">Story / Caption / Message</label>
+        <textarea id="storyInput" class="textarea-ctrl"></textarea>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="cheersInput">Cheers / Quote Box</label>
+        <input type="text" id="cheersInput" class="input-ctrl" />
+      </div>
+    </section>
   </main>
 </div>
 
 <script>
   const CATEGORIES = [
-    { key: "Breaking News", headline: "CHRISTMAS PARTY TAKES OVER SHU-TE!", deck: "Holiday excitement sweeps Admin Bldg. B2 as Pasko sa Shu-Te begins." },
-    { key: "Celebrity", headline: "LOCAL SUPERSTAR STEALS THE SPOTLIGHT!", deck: "Red-carpet festive energy arrives at the Liwanag ng Pasko stage." },
-    { key: "Entertainment", headline: "KARAOKE CHAMPIONS PREPARE FOR BATTLE!", deck: "Crowd-favorite anthems and holiday duets take center stage tonight." },
-    { key: "Fashion", headline: "BEST-DRESSED GUEST SPOTTED!", deck: "Festive outfits and holiday flair turn heads across the plaza." },
-    { key: "Community", headline: "FRIENDSHIP IS THE GREATEST GIFT!", deck: "FiSO brings together students and friends for a home away from home." },
-    { key: "Mystery", headline: "25 MYSTERY PRIZES, ZERO CLUES!", deck: "Suspense builds as raffle tickets and gift swaps keep everyone guessing." },
-    { key: "Christmas", headline: "LIWANAG NG PASKO SHINES BRIGHT!", deck: "Warm lights, shared tables, and Christmas cheer illuminate Shu-Te." },
-    { key: "Funny News", headline: "OFFICIALLY HERE FOR THE CHRISTMAS FOOD!", deck: "Top priority confirmed: festive feast, treats, and endless laughs." }
+    { key: "Breaking News", headline: "CHRISTMAS PARTY TAKES OVER SHU-TE!" },
+    { key: "Celebrity", headline: "LOCAL SUPERSTAR STEALS THE SPOTLIGHT!" },
+    { key: "Entertainment", headline: "KARAOKE CHAMPIONS PREPARE FOR BATTLE!" },
+    { key: "Fashion", headline: "BEST-DRESSED GUEST SPOTTED!" },
+    { key: "Community", headline: "FRIENDSHIP IS THE GREATEST GIFT!" },
+    { key: "Mystery", headline: "25 MYSTERY PRIZES, ZERO CLUES!" },
+    { key: "Christmas", headline: "LIWANAG NG PASKO SHINES BRIGHT!" },
+    { key: "Funny News", headline: "OFFICIALLY HERE FOR THE CHRISTMAS FOOD!" }
   ];
 
-  function makePlaceholderDataUrl(label, bgHex, accentHex) {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
-      <rect width="800" height="600" fill="${bgHex}"/>
-      <rect x="28" y="28" width="744" height="544" fill="none" stroke="${accentHex}" stroke-width="4"/>
-      <text x="400" y="255" text-anchor="middle" fill="${accentHex}" font-family="Georgia, serif" font-size="38" font-weight="bold">PASKO SA SHU-TE 2026</text>
-      <text x="400" y="305" text-anchor="middle" fill="#2A2520" font-family="Georgia, serif" font-size="26">Liwanag ng Pasko • FiSO</text>
-      <text x="400" y="365" text-anchor="middle" fill="#5A5248" font-family="Georgia, serif" font-size="22">${label}</text>
-    </svg>`;
-    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  // Crisp HTML5 Canvas Sample Photos (never break on GitHub Pages or offline)
+  function generateCanvasSample(title, subtitle, bgHex, accentHex) {
+    const c = document.createElement("canvas");
+    c.width = 900;
+    c.height = 675;
+    const ctx = c.getContext("2d");
+
+    ctx.fillStyle = bgHex;
+    ctx.fillRect(0, 0, c.width, c.height);
+
+    // Decorative border
+    ctx.strokeStyle = accentHex;
+    ctx.lineWidth = 8;
+    ctx.strokeRect(28, 28, c.width - 56, c.height - 56);
+
+    ctx.strokeStyle = "rgba(26, 24, 22, 0.35)";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(44, 44, c.width - 88, c.height - 88);
+
+    // Festive Star Emblem
+    ctx.fillStyle = accentHex;
+    ctx.font = "bold 46px Georgia, serif";
+    ctx.textAlign = "center";
+    ctx.fillText("✦  PASKO SA SHU-TE 2026  ✦", c.width / 2, 235);
+
+    ctx.fillStyle = "#1A1816";
+    ctx.font = "bold 36px Georgia, serif";
+    ctx.fillText(title, c.width / 2, 325);
+
+    ctx.fillStyle = "#4A453F";
+    ctx.font = "italic 25px Georgia, serif";
+    ctx.fillText(subtitle, c.width / 2, 385);
+
+    ctx.fillStyle = accentHex;
+    ctx.font = "bold 20px Georgia, serif";
+    ctx.fillText("Liwanag ng Pasko • Filipino Student Organization (FiSO)", c.width / 2, 470);
+
+    return c.toDataURL("image/jpeg", 0.92);
   }
 
   const SAMPLE_PHOTOS = [
-    makePlaceholderDataUrl("Main Festivities • Dec 24, 2026", "#EFE4CE", "#9E2A2B"),
-    makePlaceholderDataUrl("Karaoke & Plaza Lights", "#E8DEC6", "#1A1816"),
-    makePlaceholderDataUrl("Barkada & Gift Swap Cheer", "#F2E9D5", "#751C1D")
+    generateCanvasSample("MAIN FRONT-PAGE PORTRAIT", "Admin Bldg. B2 Outdoor Plaza • Dec 24, 2026", "#EFE3CA", "#9E2A2B"),
+    generateCanvasSample("KARAOKE & FESTIVE LIGHTS", "Pose #2 • Snapshot Memory", "#E7DAC0", "#1A1816"),
+    generateCanvasSample("BARKADA & GIFT EXCHANGE", "Pose #3 • 25 Mystery Prizes & NT$200 Swap", "#F3E9D4", "#751C1D")
   ];
 
   const state = {
-    step: 0,
-    format: "frontpage", // "frontpage" | "full"
+    layout: "1",
+    claimNum: "001",
     category: "Christmas",
     headline: CATEGORIES[6].headline,
-    deck: CATEGORIES[6].deck,
-    guestName: "",
+    guestNames: "Maria Santos & Barkada",
     groupName: "FiSO • Shu-Te University",
+    nameInHeadline: false,
+    showSpotlight: true,
     story: "Celebrating Pasko sa Shu-Te 2026 under Liwanag ng Pasko with karaoke, dinner, games, 25 mystery raffle prizes, and our NT$200 exchange gift swap!",
-    cheers: "Wishing you a bright, joyful Pasko filled with warmth and friendship!",
+    cheers: "Wishing you a bright, joyful Pasko filled with warmth, music, and friendship!",
     inkTone: "newsprint-bw",
-    photos: [SAMPLE_PHOTOS[0], SAMPLE_PHOTOS[1], SAMPLE_PHOTOS[2]],
+    photos: [...SAMPLE_PHOTOS],
     activeSlot: 0,
     mirrored: true,
     stream: null,
@@ -1473,62 +1798,49 @@
   };
 
   const els = {
-    stepViews: document.querySelectorAll(".step-view"),
-    stepPills: document.querySelectorAll(".step-pill"),
-    categoryGrid: document.getElementById("categoryGrid"),
-    headlineInput: document.getElementById("headlineInput"),
-    deckInput: document.getElementById("deckInput"),
-    guestNameInput: document.getElementById("guestNameInput"),
-    groupNameInput: document.getElementById("groupNameInput"),
-    storyInput: document.getElementById("storyInput"),
-    cheersInput: document.getElementById("cheersInput"),
-    inkToneSelect: document.getElementById("inkToneSelect"),
-    newspaperSheet: document.getElementById("newspaperSheet"),
-    frontPageBody: document.getElementById("frontPageBody"),
-    fullEditionBody: document.getElementById("fullEditionBody"),
-    previewMeta: document.getElementById("previewMeta"),
-    btnQuickFormatToggle: document.getElementById("btnQuickFormatToggle"),
+    claimNumInput: document.getElementById("claimNumInput"),
+    cameraSelect: document.getElementById("cameraSelect"),
     camVideo: document.getElementById("camVideo"),
     camPlaceholder: document.getElementById("camPlaceholder"),
-    cameraSelect: document.getElementById("cameraSelect"),
     countdownOverlay: document.getElementById("countdownOverlay"),
     flashOverlay: document.getElementById("flashOverlay"),
     btnMirrorToggle: document.getElementById("btnMirrorToggle"),
-    fileInput: document.getElementById("fileInput")
+    fileInput: document.getElementById("fileInput"),
+    inkToneSelect: document.getElementById("inkToneSelect"),
+    newspaperSheet: document.getElementById("newspaperSheet"),
+    previewMeta: document.getElementById("previewMeta"),
+    guestNamesInput: document.getElementById("guestNamesInput"),
+    groupNameInput: document.getElementById("groupNameInput"),
+    chkNameInHeadline: document.getElementById("chkNameInHeadline"),
+    chkSpotlightBanner: document.getElementById("chkSpotlightBanner"),
+    categoryGrid: document.getElementById("categoryGrid"),
+    headlineInput: document.getElementById("headlineInput"),
+    storyInput: document.getElementById("storyInput"),
+    cheersInput: document.getElementById("cheersInput")
   };
 
-  function goToStep(stepIdx) {
-    state.step = Math.max(0, Math.min(5, stepIdx));
-    els.stepViews.forEach(v => {
-      v.classList.toggle("hidden", Number(v.dataset.stepView) !== state.step);
+  const LAYOUT_LABELS = {
+    "1": "Layout 1 — Classic Front Page",
+    "2": "Layout 2 — 3-Photo Strip Chronicle",
+    "3": "Layout 3 — The Full Broadsheet Edition",
+    "4": "Layout 4 — Festive Magazine / Tabloid Cover"
+  };
+
+  function selectLayout(layoutId) {
+    state.layout = String(layoutId);
+    document.querySelectorAll(".layout-card").forEach(card => {
+      card.classList.toggle("selected", card.dataset.layout === state.layout);
     });
-    els.stepPills.forEach(p => {
-      const idx = Number(p.dataset.step);
-      p.classList.toggle("active", idx === state.step);
-      p.classList.toggle("done", idx < state.step);
+    ["1", "2", "3", "4"].forEach(id => {
+      document.getElementById("layoutView" + id).classList.toggle("hidden", id !== state.layout);
     });
-  }
 
-  function setFormat(fmt) {
-    state.format = fmt;
-    const isFront = fmt === "frontpage";
-    document.getElementById("fmtFrontPage").classList.toggle("selected", isFront);
-    document.getElementById("fmtFullEdition").classList.toggle("selected", !isFront);
-    els.frontPageBody.classList.toggle("hidden", !isFront);
-    els.fullEditionBody.classList.toggle("hidden", isFront);
+    // Layout 4 uses its own full-bleed cover banner instead of top headline/spotlight
+    const isCover = state.layout === "4";
+    document.getElementById("sharedHeadlineBlock").classList.toggle("hidden", isCover);
+    document.getElementById("guestSpotlightBar").classList.toggle("hidden", isCover || !state.showSpotlight);
 
-    document.getElementById("slotCard1").classList.toggle("hidden-slot", isFront);
-    document.getElementById("slotCard2").classList.toggle("hidden-slot", isFront);
-    if (isFront && state.activeSlot > 0) {
-      selectSlot(0);
-    }
-
-    els.previewMeta.innerHTML = isFront
-      ? "Format: <strong>My Christmas Front Page</strong> • Portrait A4 (210 × 297 mm)"
-      : "Format: <strong>The Full Christmas Edition</strong> • Portrait A4 (210 × 297 mm)";
-    els.btnQuickFormatToggle.textContent = isFront
-      ? "Switch to Full Edition"
-      : "Switch to Front Page";
+    els.previewMeta.innerHTML = `Active: <strong>${LAYOUT_LABELS[state.layout]}</strong> • Portrait A4 (210 × 297 mm)`;
   }
 
   function selectSlot(idx) {
@@ -1548,9 +1860,7 @@
       btn.addEventListener("click", () => {
         state.category = cat.key;
         state.headline = cat.headline;
-        state.deck = cat.deck;
         els.headlineInput.value = state.headline;
-        els.deckInput.value = state.deck;
         renderCategories();
         syncNewspaper();
       });
@@ -1558,46 +1868,74 @@
     });
   }
 
-  function syncNewspaper() {
-    const guestLabel = state.guestName.trim() || "Our Valued Pasko Guest";
-    const groupLabel = state.groupName.trim() || "FiSO • Shu-Te University";
-    const storyText = state.story.trim() || "Celebrating Pasko sa Shu-Te 2026 under Liwanag ng Pasko!";
-    const cheersText = state.cheers.trim() || "Wishing you a bright, joyful Pasko!";
-
-    document.getElementById("outCategory").textContent = state.category.toUpperCase();
-    document.getElementById("outHeadline").textContent = state.headline.trim() || "LIWANAG NG PASKO SHINES BRIGHT!";
-    document.getElementById("outDeck").innerHTML =
-      `Featuring <strong>${escapeHtml(guestLabel)}</strong> — <span>${escapeHtml(groupLabel)}</span>`;
-
-    document.getElementById("outGuestInline").textContent = guestLabel;
-    document.getElementById("outGroupInline").textContent = groupLabel;
-    document.getElementById("outGuestSide").textContent = guestLabel;
-    document.getElementById("outCaption").textContent = storyText;
-    document.getElementById("outExtraStory").textContent = storyText;
-    document.getElementById("outCheers").textContent = cheersText;
-    document.getElementById("outCheersFull").textContent = cheersText;
-
-    document.getElementById("outBylineGuest").textContent = guestLabel;
-    document.getElementById("outBylineGroup").textContent = groupLabel;
-    document.getElementById("outFullStory").textContent = storyText;
-
-    [0, 1, 2].forEach(i => {
-      const thumb = document.getElementById("slotThumb" + i);
-      if (thumb) thumb.src = state.photos[i] || SAMPLE_PHOTOS[i];
-      const gal = document.getElementById("galImg" + i);
-      if (gal) gal.src = state.photos[i] || SAMPLE_PHOTOS[i];
-    });
-    document.getElementById("heroPhotoImg").src = state.photos[0] || SAMPLE_PHOTOS[0];
-    document.getElementById("sideInsetImg").src = state.photos[1] || state.photos[0] || SAMPLE_PHOTOS[1];
-
-    els.newspaperSheet.classList.remove("newsprint-bw", "newsprint-warm");
-    els.newspaperSheet.classList.add(state.inkTone);
-  }
-
   function escapeHtml(str) {
     return str.replace(/[&<>"']/g, m => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[m]));
+  }
+
+  function syncNewspaper() {
+    const names = state.guestNames.trim() || "Our Valued Pasko Guests";
+    const group = state.groupName.trim() || "FiSO • Shu-Te University";
+    const baseHeadline = state.headline.trim() || "LIWANAG NG PASKO SHINES BRIGHT!";
+    const finalHeadline = state.nameInHeadline
+      ? `${names.toUpperCase()}: ${baseHeadline}`
+      : baseHeadline;
+    const story = state.story.trim() || "Celebrating Pasko sa Shu-Te 2026 under Liwanag ng Pasko!";
+    const cheers = state.cheers.trim() || "Wishing you a bright, joyful Pasko!";
+    const claim = state.claimNum.trim() || "001";
+
+    document.getElementById("outClaimStamp").textContent = `EDITION #${claim}`;
+    document.getElementById("outCategory").textContent = state.category.toUpperCase();
+    document.getElementById("outHeadline").textContent = finalHeadline;
+    document.getElementById("outDeck").innerHTML =
+      `Special Christmas Edition Featuring <strong>${escapeHtml(names)}</strong> — ${escapeHtml(group)}`;
+
+    // Spotlight bar
+    const isCover = state.layout === "4";
+    document.getElementById("guestSpotlightBar").classList.toggle("hidden", isCover || !state.showSpotlight);
+    document.getElementById("outSpotlightNames").textContent = `${names} • ${group}`;
+
+    // Layout 1
+    document.getElementById("outCaption1").textContent = story;
+    document.getElementById("outExtraStory1").textContent = story;
+    document.getElementById("outSideNames1").textContent = names;
+    document.getElementById("outCheers1").textContent = cheers;
+
+    // Layout 2
+    document.getElementById("outStripNames").textContent = names;
+    document.getElementById("outStripGroup").textContent = group;
+    document.getElementById("outStripStory").textContent = story;
+    document.getElementById("outStripQuote").textContent = `“${cheers}”`;
+    document.getElementById("outStripNoteNames").textContent = names;
+
+    // Layout 3
+    document.getElementById("outBylineGuest").textContent = names;
+    document.getElementById("outBylineGroup").textContent = group;
+    document.getElementById("outFullStory").textContent = story;
+    document.getElementById("outThanksNames").textContent = names;
+    document.getElementById("outCheersFull").textContent = cheers;
+
+    // Layout 4
+    document.getElementById("outMagCategory").textContent = `${state.category.toUpperCase()} • COVER STORY`;
+    document.getElementById("outMagHeadline").textContent = finalHeadline;
+    document.getElementById("outMagStory").textContent = story;
+    document.getElementById("outMagNames").textContent = `STARRING: ${names} • ${group}`;
+
+    // Photos across slots and all 4 layouts
+    [0, 1, 2].forEach(i => {
+      const src = state.photos[i] || SAMPLE_PHOTOS[i];
+      document.getElementById("slotThumb" + i).src = src;
+      document.getElementById("l2StripImg" + i).src = src;
+      document.getElementById("l3GalImg" + i).src = src;
+    });
+    document.getElementById("l1HeroImg").src = state.photos[0] || SAMPLE_PHOTOS[0];
+    document.getElementById("l1InsetImg").src = state.photos[1] || state.photos[0] || SAMPLE_PHOTOS[1];
+    document.getElementById("l4CoverImg").src = state.photos[0] || SAMPLE_PHOTOS[0];
+
+    // Filter tone
+    els.newspaperSheet.classList.remove("newsprint-bw", "newsprint-warm");
+    els.newspaperSheet.classList.add(state.inkTone);
   }
 
   // Camera & Countdown Capture
@@ -1627,7 +1965,9 @@
       }
       const deviceId = els.cameraSelect.value;
       const constraints = {
-        video: deviceId ? { deviceId: { exact: deviceId }, width: { ideal: 1280 }, height: { ideal: 960 } } : { width: { ideal: 1280 }, height: { ideal: 960 } },
+        video: deviceId
+          ? { deviceId: { exact: deviceId }, width: { ideal: 1280 }, height: { ideal: 960 } }
+          : { width: { ideal: 1280 }, height: { ideal: 960 } },
         audio: false
       };
       const stream = await navigator.mediaDevices.getUserMedia(constraints);
@@ -1637,7 +1977,7 @@
       await refreshCameras();
     } catch (err) {
       els.camPlaceholder.style.display = "block";
-      els.camPlaceholder.innerHTML = `Could not access camera (${escapeHtml(err.message)}). You can still <strong>Upload Photo</strong> or use <strong>Sample Photos</strong>.`;
+      els.camPlaceholder.innerHTML = `Camera unavailable (${escapeHtml(err.message)}). Use <strong>Upload Photo(s)</strong> or <strong>Watch DSLR Folder</strong>.`;
     }
   }
 
@@ -1653,12 +1993,8 @@
       ctx.scale(-1, 1);
     }
     ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-    const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
-
-    state.photos[state.activeSlot] = dataUrl;
-    if (state.format === "full") {
-      selectSlot((state.activeSlot + 1) % 3);
-    }
+    state.photos[state.activeSlot] = canvas.toDataURL("image/jpeg", 0.92);
+    selectSlot((state.activeSlot + 1) % 3);
     syncNewspaper();
 
     els.flashOverlay.classList.add("pop");
@@ -1673,7 +2009,6 @@
     let count = 3;
     els.countdownOverlay.textContent = count;
     els.countdownOverlay.classList.add("show");
-
     const timer = setInterval(() => {
       count -= 1;
       if (count > 0) {
@@ -1686,10 +2021,10 @@
     }, 850);
   }
 
-  // Tethered DSLR Hot Folder Watch (Chrome / Edge File System Access API)
+  // Tethered DSLR Hot Folder Watch (Chrome / Edge)
   async function watchDslrFolder() {
     if (!window.showDirectoryPicker) {
-      alert("Tethered folder watching works in Chrome or Edge on desktop. In other browsers, use Upload Photo(s).");
+      alert("Folder watching works in Chrome or Edge on desktop. In Safari or mobile, use Upload Photo(s).");
       return;
     }
     try {
@@ -1703,7 +2038,7 @@
         }
       }
 
-      alert(`Watching "${dirHandle.name}" for new DSLR photos. Every new image saved to that folder will drop into the newspaper.`);
+      alert(`Watching "${dirHandle.name}" for new DSLR shots. New photos saved there will drop into Slot #${state.activeSlot + 1}.`);
 
       state.watchTimer = setInterval(async () => {
         for await (const [name, handle] of dirHandle.entries()) {
@@ -1713,9 +2048,7 @@
             const reader = new FileReader();
             reader.onload = ev => {
               state.photos[state.activeSlot] = ev.target.result;
-              if (state.format === "full") {
-                selectSlot((state.activeSlot + 1) % 3);
-              }
+              selectSlot((state.activeSlot + 1) % 3);
               syncNewspaper();
             };
             reader.readAsDataURL(file);
@@ -1729,7 +2062,7 @@
     }
   }
 
-  // High-Res A4 PNG Export
+  // High-Res PNG Export
   async function downloadHighResPng() {
     const sheet = els.newspaperSheet;
     const width = 794;
@@ -1737,24 +2070,15 @@
     const scale = 2;
 
     const clone = sheet.cloneNode(true);
-    const computedStyleSheets = Array.from(document.styleSheets)
+    const cssText = Array.from(document.styleSheets)
       .map(s => {
-        try { return Array.from(s.cssRules).map(r => r.cssText).join("
-"); }
+        try { return Array.from(s.cssRules).map(r => r.cssText).join("\n"); }
         catch { return ""; }
       })
-      .join("
-");
+      .join("\n");
 
-    const xhtml = `
-      <div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;">
-        <style>${computedStyleSheets}</style>
-        ${clone.outerHTML}
-      </div>`;
-
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width * scale}" height="${height * scale}" viewBox="0 0 ${width} ${height}">
-      <foreignObject width="100%" height="100%">${xhtml}</foreignObject>
-    </svg>`;
+    const xhtml = `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;"><style>${cssText}</style>${clone.outerHTML}</div>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width * scale}" height="${height * scale}" viewBox="0 0 ${width} ${height}"><foreignObject width="100%" height="100%">${xhtml}</foreignObject></svg>`;
 
     const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
     const url = URL.createObjectURL(blob);
@@ -1773,37 +2097,25 @@
         if (!pngBlob) return;
         const a = document.createElement("a");
         a.href = URL.createObjectURL(pngBlob);
-        a.download = `THE-MERRY-TIMES-Pasko-sa-Shu-Te-2026.png`;
+        a.download = `THE-MERRY-TIMES-Edition-${state.claimNum || "001"}.png`;
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 2000);
       }, "image/png");
     };
     img.onerror = () => {
       URL.revokeObjectURL(url);
-      alert("Tip: Click 'Print A4 Newspaper' and choose 'Save as PDF' for guaranteed full rendering across all browsers.");
+      alert("Tip: Use Print A4 -> Save as PDF for guaranteed rendering in all browsers.");
     };
     img.src = url;
   }
 
-  // Event Listeners
-  els.stepPills.forEach(p => p.addEventListener("click", () => goToStep(Number(p.dataset.step))));
-  document.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click", () => goToStep(Number(b.dataset.next))));
-  document.querySelectorAll("[data-prev]").forEach(b => b.addEventListener("click", () => goToStep(Number(b.dataset.prev))));
-
-  document.getElementById("fmtFrontPage").addEventListener("click", () => setFormat("frontpage"));
-  document.getElementById("fmtFullEdition").addEventListener("click", () => setFormat("full"));
-  els.btnQuickFormatToggle.addEventListener("click", () => {
-    setFormat(state.format === "frontpage" ? "full" : "frontpage");
+  // Event Bindings
+  document.querySelectorAll(".layout-card").forEach(card => {
+    card.addEventListener("click", () => selectLayout(card.dataset.layout));
   });
 
-  document.getElementById("btnLoadSample").addEventListener("click", () => {
-    state.photos = [...SAMPLE_PHOTOS];
-    syncNewspaper();
-    goToStep(5);
-  });
-  document.getElementById("btnDemoPhotos").addEventListener("click", () => {
-    state.photos = [...SAMPLE_PHOTOS];
-    syncNewspaper();
+  [0, 1, 2].forEach(i => {
+    document.getElementById("slotCard" + i).addEventListener("click", () => selectSlot(i));
   });
 
   document.getElementById("btnStartCam").addEventListener("click", startCamera);
@@ -1812,10 +2124,6 @@
     state.mirrored = !state.mirrored;
     els.camVideo.classList.toggle("mirrored", state.mirrored);
     els.btnMirrorToggle.textContent = "Mirror: " + (state.mirrored ? "ON" : "OFF");
-  });
-
-  [0, 1, 2].forEach(i => {
-    document.getElementById("slotCard" + i).addEventListener("click", () => selectSlot(i));
   });
 
   els.fileInput.addEventListener("change", e => {
@@ -1833,11 +2141,18 @@
   });
 
   document.getElementById("btnWatchFolder").addEventListener("click", watchDslrFolder);
+  document.getElementById("btnDemoPhotos").addEventListener("click", () => {
+    state.photos = [...SAMPLE_PHOTOS];
+    selectSlot(0);
+    syncNewspaper();
+  });
 
-  els.headlineInput.addEventListener("input", e => { state.headline = e.target.value; syncNewspaper(); });
-  els.deckInput.addEventListener("input", e => { state.deck = e.target.value; syncNewspaper(); });
-  els.guestNameInput.addEventListener("input", e => { state.guestName = e.target.value; syncNewspaper(); });
+  els.claimNumInput.addEventListener("input", e => { state.claimNum = e.target.value; syncNewspaper(); });
+  els.guestNamesInput.addEventListener("input", e => { state.guestNames = e.target.value; syncNewspaper(); });
   els.groupNameInput.addEventListener("input", e => { state.groupName = e.target.value; syncNewspaper(); });
+  els.chkNameInHeadline.addEventListener("change", e => { state.nameInHeadline = e.target.checked; syncNewspaper(); });
+  els.chkSpotlightBanner.addEventListener("change", e => { state.showSpotlight = e.target.checked; syncNewspaper(); });
+  els.headlineInput.addEventListener("input", e => { state.headline = e.target.value; syncNewspaper(); });
   els.storyInput.addEventListener("input", e => { state.story = e.target.value; syncNewspaper(); });
   els.cheersInput.addEventListener("input", e => { state.cheers = e.target.value; syncNewspaper(); });
   els.inkToneSelect.addEventListener("change", e => { state.inkTone = e.target.value; syncNewspaper(); });
@@ -1846,27 +2161,28 @@
   document.getElementById("btnTopPrint").addEventListener("click", () => window.print());
   document.getElementById("btnDownloadPng").addEventListener("click", downloadHighResPng);
 
-  document.getElementById("btnNewGuest").addEventListener("click", () => {
-    state.guestName = "";
-    state.story = "Celebrating Pasko sa Shu-Te 2026 under Liwanag ng Pasko with karaoke, dinner, games, 25 mystery raffle prizes, and our NT$200 exchange gift swap!";
-    els.guestNameInput.value = "";
-    els.storyInput.value = state.story;
+  document.getElementById("btnNextGuest").addEventListener("click", () => {
+    const nextInt = (parseInt(state.claimNum, 10) || 0) + 1;
+    state.claimNum = String(nextInt).padStart(3, "0");
+    els.claimNumInput.value = state.claimNum;
+    state.guestNames = "";
+    els.guestNamesInput.value = "";
     selectSlot(0);
     syncNewspaper();
-    goToStep(1);
   });
 
-  // Init defaults
-  els.headlineInput.value = state.headline;
-  els.deckInput.value = state.deck;
-  els.guestNameInput.value = state.guestName;
+  // Init
+  els.claimNumInput.value = state.claimNum;
+  els.guestNamesInput.value = state.guestNames;
   els.groupNameInput.value = state.groupName;
+  els.headlineInput.value = state.headline;
   els.storyInput.value = state.story;
   els.cheersInput.value = state.cheers;
   renderCategories();
-  setFormat("frontpage");
+  selectLayout("1");
   syncNewspaper();
   refreshCameras();
 </script>
 </body>
 </html>
+Processed and analyzed in code
