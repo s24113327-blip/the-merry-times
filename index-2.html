@@ -1,0 +1,1872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>THE MERRY TIMES — Pasko sa Shu-Te 2026 | Liwanag ng Pasko</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #F6EFE0;
+    --paper-deep: #EDE2CC;
+    --ink: #1A1816;
+    --ink-muted: #4A453F;
+    --crimson: #9E2A2B;
+    --crimson-dark: #751C1D;
+    --ui-bg: #171513;
+    --ui-panel: #23201D;
+    --ui-panel-2: #2D2925;
+    --ui-border: rgba(246, 239, 224, 0.14);
+    --ui-text: #F6EFE0;
+    --ui-muted: #B8AEA0;
+    --gold: #D4A853;
+    --a4-w: 794px;
+    --a4-h: 1123px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    background: radial-gradient(circle at top, #27221E 0%, var(--ui-bg) 65%);
+    color: var(--ui-text);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  .app-shell {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px 24px 48px;
+  }
+
+  /* Top Header */
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 22px;
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-star {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(158, 42, 43, 0.18);
+    border: 1px solid rgba(212, 168, 83, 0.45);
+    display: grid;
+    place-items: center;
+    color: var(--gold);
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .brand-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    color: var(--paper);
+  }
+
+  .brand-sub {
+    font-size: 0.78rem;
+    color: var(--ui-muted);
+  }
+
+  .step-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .step-pill {
+    font-size: 0.72rem;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--ui-panel-2);
+    color: var(--ui-muted);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+
+  .step-pill:hover {
+    color: var(--paper);
+    border-color: var(--ui-border);
+  }
+
+  .step-pill.active {
+    background: var(--crimson);
+    color: #FFFDF9;
+    border-color: var(--gold);
+    font-weight: 700;
+  }
+
+  .step-pill.done {
+    color: var(--gold);
+    border-color: rgba(212, 168, 83, 0.3);
+  }
+
+  /* Main Two-Column Workspace */
+  .workspace {
+    display: grid;
+    grid-template-columns: minmax(340px, 440px) 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 1080px) {
+    .workspace {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .control-card {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: 14px;
+    padding: 22px;
+  }
+
+  .stage-kicker {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .stage-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--paper);
+    margin-bottom: 8px;
+  }
+
+  .stage-desc {
+    font-size: 0.84rem;
+    color: var(--ui-muted);
+    margin-bottom: 18px;
+  }
+
+  .option-stack {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .choice-box {
+    text-align: left;
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: var(--ui-panel-2);
+    border: 1px solid var(--ui-border);
+    color: var(--paper);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+
+  .choice-box:hover {
+    border-color: rgba(212, 168, 83, 0.55);
+    transform: translateY(-1px);
+  }
+
+  .choice-box.selected {
+    background: rgba(158, 42, 43, 0.22);
+    border-color: var(--gold);
+    box-shadow: inset 0 0 0 1px rgba(212, 168, 83, 0.35);
+  }
+
+  .choice-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .choice-name {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .badge {
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(212, 168, 83, 0.16);
+    color: var(--gold);
+    border: 1px solid rgba(212, 168, 83, 0.35);
+  }
+
+  .choice-sub {
+    font-size: 0.78rem;
+    color: var(--ui-muted);
+  }
+
+  .field-group {
+    margin-bottom: 14px;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--paper);
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+
+  .input-ctrl, .select-ctrl, .textarea-ctrl {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #141210;
+    border: 1px solid rgba(246, 239, 224, 0.2);
+    color: var(--paper);
+    font-family: inherit;
+    font-size: 0.84rem;
+  }
+
+  .input-ctrl:focus, .select-ctrl:focus, .textarea-ctrl:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+
+  .textarea-ctrl {
+    min-height: 78px;
+    resize: vertical;
+  }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .cat-btn {
+    padding: 9px 10px;
+    border-radius: 8px;
+    background: var(--ui-panel-2);
+    border: 1px solid var(--ui-border);
+    color: var(--paper);
+    font-size: 0.76rem;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+
+  .cat-btn:hover {
+    border-color: var(--gold);
+  }
+
+  .cat-btn.active {
+    background: var(--crimson);
+    border-color: var(--gold);
+    color: #FFFDF9;
+    font-weight: 700;
+  }
+
+  /* Camera & Photo Slots */
+  .camera-box {
+    background: #110F0D;
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 12px;
+    aspect-ratio: 4 / 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  video.cam-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  video.cam-video.mirrored {
+    transform: scaleX(-1);
+  }
+
+  .cam-placeholder {
+    text-align: center;
+    padding: 20px;
+    color: var(--ui-muted);
+    font-size: 0.8rem;
+  }
+
+  .countdown-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 13, 11, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    z-index: 5;
+  }
+
+  .countdown-overlay.show {
+    display: flex;
+  }
+
+  .flash-overlay {
+    position: absolute;
+    inset: 0;
+    background: #FFFDF7;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 6;
+  }
+
+  .flash-overlay.pop {
+    opacity: 0.95;
+    transition: none;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .btn {
+    padding: 9px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--ui-border);
+    background: var(--ui-panel-2);
+    color: var(--paper);
+    font-family: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn:hover {
+    border-color: var(--gold);
+  }
+
+  .btn-primary {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    color: #FFFDF9;
+    font-weight: 700;
+  }
+
+  .btn-primary:hover {
+    background: var(--crimson-dark);
+    border-color: var(--gold);
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #191510;
+    font-weight: 700;
+  }
+
+  .btn-gold:hover {
+    filter: brightness(1.06);
+  }
+
+  .slot-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .slot-card {
+    background: #141210;
+    border: 1px dashed rgba(246, 239, 224, 0.25);
+    border-radius: 8px;
+    padding: 6px;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .slot-card.active-slot {
+    border-color: var(--gold);
+    border-style: solid;
+  }
+
+  .slot-card.hidden-slot {
+    display: none;
+  }
+
+  .slot-thumb {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 5px;
+    background: #1E1B18;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .slot-label {
+    font-size: 0.68rem;
+    color: var(--ui-muted);
+  }
+
+  .nav-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--ui-border);
+  }
+
+  /* Preview Stage */
+  .preview-panel {
+    background: var(--ui-panel);
+    border: 1px solid var(--ui-border);
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .preview-toolbar {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--ui-border);
+  }
+
+  .preview-meta {
+    font-size: 0.78rem;
+    color: var(--ui-muted);
+  }
+
+  .sheet-viewport {
+    width: 100%;
+    overflow-x: auto;
+    display: flex;
+    justify-content: center;
+    padding: 8px 0 16px;
+  }
+
+  /* =========================================================
+     PORTRAIT A4 NEWSPAPER SHEET (210mm x 297mm)
+     ========================================================= */
+  .newspaper-sheet {
+    width: var(--a4-w);
+    min-height: var(--a4-h);
+    background: var(--paper);
+    color: var(--ink);
+    padding: 28px 34px;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+    position: relative;
+    border: 1px solid #C8B89A;
+    flex-shrink: 0;
+  }
+
+  .newspaper-sheet::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(26, 24, 22, 0.35);
+    pointer-events: none;
+  }
+
+  .newsprint-bw .photo-render {
+    filter: grayscale(100%) contrast(1.18) brightness(1.03);
+  }
+
+  .newsprint-warm .photo-render {
+    filter: sepia(32%) contrast(1.08) saturate(0.95);
+  }
+
+  /* Masthead */
+  .masthead {
+    text-align: center;
+    border-bottom: 3px double var(--ink);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+
+  .masthead-kicker {
+    font-size: 9.5px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    font-weight: 700;
+    margin-bottom: 3px;
+  }
+
+  .masthead-title {
+    font-family: 'UnifrakturMaguntia', 'Playfair Display', Georgia, serif;
+    font-size: 46px;
+    line-height: 1.02;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+
+  .masthead-sub {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--crimson-dark);
+    margin-top: 4px;
+  }
+
+  .dateline-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding: 5px 8px;
+    margin-bottom: 14px;
+    background: rgba(237, 226, 204, 0.55);
+  }
+
+  .dateline-bar strong {
+    color: var(--crimson);
+  }
+
+  /* Headline Zone */
+  .headline-block {
+    text-align: center;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .cat-tag {
+    display: inline-block;
+    background: var(--crimson);
+    color: #FFFDF8;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 2px 10px;
+    margin-bottom: 6px;
+  }
+
+  .main-headline {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1.08;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .deck-line {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  /* Option 1: Front Page Layout */
+  .frontpage-grid {
+    display: grid;
+    grid-template-columns: 165px 1fr 165px;
+    gap: 14px;
+    margin-bottom: 14px;
+    align-items: stretch;
+  }
+
+  .side-col {
+    border: 1px solid rgba(26, 24, 22, 0.45);
+    padding: 10px;
+    background: rgba(237, 226, 204, 0.35);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .side-col-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: center;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 4px;
+    margin-bottom: 7px;
+    color: var(--crimson-dark);
+  }
+
+  .side-col-sub {
+    font-size: 8.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-align: center;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+
+  .side-col p, .side-col li {
+    font-size: 9.5px;
+    line-height: 1.42;
+    color: var(--ink);
+  }
+
+  .side-col ul {
+    padding-left: 13px;
+    margin-top: 4px;
+  }
+
+  .side-col li {
+    margin-bottom: 4px;
+  }
+
+  .mini-inset-img {
+    width: 100%;
+    height: 92px;
+    object-fit: cover;
+    border: 1px solid var(--ink);
+    margin-top: 8px;
+  }
+
+  .hero-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-frame {
+    width: 100%;
+    height: 365px;
+    border: 2px solid var(--ink);
+    padding: 4px;
+    background: #FFFDF8;
+    overflow: hidden;
+  }
+
+  .hero-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hero-caption {
+    font-size: 9.5px;
+    font-style: italic;
+    color: var(--ink-muted);
+    text-align: center;
+    margin-top: 6px;
+  }
+
+  .frontpage-bottom {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    border-top: 2px solid var(--ink);
+    padding-top: 12px;
+    margin-bottom: 12px;
+  }
+
+  .bottom-box {
+    border-right: 1px solid rgba(26, 24, 22, 0.3);
+    padding-right: 10px;
+  }
+
+  .bottom-box:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .bottom-box h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--crimson-dark);
+    margin-bottom: 5px;
+  }
+
+  .bottom-box p, .bottom-box li {
+    font-size: 9.2px;
+    line-height: 1.4;
+  }
+
+  .bottom-box ul {
+    padding-left: 13px;
+  }
+
+  .signoff-banner {
+    text-align: center;
+    border-top: 1.5px solid var(--ink);
+    padding-top: 8px;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .signoff-sub {
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 9px;
+    font-weight: 400;
+    text-transform: none;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  /* Option 2: Full A4 Christmas Edition */
+  .full-top-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 16px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .lead-story h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--crimson-dark);
+    margin-bottom: 5px;
+  }
+
+  .byline-strip {
+    font-size: 8.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    border-bottom: 1px dotted var(--ink);
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+  }
+
+  .lead-story p {
+    font-size: 9.6px;
+    line-height: 1.48;
+    text-align: justify;
+    margin-bottom: 6px;
+  }
+
+  .gallery-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .gallery-item {
+    border: 1px solid var(--ink);
+    background: #FFFDF8;
+    padding: 3px;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 118px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .gallery-cap {
+    font-size: 8px;
+    text-align: center;
+    padding: 3px 2px 1px;
+    font-style: italic;
+    color: var(--ink-muted);
+  }
+
+  .full-mid-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .col-box {
+    border-right: 1px solid rgba(26, 24, 22, 0.3);
+    padding-right: 10px;
+  }
+
+  .col-box:last-child {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .col-box h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--crimson-dark);
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 3px;
+    margin-bottom: 6px;
+  }
+
+  .col-box p, .col-box li {
+    font-size: 9px;
+    line-height: 1.42;
+    margin-bottom: 4px;
+  }
+
+  .col-box ul {
+    padding-left: 12px;
+  }
+
+  .full-low-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 14px;
+  }
+
+  .classifieds-box {
+    background: rgba(237, 226, 204, 0.45);
+    border: 1px solid var(--ink);
+    padding: 9px 11px;
+  }
+
+  .classifieds-box h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: 0.08em;
+    color: var(--crimson-dark);
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 3px;
+    margin-bottom: 6px;
+  }
+
+  .ad-item {
+    font-size: 8.8px;
+    line-height: 1.38;
+    margin-bottom: 5px;
+  }
+
+  .ad-item strong {
+    text-transform: uppercase;
+    font-size: 8.4px;
+  }
+
+  .weather-horoscope {
+    display: grid;
+    gap: 8px;
+  }
+
+  .wh-card {
+    border: 1px solid rgba(26, 24, 22, 0.45);
+    padding: 8px 10px;
+    background: rgba(255, 253, 248, 0.45);
+  }
+
+  .wh-card h4 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--crimson-dark);
+    margin-bottom: 3px;
+  }
+
+  .wh-card p {
+    font-size: 8.8px;
+    line-height: 1.38;
+  }
+
+  .sheet-footer {
+    margin-top: 12px;
+    padding-top: 6px;
+    border-top: 1px solid var(--ink);
+    display: flex;
+    justify-content: space-between;
+    font-size: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    body {
+      background: var(--paper) !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    .top-bar, .control-card, .preview-toolbar, .nav-footer {
+      display: none !important;
+    }
+    .app-shell, .workspace, .preview-panel, .sheet-viewport {
+      display: block !important;
+      width: 100% !important;
+      max-width: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      background: transparent !important;
+      border: none !important;
+    }
+    .newspaper-sheet {
+      width: 210mm !important;
+      min-height: 297mm !important;
+      box-shadow: none !important;
+      border: none !important;
+      margin: 0 auto !important;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="top-bar">
+    <div class="brand-lockup">
+      <div class="brand-star">✦</div>
+      <div>
+        <div class="brand-title">THE MERRY TIMES</div>
+        <div class="brand-sub">Pasko sa Shu-Te 2026 • Liwanag ng Pasko • Filipino Student Organization (FiSO)</div>
+      </div>
+    </div>
+    <nav class="step-pills" id="stepPills" aria-label="Booth Steps">
+      <button type="button" class="step-pill active" data-step="0">1. Welcome</button>
+      <button type="button" class="step-pill" data-step="1">2. Format</button>
+      <button type="button" class="step-pill" data-step="2">3. Photo</button>
+      <button type="button" class="step-pill" data-step="3">4. Headline</button>
+      <button type="button" class="step-pill" data-step="4">5. Personalize</button>
+      <button type="button" class="step-pill" data-step="5">6. Preview &amp; Print</button>
+    </nav>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Control Panel -->
+    <section class="control-card" id="controlPanel">
+      <!-- Step 0: Welcome -->
+      <div class="step-view" data-step-view="0">
+        <div class="stage-kicker">Welcome to the Booth</div>
+        <h2 class="stage-title">THE MERRY TIMES – FiSO Christmas Special Edition</h2>
+        <p class="stage-desc">
+          Celebrate <strong>Liwanag ng Pasko</strong> at Shu-Te University on <strong>December 24, 2026 (16:00–21:30)</strong> at the Admin Building B2 Outdoor Plaza. Snap a photo via webcam, tethered DSLR hot folder, or upload from your device to print a classic vintage A4 newspaper souvenir.
+        </p>
+        <div class="option-stack">
+          <div class="choice-box selected" style="cursor:default;">
+            <div class="choice-top">
+              <span class="choice-name">Event Highlights</span>
+              <span class="badge">Dec 24, 2026</span>
+            </div>
+            <div class="choice-sub">
+              Karaoke showdown, festive dinner, party games, 25 mystery raffle prizes, and NT$200 unisex exchange gift swap.
+            </div>
+          </div>
+          <div class="choice-box" style="cursor:default;">
+            <div class="choice-top">
+              <span class="choice-name">DSLR &amp; Printer Ready</span>
+              <span class="badge">Portrait A4</span>
+            </div>
+            <div class="choice-sub">
+              Works with webcam, USB webcam utility / HDMI capture DSLR, or Chrome/Edge tethered hot-folder watching, plus PNG &amp; A4 print output.
+            </div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn" id="btnLoadSample">Load Sample Pasko Photos</button>
+        </div>
+        <div class="nav-footer">
+          <span></span>
+          <button type="button" class="btn btn-primary" data-next="1">Choose Newspaper Format →</button>
+        </div>
+      </div>
+
+      <!-- Step 1: Choose Format -->
+      <div class="step-view hidden" data-step-view="1">
+        <div class="stage-kicker">Step 2 of 6</div>
+        <h2 class="stage-title">Choose Your Newspaper Format</h2>
+        <p class="stage-desc">Pick a personalized single-hero front page or a multi-column full A4 Christmas edition.</p>
+        <div class="option-stack">
+          <button type="button" class="choice-box selected" id="fmtFrontPage" data-format="frontpage">
+            <div class="choice-top">
+              <span class="choice-name">Option 1: My Christmas Front Page</span>
+              <span class="badge">1 Photo</span>
+            </div>
+            <div class="choice-sub">
+              Personalized front page featuring one main portrait, custom headline &amp; story, side event/extra columns, and cheers/details boxes.
+            </div>
+          </button>
+          <button type="button" class="choice-box" id="fmtFullEdition" data-format="full">
+            <div class="choice-top">
+              <span class="choice-name">Option 2: The Full Christmas Edition</span>
+              <span class="badge">Up to 3 Photos</span>
+            </div>
+            <div class="choice-sub">
+              Full A4 broadsheet with lead story, 3-photo gallery, program highlights, department thanks, trivia, classifieds, and weather/horoscope.
+            </div>
+          </button>
+        </div>
+        <div class="nav-footer">
+          <button type="button" class="btn" data-prev="0">← Back</button>
+          <button type="button" class="btn btn-primary" data-next="2">Take or Upload Photo →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Take or Upload Photo -->
+      <div class="step-view hidden" data-step-view="2">
+        <div class="stage-kicker">Step 3 of 6</div>
+        <h2 class="stage-title">Take, Watch DSLR, or Upload Photo</h2>
+        <p class="stage-desc">Capture live with countdown, watch a tethered DSLR folder, or upload photos from your device.</p>
+
+        <div class="field-group">
+          <label class="field-label" for="cameraSelect">Camera / DSLR Webcam Input</label>
+          <select id="cameraSelect" class="select-ctrl">
+            <option value="">Select camera or click Start Camera</option>
+          </select>
+        </div>
+
+        <div class="camera-box">
+          <video id="camVideo" class="cam-video mirrored" autoplay playsinline muted></video>
+          <div class="cam-placeholder" id="camPlaceholder">
+            Camera is off. Click <strong>Start Camera</strong> for webcam/DSLR live view, <strong>Watch DSLR Folder</strong> for tethered shooting, or <strong>Upload Photo</strong>.
+          </div>
+          <div class="countdown-overlay" id="countdownOverlay">3</div>
+          <div class="flash-overlay" id="flashOverlay"></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn" id="btnStartCam">Start Camera</button>
+          <button type="button" class="btn btn-gold" id="btnSnapCountdown">3-2-1 Snap</button>
+          <button type="button" class="btn" id="btnMirrorToggle">Mirror: ON</button>
+        </div>
+
+        <div class="btn-row">
+          <label class="btn" style="cursor:pointer;">
+            Upload Photo(s)
+            <input type="file" id="fileInput" accept="image/*" multiple hidden />
+          </label>
+          <button type="button" class="btn" id="btnWatchFolder">Watch DSLR Folder</button>
+          <button type="button" class="btn" id="btnDemoPhotos">Sample Photos</button>
+        </div>
+
+        <div class="slot-strip">
+          <div class="slot-card active-slot" data-slot="0" id="slotCard0">
+            <img id="slotThumb0" class="slot-thumb" alt="Photo 1" />
+            <div class="slot-label">Photo 1 (Main)</div>
+          </div>
+          <div class="slot-card hidden-slot" data-slot="1" id="slotCard1">
+            <img id="slotThumb1" class="slot-thumb" alt="Photo 2" />
+            <div class="slot-label">Photo 2</div>
+          </div>
+          <div class="slot-card hidden-slot" data-slot="2" id="slotCard2">
+            <img id="slotThumb2" class="slot-thumb" alt="Photo 3" />
+            <div class="slot-label">Photo 3</div>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button type="button" class="btn" data-prev="1">← Back</button>
+          <button type="button" class="btn btn-primary" data-next="3">Choose Headline →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Choose Headline -->
+      <div class="step-view hidden" data-step-view="3">
+        <div class="stage-kicker">Step 4 of 6</div>
+        <h2 class="stage-title">Choose Your Headline Category</h2>
+        <p class="stage-desc">Select one of the preloaded Pasko categories or customize the headline directly.</p>
+
+        <div class="category-grid" id="categoryGrid"></div>
+
+        <div class="field-group">
+          <label class="field-label" for="headlineInput">Front-Page Headline</label>
+          <input type="text" id="headlineInput" class="input-ctrl" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="deckInput">Subheadline / Deck</label>
+          <input type="text" id="deckInput" class="input-ctrl" />
+        </div>
+
+        <div class="nav-footer">
+          <button type="button" class="btn" data-prev="2">← Back</button>
+          <button type="button" class="btn btn-primary" data-next="4">Personalize Copy →</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Personalize -->
+      <div class="step-view hidden" data-step-view="4">
+        <div class="stage-kicker">Step 5 of 6</div>
+        <h2 class="stage-title">Personalize Your Edition</h2>
+        <p class="stage-desc">Add guest details, group/department name, and your festive story or caption.</p>
+
+        <div class="field-group">
+          <label class="field-label" for="guestNameInput">Guest Name(s)</label>
+          <input type="text" id="guestNameInput" class="input-ctrl" placeholder="e.g., Maria Santos &amp; Barkada" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="groupNameInput">Group / Department / Organization</label>
+          <input type="text" id="groupNameInput" class="input-ctrl" placeholder="e.g., FiSO Shu-Te • Dept. of CSIE" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="storyInput">Custom Story / Christmas Message</label>
+          <textarea id="storyInput" class="textarea-ctrl" placeholder="Write your Christmas shoutout, favorite Pasko memory, or photo caption..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="cheersInput">Cheers / Wishes Box Text</label>
+          <input type="text" id="cheersInput" class="input-ctrl" placeholder="Warmest Pasko wishes from Shu-Te!" />
+        </div>
+
+        <div class="nav-footer">
+          <button type="button" class="btn" data-prev="3">← Back</button>
+          <button type="button" class="btn btn-primary" data-next="5">Preview &amp; Print →</button>
+        </div>
+      </div>
+
+      <!-- Step 5: Preview & Print -->
+      <div class="step-view hidden" data-step-view="5">
+        <div class="stage-kicker">Step 6 of 6</div>
+        <h2 class="stage-title">Preview, Save PNG &amp; Print A4</h2>
+        <p class="stage-desc">Adjust ink tone, export a high-resolution A4 PNG, or print directly to your connected printer.</p>
+
+        <div class="field-group">
+          <label class="field-label" for="inkToneSelect">Photo &amp; Print Tone</label>
+          <select id="inkToneSelect" class="select-ctrl">
+            <option value="newsprint-bw">Vintage Newsprint B&amp;W</option>
+            <option value="newsprint-warm">Warm Editorial Sepia/Color</option>
+          </select>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-gold" id="btnPrintA4">Print A4 Newspaper</button>
+          <button type="button" class="btn btn-primary" id="btnDownloadPng">Download High-Res PNG</button>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn" id="btnNewGuest">Next Guest (Reset)</button>
+        </div>
+
+        <div class="nav-footer">
+          <button type="button" class="btn" data-prev="4">← Back to Edit</button>
+          <button type="button" class="btn" data-next="1">Switch Format</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Live A4 Newspaper Preview -->
+    <section class="preview-panel">
+      <div class="preview-toolbar">
+        <div class="preview-meta" id="previewMeta">
+          Format: <strong>My Christmas Front Page</strong> • Portrait A4 (210 × 297 mm)
+        </div>
+        <div class="btn-row" style="margin-bottom:0;">
+          <button type="button" class="btn" id="btnQuickFormatToggle">Switch to Full Edition</button>
+          <button type="button" class="btn btn-gold" id="btnTopPrint">Print A4</button>
+        </div>
+      </div>
+
+      <div class="sheet-viewport">
+        <article class="newspaper-sheet newsprint-bw" id="newspaperSheet">
+          <header class="masthead">
+            <div class="masthead-kicker">Tatler &amp; Broadsheet Special • Est. Shu-Te 2026</div>
+            <div class="masthead-title">THE MERRY TIMES</div>
+            <div class="masthead-sub">PASKO SA SHU-TE 2026 • LIWANAG NG PASKO • SPECIAL CHRISTMAS EDITION</div>
+          </header>
+
+          <div class="dateline-bar">
+            <span><strong>DEC 24, 2026</strong> • 16:00–21:30</span>
+            <span>ADMIN BLDG. B2 OUTDOOR PLAZA, SHU-TE</span>
+            <span>FiSO SPECIAL • <strong>PRICELESS</strong></span>
+          </div>
+
+          <div class="headline-block">
+            <div class="cat-tag" id="outCategory">CHRISTMAS</div>
+            <h1 class="main-headline" id="outHeadline">LIWANAG NG PASKO SHINES BRIGHT!</h1>
+            <div class="deck-line" id="outDeck">Featuring <span id="outGuestInline">Our Valued Pasko Guest</span> — <span id="outGroupInline">FiSO Shu-Te Community</span></div>
+          </div>
+
+          <!-- Option 1: Front Page Body -->
+          <div id="frontPageBody">
+            <div class="frontpage-grid">
+              <aside class="side-col">
+                <div>
+                  <div class="side-col-title">Event Highlights</div>
+                  <div class="side-col-sub">Liwanag ng Pasko</div>
+                  <ul>
+                    <li><strong>Date:</strong> Dec 24, 2026</li>
+                    <li><strong>Time:</strong> 16:00 – 21:30</li>
+                    <li><strong>Venue:</strong> Admin Bldg. B2 Outdoor Plaza</li>
+                    <li>Karaoke showdown &amp; festive dinner</li>
+                    <li>Games, 25 mystery raffle prizes &amp; NT$200 exchange gift</li>
+                  </ul>
+                </div>
+                <img id="sideInsetImg" class="mini-inset-img photo-render" alt="Festive inset" />
+              </aside>
+
+              <div class="hero-center">
+                <div class="hero-frame">
+                  <img id="heroPhotoImg" class="photo-render" alt="Main Christmas Photo" />
+                </div>
+                <div class="hero-caption" id="outCaption">
+                  Captured live at Pasko sa Shu-Te 2026 — where every star feels like home.
+                </div>
+              </div>
+
+              <aside class="side-col">
+                <div>
+                  <div class="side-col-title">Special Day Extra!</div>
+                  <div class="side-col-sub">Holiday Bulletin</div>
+                  <p id="outExtraStory">
+                    Tonight’s spotlight shines on holiday cheer, warm laughter, and the spirit of bayanihan far from home as Shu-Te gathers under the Christmas lights.
+                  </p>
+                </div>
+                <div style="border-top:1px dashed var(--ink); padding-top:6px; margin-top:8px;">
+                  <div class="side-col-sub" style="margin-bottom:2px;">Spotlight By</div>
+                  <p style="text-align:center; font-weight:700;" id="outGuestSide">Guest of Honor</p>
+                </div>
+              </aside>
+            </div>
+
+            <div class="frontpage-bottom">
+              <div class="bottom-box">
+                <h4>Fun Facts &amp; Pasko Vibes</h4>
+                <ul>
+                  <li>25 mystery raffle prizes waiting for lucky numbers</li>
+                  <li>NT$200 unisex exchange gift tradition</li>
+                  <li>Hosted by Filipino Student Organization (FiSO)</li>
+                </ul>
+              </div>
+              <div class="bottom-box">
+                <h4>Cheers to You!</h4>
+                <p style="text-align:center;" id="outCheers">
+                  Wishing you a bright, joyful Pasko filled with warmth, music, and friendship!
+                </p>
+              </div>
+              <div class="bottom-box">
+                <h4>The Event Details</h4>
+                <p>
+                  <strong>Occasion:</strong> Pasko sa Shu-Te<br />
+                  <strong>Theme:</strong> Liwanag ng Pasko<br />
+                  <strong>Plaza:</strong> Admin Bldg. B2 Outdoor<br />
+                  <strong>Hours:</strong> 4:00 PM – 9:30 PM
+                </p>
+              </div>
+            </div>
+
+            <div class="signoff-banner">
+              Thank You for Celebrating Liwanag ng Pasko with FiSO!
+              <div class="signoff-sub">Sa bawat tala, may tahanang nadarama • Merry Christmas from Shu-Te University</div>
+            </div>
+          </div>
+
+          <!-- Option 2: Full A4 Christmas Edition Body -->
+          <div id="fullEditionBody" class="hidden">
+            <div class="full-top-grid">
+              <article class="lead-story">
+                <h3 id="outLeadTitle">Liwanag ng Pasko Brings Home Away From Home</h3>
+                <div class="byline-strip">
+                  By <strong id="outBylineGuest">Featured Guest</strong> • <span id="outBylineGroup">FiSO Shu-Te</span> • Dec 24, 2026
+                </div>
+                <p id="outFullStory">
+                  Students, friends, and faculty gathered at the Admin Building B2 Outdoor Plaza for Pasko sa Shu-Te 2026 under the theme "Liwanag ng Pasko." From soulful karaoke performances and hearty holiday dinner tables to lively games and gift exchanges, the night celebrated togetherness and Christmas joy.
+                </p>
+                <p>
+                  With 25 mystery raffle prizes on deck and an NT$200 unisex exchange gift swap sparking suspense across every row, tonight proves once again that wherever bright lights shine, community feels like home.
+                </p>
+              </article>
+
+              <div>
+                <div class="gallery-3">
+                  <div class="gallery-item">
+                    <img id="galImg0" class="photo-render" alt="Gallery Photo 1" />
+                    <div class="gallery-cap">Scene I</div>
+                  </div>
+                  <div class="gallery-item">
+                    <img id="galImg1" class="photo-render" alt="Gallery Photo 2" />
+                    <div class="gallery-cap">Scene II</div>
+                  </div>
+                  <div class="gallery-item">
+                    <img id="galImg2" class="photo-render" alt="Gallery Photo 3" />
+                    <div class="gallery-cap">Scene III</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="full-mid-grid">
+              <div class="col-box">
+                <h4>Program &amp; Highlights</h4>
+                <ul>
+                  <li><strong>16:00:</strong> Doors &amp; Plaza Welcome</li>
+                  <li><strong>Evening:</strong> Festive Dinner &amp; Karaoke</li>
+                  <li><strong>Games:</strong> Crowd challenges &amp; laughs</li>
+                  <li><strong>Gifts:</strong> NT$200 Unisex Exchange</li>
+                  <li><strong>Raffle:</strong> 25 Mystery Prizes</li>
+                </ul>
+              </div>
+              <div class="col-box">
+                <h4>Department &amp; FiSO Thanks</h4>
+                <p>
+                  Sincere gratitude to the <strong>Filipino Student Organization (FiSO)</strong> officers, event volunteers, student departments, and all participants making Pasko sa Shu-Te unforgettable.
+                </p>
+                <p id="outCheersFull" style="font-style:italic; color:var(--crimson-dark);">
+                  Wishing you a bright, joyful Pasko!
+                </p>
+              </div>
+              <div class="col-box">
+                <h4>Christmas Trivia</h4>
+                <p>
+                  <strong>Parol Tradition:</strong> Star-shaped lanterns symbolize guidance and hope—echoing this year’s theme, <em>Liwanag ng Pasko</em>.
+                </p>
+                <p>
+                  <strong>Holiday Cheer:</strong> Sharing food, songs, and small gifts turns ordinary December nights into lifelong memories.
+                </p>
+              </div>
+            </div>
+
+            <div class="full-low-grid">
+              <div class="classifieds-box">
+                <h4>Funny Classified Ads</h4>
+                <div class="ad-item">
+                  <strong>WANTED:</strong> Backup singers for high-note karaoke ballads—enthusiasm required, pitch optional.
+                </div>
+                <div class="ad-item">
+                  <strong>LOST &amp; FOUND:</strong> One plate of Christmas dinner reportedly vanished right after opening bell.
+                </div>
+                <div class="ad-item">
+                  <strong>FOR SWAP:</strong> One mystery gift bag (NT$200 cap) in exchange for instant holiday bragging rights.
+                </div>
+              </div>
+
+              <div class="weather-horoscope">
+                <div class="wh-card">
+                  <h4>B2 Plaza Christmas Forecast</h4>
+                  <p>
+                    Crisp December evening breeze, 100% chance of holiday sing-alongs, and warm starlight over Admin Bldg. B2.
+                  </p>
+                </div>
+                <div class="wh-card">
+                  <h4>Festive Horoscope</h4>
+                  <p>
+                    <strong>All Stars Align:</strong> Lucky number 25 favors bold karaoke picks, cheerful photo poses, and generous gift swaps tonight.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="sheet-footer">
+            <span>THE MERRY TIMES • PASKO SA SHU-TE 2026</span>
+            <span>LIWANAG NG PASKO • PORTRAIT A4 EDITION</span>
+          </footer>
+        </article>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  const CATEGORIES = [
+    { key: "Breaking News", headline: "CHRISTMAS PARTY TAKES OVER SHU-TE!", deck: "Holiday excitement sweeps Admin Bldg. B2 as Pasko sa Shu-Te begins." },
+    { key: "Celebrity", headline: "LOCAL SUPERSTAR STEALS THE SPOTLIGHT!", deck: "Red-carpet festive energy arrives at the Liwanag ng Pasko stage." },
+    { key: "Entertainment", headline: "KARAOKE CHAMPIONS PREPARE FOR BATTLE!", deck: "Crowd-favorite anthems and holiday duets take center stage tonight." },
+    { key: "Fashion", headline: "BEST-DRESSED GUEST SPOTTED!", deck: "Festive outfits and holiday flair turn heads across the plaza." },
+    { key: "Community", headline: "FRIENDSHIP IS THE GREATEST GIFT!", deck: "FiSO brings together students and friends for a home away from home." },
+    { key: "Mystery", headline: "25 MYSTERY PRIZES, ZERO CLUES!", deck: "Suspense builds as raffle tickets and gift swaps keep everyone guessing." },
+    { key: "Christmas", headline: "LIWANAG NG PASKO SHINES BRIGHT!", deck: "Warm lights, shared tables, and Christmas cheer illuminate Shu-Te." },
+    { key: "Funny News", headline: "OFFICIALLY HERE FOR THE CHRISTMAS FOOD!", deck: "Top priority confirmed: festive feast, treats, and endless laughs." }
+  ];
+
+  function makePlaceholderDataUrl(label, bgHex, accentHex) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+      <rect width="800" height="600" fill="${bgHex}"/>
+      <rect x="28" y="28" width="744" height="544" fill="none" stroke="${accentHex}" stroke-width="4"/>
+      <text x="400" y="255" text-anchor="middle" fill="${accentHex}" font-family="Georgia, serif" font-size="38" font-weight="bold">PASKO SA SHU-TE 2026</text>
+      <text x="400" y="305" text-anchor="middle" fill="#2A2520" font-family="Georgia, serif" font-size="26">Liwanag ng Pasko • FiSO</text>
+      <text x="400" y="365" text-anchor="middle" fill="#5A5248" font-family="Georgia, serif" font-size="22">${label}</text>
+    </svg>`;
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+  }
+
+  const SAMPLE_PHOTOS = [
+    makePlaceholderDataUrl("Main Festivities • Dec 24, 2026", "#EFE4CE", "#9E2A2B"),
+    makePlaceholderDataUrl("Karaoke & Plaza Lights", "#E8DEC6", "#1A1816"),
+    makePlaceholderDataUrl("Barkada & Gift Swap Cheer", "#F2E9D5", "#751C1D")
+  ];
+
+  const state = {
+    step: 0,
+    format: "frontpage", // "frontpage" | "full"
+    category: "Christmas",
+    headline: CATEGORIES[6].headline,
+    deck: CATEGORIES[6].deck,
+    guestName: "",
+    groupName: "FiSO • Shu-Te University",
+    story: "Celebrating Pasko sa Shu-Te 2026 under Liwanag ng Pasko with karaoke, dinner, games, 25 mystery raffle prizes, and our NT$200 exchange gift swap!",
+    cheers: "Wishing you a bright, joyful Pasko filled with warmth and friendship!",
+    inkTone: "newsprint-bw",
+    photos: [SAMPLE_PHOTOS[0], SAMPLE_PHOTOS[1], SAMPLE_PHOTOS[2]],
+    activeSlot: 0,
+    mirrored: true,
+    stream: null,
+    watchedFiles: new Set(),
+    watchTimer: null
+  };
+
+  const els = {
+    stepViews: document.querySelectorAll(".step-view"),
+    stepPills: document.querySelectorAll(".step-pill"),
+    categoryGrid: document.getElementById("categoryGrid"),
+    headlineInput: document.getElementById("headlineInput"),
+    deckInput: document.getElementById("deckInput"),
+    guestNameInput: document.getElementById("guestNameInput"),
+    groupNameInput: document.getElementById("groupNameInput"),
+    storyInput: document.getElementById("storyInput"),
+    cheersInput: document.getElementById("cheersInput"),
+    inkToneSelect: document.getElementById("inkToneSelect"),
+    newspaperSheet: document.getElementById("newspaperSheet"),
+    frontPageBody: document.getElementById("frontPageBody"),
+    fullEditionBody: document.getElementById("fullEditionBody"),
+    previewMeta: document.getElementById("previewMeta"),
+    btnQuickFormatToggle: document.getElementById("btnQuickFormatToggle"),
+    camVideo: document.getElementById("camVideo"),
+    camPlaceholder: document.getElementById("camPlaceholder"),
+    cameraSelect: document.getElementById("cameraSelect"),
+    countdownOverlay: document.getElementById("countdownOverlay"),
+    flashOverlay: document.getElementById("flashOverlay"),
+    btnMirrorToggle: document.getElementById("btnMirrorToggle"),
+    fileInput: document.getElementById("fileInput")
+  };
+
+  function goToStep(stepIdx) {
+    state.step = Math.max(0, Math.min(5, stepIdx));
+    els.stepViews.forEach(v => {
+      v.classList.toggle("hidden", Number(v.dataset.stepView) !== state.step);
+    });
+    els.stepPills.forEach(p => {
+      const idx = Number(p.dataset.step);
+      p.classList.toggle("active", idx === state.step);
+      p.classList.toggle("done", idx < state.step);
+    });
+  }
+
+  function setFormat(fmt) {
+    state.format = fmt;
+    const isFront = fmt === "frontpage";
+    document.getElementById("fmtFrontPage").classList.toggle("selected", isFront);
+    document.getElementById("fmtFullEdition").classList.toggle("selected", !isFront);
+    els.frontPageBody.classList.toggle("hidden", !isFront);
+    els.fullEditionBody.classList.toggle("hidden", isFront);
+
+    document.getElementById("slotCard1").classList.toggle("hidden-slot", isFront);
+    document.getElementById("slotCard2").classList.toggle("hidden-slot", isFront);
+    if (isFront && state.activeSlot > 0) {
+      selectSlot(0);
+    }
+
+    els.previewMeta.innerHTML = isFront
+      ? "Format: <strong>My Christmas Front Page</strong> • Portrait A4 (210 × 297 mm)"
+      : "Format: <strong>The Full Christmas Edition</strong> • Portrait A4 (210 × 297 mm)";
+    els.btnQuickFormatToggle.textContent = isFront
+      ? "Switch to Full Edition"
+      : "Switch to Front Page";
+  }
+
+  function selectSlot(idx) {
+    state.activeSlot = idx;
+    [0, 1, 2].forEach(i => {
+      document.getElementById("slotCard" + i).classList.toggle("active-slot", i === idx);
+    });
+  }
+
+  function renderCategories() {
+    els.categoryGrid.innerHTML = "";
+    CATEGORIES.forEach(cat => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cat-btn" + (state.category === cat.key ? " active" : "");
+      btn.textContent = cat.key;
+      btn.addEventListener("click", () => {
+        state.category = cat.key;
+        state.headline = cat.headline;
+        state.deck = cat.deck;
+        els.headlineInput.value = state.headline;
+        els.deckInput.value = state.deck;
+        renderCategories();
+        syncNewspaper();
+      });
+      els.categoryGrid.appendChild(btn);
+    });
+  }
+
+  function syncNewspaper() {
+    const guestLabel = state.guestName.trim() || "Our Valued Pasko Guest";
+    const groupLabel = state.groupName.trim() || "FiSO • Shu-Te University";
+    const storyText = state.story.trim() || "Celebrating Pasko sa Shu-Te 2026 under Liwanag ng Pasko!";
+    const cheersText = state.cheers.trim() || "Wishing you a bright, joyful Pasko!";
+
+    document.getElementById("outCategory").textContent = state.category.toUpperCase();
+    document.getElementById("outHeadline").textContent = state.headline.trim() || "LIWANAG NG PASKO SHINES BRIGHT!";
+    document.getElementById("outDeck").innerHTML =
+      `Featuring <strong>${escapeHtml(guestLabel)}</strong> — <span>${escapeHtml(groupLabel)}</span>`;
+
+    document.getElementById("outGuestInline").textContent = guestLabel;
+    document.getElementById("outGroupInline").textContent = groupLabel;
+    document.getElementById("outGuestSide").textContent = guestLabel;
+    document.getElementById("outCaption").textContent = storyText;
+    document.getElementById("outExtraStory").textContent = storyText;
+    document.getElementById("outCheers").textContent = cheersText;
+    document.getElementById("outCheersFull").textContent = cheersText;
+
+    document.getElementById("outBylineGuest").textContent = guestLabel;
+    document.getElementById("outBylineGroup").textContent = groupLabel;
+    document.getElementById("outFullStory").textContent = storyText;
+
+    [0, 1, 2].forEach(i => {
+      const thumb = document.getElementById("slotThumb" + i);
+      if (thumb) thumb.src = state.photos[i] || SAMPLE_PHOTOS[i];
+      const gal = document.getElementById("galImg" + i);
+      if (gal) gal.src = state.photos[i] || SAMPLE_PHOTOS[i];
+    });
+    document.getElementById("heroPhotoImg").src = state.photos[0] || SAMPLE_PHOTOS[0];
+    document.getElementById("sideInsetImg").src = state.photos[1] || state.photos[0] || SAMPLE_PHOTOS[1];
+
+    els.newspaperSheet.classList.remove("newsprint-bw", "newsprint-warm");
+    els.newspaperSheet.classList.add(state.inkTone);
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, m => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+  }
+
+  // Camera & Countdown Capture
+  async function refreshCameras() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.enumerateDevices) return;
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    const cams = devices.filter(d => d.kind === "videoinput");
+    const current = els.cameraSelect.value;
+    els.cameraSelect.innerHTML = "";
+    if (!cams.length) {
+      els.cameraSelect.innerHTML = '<option value="">Default / Webcam</option>';
+      return;
+    }
+    cams.forEach((c, idx) => {
+      const opt = document.createElement("option");
+      opt.value = c.deviceId;
+      opt.textContent = c.label || `Camera ${idx + 1}`;
+      els.cameraSelect.appendChild(opt);
+    });
+    if (current) els.cameraSelect.value = current;
+  }
+
+  async function startCamera() {
+    try {
+      if (state.stream) {
+        state.stream.getTracks().forEach(t => t.stop());
+      }
+      const deviceId = els.cameraSelect.value;
+      const constraints = {
+        video: deviceId ? { deviceId: { exact: deviceId }, width: { ideal: 1280 }, height: { ideal: 960 } } : { width: { ideal: 1280 }, height: { ideal: 960 } },
+        audio: false
+      };
+      const stream = await navigator.mediaDevices.getUserMedia(constraints);
+      state.stream = stream;
+      els.camVideo.srcObject = stream;
+      els.camPlaceholder.style.display = "none";
+      await refreshCameras();
+    } catch (err) {
+      els.camPlaceholder.style.display = "block";
+      els.camPlaceholder.innerHTML = `Could not access camera (${escapeHtml(err.message)}). You can still <strong>Upload Photo</strong> or use <strong>Sample Photos</strong>.`;
+    }
+  }
+
+  function captureFromVideo() {
+    const video = els.camVideo;
+    if (!state.stream || !video.videoWidth) return;
+    const canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    const ctx = canvas.getContext("2d");
+    if (state.mirrored) {
+      ctx.translate(canvas.width, 0);
+      ctx.scale(-1, 1);
+    }
+    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+    const dataUrl = canvas.toDataURL("image/jpeg", 0.92);
+
+    state.photos[state.activeSlot] = dataUrl;
+    if (state.format === "full") {
+      selectSlot((state.activeSlot + 1) % 3);
+    }
+    syncNewspaper();
+
+    els.flashOverlay.classList.add("pop");
+    setTimeout(() => els.flashOverlay.classList.remove("pop"), 120);
+  }
+
+  function runCountdownSnap() {
+    if (!state.stream || !els.camVideo.videoWidth) {
+      captureFromVideo();
+      return;
+    }
+    let count = 3;
+    els.countdownOverlay.textContent = count;
+    els.countdownOverlay.classList.add("show");
+
+    const timer = setInterval(() => {
+      count -= 1;
+      if (count > 0) {
+        els.countdownOverlay.textContent = count;
+      } else {
+        clearInterval(timer);
+        els.countdownOverlay.classList.remove("show");
+        captureFromVideo();
+      }
+    }, 850);
+  }
+
+  // Tethered DSLR Hot Folder Watch (Chrome / Edge File System Access API)
+  async function watchDslrFolder() {
+    if (!window.showDirectoryPicker) {
+      alert("Tethered folder watching works in Chrome or Edge on desktop. In other browsers, use Upload Photo(s).");
+      return;
+    }
+    try {
+      const dirHandle = await window.showDirectoryPicker();
+      if (state.watchTimer) clearInterval(state.watchTimer);
+      state.watchedFiles.clear();
+
+      for await (const [name, handle] of dirHandle.entries()) {
+        if (handle.kind === "file" && /\.(jpe?g|png|webp)$/i.test(name)) {
+          state.watchedFiles.add(name);
+        }
+      }
+
+      alert(`Watching "${dirHandle.name}" for new DSLR photos. Every new image saved to that folder will drop into the newspaper.`);
+
+      state.watchTimer = setInterval(async () => {
+        for await (const [name, handle] of dirHandle.entries()) {
+          if (handle.kind === "file" && /\.(jpe?g|png|webp)$/i.test(name) && !state.watchedFiles.has(name)) {
+            state.watchedFiles.add(name);
+            const file = await handle.getFile();
+            const reader = new FileReader();
+            reader.onload = ev => {
+              state.photos[state.activeSlot] = ev.target.result;
+              if (state.format === "full") {
+                selectSlot((state.activeSlot + 1) % 3);
+              }
+              syncNewspaper();
+            };
+            reader.readAsDataURL(file);
+          }
+        }
+      }, 1500);
+    } catch (err) {
+      if (err.name !== "AbortError") {
+        alert("Could not watch folder: " + err.message);
+      }
+    }
+  }
+
+  // High-Res A4 PNG Export
+  async function downloadHighResPng() {
+    const sheet = els.newspaperSheet;
+    const width = 794;
+    const height = 1123;
+    const scale = 2;
+
+    const clone = sheet.cloneNode(true);
+    const computedStyleSheets = Array.from(document.styleSheets)
+      .map(s => {
+        try { return Array.from(s.cssRules).map(r => r.cssText).join("
+"); }
+        catch { return ""; }
+      })
+      .join("
+");
+
+    const xhtml = `
+      <div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;">
+        <style>${computedStyleSheets}</style>
+        ${clone.outerHTML}
+      </div>`;
+
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width * scale}" height="${height * scale}" viewBox="0 0 ${width} ${height}">
+      <foreignObject width="100%" height="100%">${xhtml}</foreignObject>
+    </svg>`;
+
+    const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = width * scale;
+      canvas.height = height * scale;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#F6EFE0";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+
+      canvas.toBlob(pngBlob => {
+        if (!pngBlob) return;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(pngBlob);
+        a.download = `THE-MERRY-TIMES-Pasko-sa-Shu-Te-2026.png`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      }, "image/png");
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      alert("Tip: Click 'Print A4 Newspaper' and choose 'Save as PDF' for guaranteed full rendering across all browsers.");
+    };
+    img.src = url;
+  }
+
+  // Event Listeners
+  els.stepPills.forEach(p => p.addEventListener("click", () => goToStep(Number(p.dataset.step))));
+  document.querySelectorAll("[data-next]").forEach(b => b.addEventListener("click", () => goToStep(Number(b.dataset.next))));
+  document.querySelectorAll("[data-prev]").forEach(b => b.addEventListener("click", () => goToStep(Number(b.dataset.prev))));
+
+  document.getElementById("fmtFrontPage").addEventListener("click", () => setFormat("frontpage"));
+  document.getElementById("fmtFullEdition").addEventListener("click", () => setFormat("full"));
+  els.btnQuickFormatToggle.addEventListener("click", () => {
+    setFormat(state.format === "frontpage" ? "full" : "frontpage");
+  });
+
+  document.getElementById("btnLoadSample").addEventListener("click", () => {
+    state.photos = [...SAMPLE_PHOTOS];
+    syncNewspaper();
+    goToStep(5);
+  });
+  document.getElementById("btnDemoPhotos").addEventListener("click", () => {
+    state.photos = [...SAMPLE_PHOTOS];
+    syncNewspaper();
+  });
+
+  document.getElementById("btnStartCam").addEventListener("click", startCamera);
+  document.getElementById("btnSnapCountdown").addEventListener("click", runCountdownSnap);
+  els.btnMirrorToggle.addEventListener("click", () => {
+    state.mirrored = !state.mirrored;
+    els.camVideo.classList.toggle("mirrored", state.mirrored);
+    els.btnMirrorToggle.textContent = "Mirror: " + (state.mirrored ? "ON" : "OFF");
+  });
+
+  [0, 1, 2].forEach(i => {
+    document.getElementById("slotCard" + i).addEventListener("click", () => selectSlot(i));
+  });
+
+  els.fileInput.addEventListener("change", e => {
+    const files = Array.from(e.target.files || []);
+    files.forEach((file, idx) => {
+      const targetSlot = files.length > 1 ? idx % 3 : state.activeSlot;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        state.photos[targetSlot] = ev.target.result;
+        syncNewspaper();
+      };
+      reader.readAsDataURL(file);
+    });
+    e.target.value = "";
+  });
+
+  document.getElementById("btnWatchFolder").addEventListener("click", watchDslrFolder);
+
+  els.headlineInput.addEventListener("input", e => { state.headline = e.target.value; syncNewspaper(); });
+  els.deckInput.addEventListener("input", e => { state.deck = e.target.value; syncNewspaper(); });
+  els.guestNameInput.addEventListener("input", e => { state.guestName = e.target.value; syncNewspaper(); });
+  els.groupNameInput.addEventListener("input", e => { state.groupName = e.target.value; syncNewspaper(); });
+  els.storyInput.addEventListener("input", e => { state.story = e.target.value; syncNewspaper(); });
+  els.cheersInput.addEventListener("input", e => { state.cheers = e.target.value; syncNewspaper(); });
+  els.inkToneSelect.addEventListener("change", e => { state.inkTone = e.target.value; syncNewspaper(); });
+
+  document.getElementById("btnPrintA4").addEventListener("click", () => window.print());
+  document.getElementById("btnTopPrint").addEventListener("click", () => window.print());
+  document.getElementById("btnDownloadPng").addEventListener("click", downloadHighResPng);
+
+  document.getElementById("btnNewGuest").addEventListener("click", () => {
+    state.guestName = "";
+    state.story = "Celebrating Pasko sa Shu-Te 2026 under Liwanag ng Pasko with karaoke, dinner, games, 25 mystery raffle prizes, and our NT$200 exchange gift swap!";
+    els.guestNameInput.value = "";
+    els.storyInput.value = state.story;
+    selectSlot(0);
+    syncNewspaper();
+    goToStep(1);
+  });
+
+  // Init defaults
+  els.headlineInput.value = state.headline;
+  els.deckInput.value = state.deck;
+  els.guestNameInput.value = state.guestName;
+  els.groupNameInput.value = state.groupName;
+  els.storyInput.value = state.story;
+  els.cheersInput.value = state.cheers;
+  renderCategories();
+  setFormat("frontpage");
+  syncNewspaper();
+  refreshCameras();
+</script>
+</body>
+</html>
