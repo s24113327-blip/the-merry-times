@@ -1436,6 +1436,7 @@
   }
 </style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js" defer></script>
 </head>
 <body>
 <div class="app-shell">
@@ -1585,10 +1586,10 @@
         <input type="text" id="tvQuickNames" class="input-ctrl" placeholder="e.g., Maria Santos &amp; Barkada" />
       </div>
 
-      <div class="panel-kicker" style="margin-top:12px;">Transfer to Printing Laptop</div>
+      <div class="panel-kicker" style="margin-top:12px;">Zero-Storage Transfer to Print Laptop</div>
       <div class="btn-row">
+        <button type="button" class="btn btn-green" id="btnTvDirectUploadPdf">Direct Upload A4 PDF to Drive</button>
         <button type="button" class="btn btn-gold" id="btnExportPackage">Export Print File (.json)</button>
-        <button type="button" class="btn btn-primary" id="btnDownloadPngTop">Save A4 PNG</button>
       </div>
     </aside>
   </section>
@@ -1608,7 +1609,7 @@
             Load Print File (.json)
             <input type="file" id="importPackageInput" accept=".json,application/json" hidden />
           </label>
-          <button type="button" class="btn btn-primary" id="btnDownloadPngDesk">Save High-Res PNG</button>
+          <button type="button" class="btn btn-green" id="btnTopUploadPdf">Upload PDF to Drive</button>
           <button type="button" class="btn btn-gold" id="btnPrintA4">Print A4 Edition</button>
         </div>
       </div>
@@ -1940,23 +1941,22 @@
 
       <section class="drive-panel" aria-labelledby="drivePanelTitle">
         <div class="drive-panel-head">
-          <div class="drive-panel-title" id="drivePanelTitle">☁ FiSO Private Drive Archive</div>
+          <div class="drive-panel-title" id="drivePanelTitle">☁ FiSO Private Drive Archive (Zero Local Storage)</div>
           <span class="status-dot" id="driveStatusDot" aria-hidden="true"></span>
         </div>
         <div class="drive-status" id="driveStatusText" role="status" aria-live="polite">
-          Google Drive is not configured yet. Organizer sign-in is required before uploading.
+          Sign in with the FiSO Google account to upload print-ready A4 PDFs directly to Drive without saving files on your laptop.
         </div>
         <div class="drive-actions">
           <button type="button" class="btn" id="btnDriveConnect">Connect FiSO Google Account</button>
           <button type="button" class="btn" id="btnDriveSignOut" disabled>Sign Out</button>
         </div>
         <div class="drive-actions" style="margin-top:7px;">
-          <button type="button" class="btn btn-green" id="btnUploadSouvenir" disabled>Upload Finished Souvenir (PNG)</button>
-          <button type="button" class="btn" id="btnUploadPdfSouvenir" disabled>Upload Saved PDF</button>
-          <input type="file" id="pdfSouvenirInput" accept="application/pdf,.pdf" hidden />
+          <button type="button" class="btn btn-green" id="btnUploadSouvenir" disabled>Direct Upload Print-Ready A4 PDF</button>
+          <button type="button" class="btn" id="btnUploadPngFallback" disabled>Upload PNG Copy</button>
         </div>
-        <a class="drive-file-link" id="driveFileLink" href="#" target="_blank" rel="noopener noreferrer">Open uploaded file in Google Drive</a>
-        <div class="field-hint" style="display:block; margin-top:8px;">Uploads only the finished A4 newspaper. Files remain private in the FiSO Google Drive account.</div>
+        <a class="drive-file-link" id="driveFileLink" href="#" target="_blank" rel="noopener noreferrer">Open uploaded PDF in Google Drive</a>
+        <div class="field-hint" style="display:block; margin-top:8px;">Generates the print-ready A4 PDF in browser memory and uploads straight to the private FiSO Google Drive folder—zero files saved to your hard drive.</div>
       </section>
 
       <div class="btn-row">
@@ -2054,7 +2054,7 @@
     photos: [...SAMPLE_PHOTOS],
     capturedFlags: [false, false, false],
     souvenirUploadedFor: "",
-    pdfUploadedFor: "",
+    pngUploadedFor: "",
     nextCaptureIdx: 0,
     mirrored: true,
     stream: null,
@@ -2103,8 +2103,9 @@
     btnDriveConnect: document.getElementById("btnDriveConnect"),
     btnDriveSignOut: document.getElementById("btnDriveSignOut"),
     btnUploadSouvenir: document.getElementById("btnUploadSouvenir"),
-    btnUploadPdfSouvenir: document.getElementById("btnUploadPdfSouvenir"),
-    pdfSouvenirInput: document.getElementById("pdfSouvenirInput"),
+    btnUploadPngFallback: document.getElementById("btnUploadPngFallback"),
+    btnTopUploadPdf: document.getElementById("btnTopUploadPdf"),
+    btnTvDirectUploadPdf: document.getElementById("btnTvDirectUploadPdf"),
     driveFileLink: document.getElementById("driveFileLink")
   };
 
@@ -2454,7 +2455,7 @@
         els.inkToneSelect.value = state.inkTone;
 
         state.souvenirUploadedFor = "";
-        state.pdfUploadedFor = "";
+        state.pngUploadedFor = "";
         els.driveFileLink.classList.remove("visible");
         els.driveFileLink.removeAttribute("href");
         selectLayout(state.layout);
@@ -2466,72 +2467,728 @@
     reader.readAsText(file);
   }
 
-  async function renderHighResPngBlob() {
-    const sheet = els.newspaperSheet;
-    const width = 794;
-    const height = 1123;
-    const scale = 2;
-
-    if (document.fonts?.ready) await document.fonts.ready;
-
-    const clone = sheet.cloneNode(true);
-    const cssText = Array.from(document.styleSheets)
-      .map(s => {
-        try { return Array.from(s.cssRules).map(r => r.cssText).join("\n"); }
-        catch { return ""; }
-      })
-      .join("\n");
-
-    const xhtml = `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;"><style>${cssText}</style>${clone.outerHTML}</div>`;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width * scale}" height="${height * scale}" viewBox="0 0 ${width} ${height}"><foreignObject width="100%" height="100%">${xhtml}</foreignObject></svg>`;
-
-    const svgBlob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
-    const objectUrl = URL.createObjectURL(svgBlob);
-
-    try {
-      const img = await new Promise((resolve, reject) => {
-        const image = new Image();
-        image.onload = () => resolve(image);
-        image.onerror = () => reject(new Error("The newspaper preview could not be rendered as a PNG. Use Print A4 as a fallback."));
-        image.src = objectUrl;
-      });
-
-      const canvas = document.createElement("canvas");
-      canvas.width = width * scale;
-      canvas.height = height * scale;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) throw new Error("Your browser could not create the PNG canvas.");
-      ctx.fillStyle = "#F6EFE0";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-      const pngBlob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
-      if (!pngBlob) throw new Error("PNG generation returned an empty file.");
-      return pngBlob;
-    } finally {
-      URL.revokeObjectURL(objectUrl);
-    }
+  // =========================================================================
+  // DIRECT HTML5 CANVAS RENDERER (ZERO SVG FOREIGNOBJECT — NEVER TAINTED)
+  // =========================================================================
+  function loadImageSafe(src) {
+    return new Promise((resolve) => {
+      if (!src) {
+        resolve(null);
+        return;
+      }
+      const img = new Image();
+      if (!src.startsWith("data:")) {
+        img.crossOrigin = "anonymous";
+      }
+      img.onload = () => resolve(img);
+      img.onerror = () => resolve(null);
+      img.src = src;
+    });
   }
 
-  function buildSouvenirFileName(extension = "png") {
+  function drawImageCover(ctx, img, x, y, w, h, filterStr = "none") {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x, y, w, h);
+    ctx.clip();
+    if (!img || !img.naturalWidth) {
+      ctx.fillStyle = "#E5D8BE";
+      ctx.fillRect(x, y, w, h);
+      ctx.restore();
+      return;
+    }
+    ctx.filter = filterStr;
+    const iw = img.naturalWidth;
+    const ih = img.naturalHeight;
+    const scale = Math.max(w / iw, h / ih);
+    const dw = iw * scale;
+    const dh = ih * scale;
+    const dx = x + (w - dw) / 2;
+    const dy = y + (h - dh) / 2;
+    ctx.drawImage(img, dx, dy, dw, dh);
+    ctx.restore();
+  }
+
+  function drawImageContain(ctx, img, x, y, w, h) {
+    if (!img || !img.naturalWidth) return;
+    ctx.save();
+    const iw = img.naturalWidth;
+    const ih = img.naturalHeight;
+    const scale = Math.min(w / iw, h / ih);
+    const dw = iw * scale;
+    const dh = ih * scale;
+    const dx = x + (w - dw) / 2;
+    const dy = y + (h - dh) / 2;
+    ctx.drawImage(img, dx, dy, dw, dh);
+    ctx.restore();
+  }
+
+  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 10, align = "left") {
+    ctx.textAlign = align;
+    const words = String(text || "").split(/\s+/);
+    let line = "";
+    let curY = y;
+    let linesDrawn = 0;
+
+    for (let n = 0; n < words.length; n++) {
+      const testLine = line ? line + " " + words[n] : words[n];
+      const metrics = ctx.measureText(testLine);
+      if (metrics.width > maxWidth && n > 0) {
+        ctx.fillText(line, x, curY);
+        line = words[n];
+        curY += lineHeight;
+        linesDrawn++;
+        if (linesDrawn >= maxLines) return curY;
+      } else {
+        line = testLine;
+      }
+    }
+    if (line && linesDrawn < maxLines) {
+      ctx.fillText(line, x, curY);
+      curY += lineHeight;
+    }
+    return curY;
+  }
+
+  async function renderNewspaperCanvas() {
+    if (document.fonts?.ready) {
+      try { await document.fonts.ready; } catch {}
+    }
+
+    // 300-DPI-grade Portrait A4 proportion (1588 x 2246 px = 2x of 794 x 1123)
+    const W = 1588;
+    const H = 2246;
+    const canvas = document.createElement("canvas");
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) throw new Error("Could not initialize drawing canvas.");
+
+    const paperBg = "#F6EFE0";
+    const paperDeep = "#ECE0C8";
+    const ink = "#191715";
+    const inkMuted = "#4A443D";
+    const crimson = "#9E2A2B";
+    const crimsonDark = "#741B1C";
+
+    const photoFilter = state.inkTone === "newsprint-warm"
+      ? "sepia(26%) contrast(1.08) saturate(0.95)"
+      : "grayscale(100%) contrast(1.18) brightness(1.03)";
+
+    const names = state.guestNames.trim() || "Our Valued Pasko Guests";
+    const note = state.guestNote.trim() || DEFAULT_NOTE;
+    const claim = (state.claimNum || "001").trim() || "001";
+
+    const [logoImg, img0, img1, img2] = await Promise.all([
+      loadImageSafe(OFFICIAL_FISO_LOGO),
+      loadImageSafe(state.photos[0] || SAMPLE_PHOTOS[0]),
+      loadImageSafe(state.photos[1] || state.photos[0] || SAMPLE_PHOTOS[1]),
+      loadImageSafe(state.photos[2] || state.photos[0] || SAMPLE_PHOTOS[2])
+    ]);
+
+    // 1. Cream Newsprint Background & Outer Border
+    ctx.fillStyle = paperBg;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = "rgba(25, 23, 21, 0.55)";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(20, 20, W - 40, H - 40);
+
+    const padX = 60;
+    const innerW = W - padX * 2;
+    let y = 48;
+
+    // 2. Masthead (Official FiSO Logo | THE MERRY TIMES | Edition Ear Box)
+    if (logoImg) {
+      drawImageContain(ctx, logoImg, padX + 10, y + 4, 210, 134);
+    }
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = crimson;
+    ctx.font = "bold 17px 'Libre Baskerville', Georgia, serif";
+    ctx.fillText("FILIPINO STUDENT ORGANIZATION • SHU-TE UNIVERSITY", W / 2, y + 24);
+
+    ctx.fillStyle = ink;
+    ctx.font = "92px 'UnifrakturMaguntia', 'Playfair Display', Georgia, serif";
+    ctx.fillText("THE MERRY TIMES", W / 2, y + 106);
+
+    ctx.fillStyle = crimsonDark;
+    ctx.font = "bold 20px 'Playfair Display', Georgia, serif";
+    ctx.fillText("PASKO SA SHU-TE 2026 • LIWANAG NG PASKO SPECIAL EDITION", W / 2, y + 138);
+
+    // Right Ear Box
+    const earW = 228;
+    const earX = W - padX - earW;
+    ctx.fillStyle = "rgba(236, 224, 200, 0.65)";
+    ctx.fillRect(earX, y + 6, earW, 130);
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(earX, y + 6, earW, 130);
+
+    ctx.fillStyle = crimson;
+    ctx.font = "bold 17px 'Libre Baskerville', Georgia, serif";
+    ctx.fillText(`EDITION #${claim}`, earX + earW / 2, y + 34);
+    ctx.beginPath();
+    ctx.moveTo(earX + 14, y + 44);
+    ctx.lineTo(earX + earW - 14, y + 44);
+    ctx.stroke();
+
+    ctx.fillStyle = ink;
+    ctx.font = "bold 15px 'Libre Baskerville', Georgia, serif";
+    ctx.fillText("Yanchao, Kaohsiung", earX + earW / 2, y + 70);
+    ctx.font = "15px 'Libre Baskerville', Georgia, serif";
+    ctx.fillText("Dec 24, 2026", earX + earW / 2, y + 95);
+    ctx.fillText("16:00 – 21:30", earX + earW / 2, y + 118);
+
+    y += 156;
+
+    // Double Rule under Masthead
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(padX, y);
+    ctx.lineTo(W - padX, y);
+    ctx.stroke();
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(padX, y + 7);
+    ctx.lineTo(W - padX, y + 7);
+    ctx.stroke();
+
+    y += 18;
+
+    // 3. Dateline Strip
+    ctx.fillStyle = "rgba(236, 224, 200, 0.55)";
+    ctx.fillRect(padX, y, innerW, 44);
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(padX, y);
+    ctx.lineTo(W - padX, y);
+    ctx.moveTo(padX, y + 44);
+    ctx.lineTo(W - padX, y + 44);
+    ctx.stroke();
+
+    ctx.font = "bold 17px 'Libre Baskerville', Georgia, serif";
+    ctx.fillStyle = crimson;
+    ctx.textAlign = "left";
+    ctx.fillText("VOL. 2026 • NO. 1224", padX + 14, y + 28);
+
+    ctx.fillStyle = ink;
+    ctx.textAlign = "center";
+    ctx.fillText("ADMIN BLDG. B2 OUTDOOR PLAZA, SHU-TE UNIVERSITY", W / 2, y + 28);
+
+    ctx.fillStyle = crimson;
+    ctx.textAlign = "right";
+    ctx.fillText("SOUVENIR PRESS • PRICELESS", W - padX - 14, y + 28);
+
+    y += 62;
+
+    // 4. Uniform Headline Block (Layouts 1, 2, 3)
+    if (state.layout !== "4") {
+      ctx.fillStyle = crimson;
+      const badgeW = 630;
+      ctx.fillRect(W / 2 - badgeW / 2, y, badgeW, 34);
+      ctx.fillStyle = "#FFFDF8";
+      ctx.font = "bold 16px 'Libre Baskerville', Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText("PASKO SA SHU-TE 2026 • SPECIAL CHRISTMAS REPORT", W / 2, y + 23);
+
+      y += 88;
+      ctx.fillStyle = ink;
+      ctx.font = "900 56px 'Playfair Display', Georgia, serif";
+      ctx.fillText("LIWANAG NG PASKO SHINES BRIGHT AT SHU-TE!", W / 2, y);
+
+      y += 38;
+      ctx.fillStyle = inkMuted;
+      ctx.font = "italic 24px 'Playfair Display', Georgia, serif";
+      ctx.fillText("Filipino Student Organization Unites Campus Under Starlight, Music, Feast & Fellowship", W / 2, y);
+
+      y += 22;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(padX, y);
+      ctx.lineTo(W - padX, y);
+      ctx.stroke();
+
+      y += 24;
+    }
+
+    // Helper for Guest Dispatch Box
+    function drawGuestBox(bx, by, bw, bh, kickerText) {
+      ctx.fillStyle = "rgba(236, 224, 200, 0.55)";
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(bx, by, bw, bh);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = crimson;
+      ctx.font = "bold 16px 'Libre Baskerville', Georgia, serif";
+      ctx.fillText(kickerText, bx + 20, by + 32);
+
+      ctx.fillStyle = ink;
+      ctx.font = "900 26px 'Playfair Display', Georgia, serif";
+      const nextY = wrapCanvasText(ctx, names, bx + 20, by + 68, bw - 40, 32, 3, "left");
+
+      ctx.strokeStyle = "rgba(25, 23, 21, 0.35)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(bx + 20, nextY - 12);
+      ctx.lineTo(bx + bw - 20, nextY - 12);
+      ctx.stroke();
+
+      ctx.fillStyle = ink;
+      ctx.font = "18px 'Libre Baskerville', Georgia, serif";
+      wrapCanvasText(ctx, note, bx + 20, nextY + 16, bw - 40, 26, 6, "left");
+    }
+
+    // =========================================================================
+    // RENDER ACTIVE LAYOUT (1, 2, 3, or 4)
+    // =========================================================================
+    const footerY = H - 78;
+
+    if (state.layout === "1") {
+      const leftW = 350;
+      const rightW = 370;
+      const gap = 26;
+      const centerW = innerW - leftW - rightW - gap * 2;
+      const centerX = padX + leftW + gap;
+      const rightX = centerX + centerW + gap;
+      const topSectionH = 1230;
+
+      // Left Column
+      ctx.textAlign = "left";
+      ctx.fillStyle = ink;
+      ctx.font = "900 27px 'Playfair Display', Georgia, serif";
+      let ly = wrapCanvasText(ctx, "A Home Away From Home Under B2 Stars", padX, y + 28, leftW - 14, 33, 3, "left");
+
+      ctx.fillStyle = crimsonDark;
+      ctx.font = "bold 16px 'Libre Baskerville', Georgia, serif";
+      ctx.fillText("BY FISO PRESS DESK • DEC 24", padX, ly + 12);
+      ly += 42;
+
+      ctx.fillStyle = ink;
+      ctx.font = "18.5px 'Libre Baskerville', Georgia, serif";
+      ly = wrapCanvasText(
+        ctx,
+        "The Admin Building B2 Outdoor Plaza transformed into a glowing Filipino Christmas village tonight as students, officers, and friends gathered for Pasko sa Shu-Te 2026, themed \"Liwanag ng Pasko.\"",
+        padX, ly, leftW - 14, 28, 12, "left"
+      );
+      ly += 14;
+      wrapCanvasText(
+        ctx,
+        "Laughter echoed across the plaza with live karaoke battles, shared holiday dinner tables, party games, and the NT$200 unisex exchange gift swap.",
+        padX, ly, leftW - 14, 28, 9, "left"
+      );
+
+      // Left Inset Photo
+      const insetY = y + topSectionH - 340;
+      ctx.fillStyle = "#FFFDF8";
+      ctx.fillRect(padX, insetY, leftW - 14, 248);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(padX, insetY, leftW - 14, 248);
+      drawImageCover(ctx, img1, padX + 6, insetY + 6, leftW - 26, 236, photoFilter);
+
+      ctx.fillStyle = inkMuted;
+      ctx.font = "16px 'Libre Baskerville', Georgia, serif";
+      wrapCanvasText(ctx, "PLAZA CHEER: Guests celebrate the holiday spirit at Shu-Te.", padX, insetY + 272, leftW - 14, 22, 2, "left");
+
+      // Vertical Dividers
+      ctx.strokeStyle = "rgba(25, 23, 21, 0.35)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(padX + leftW + gap / 2, y);
+      ctx.lineTo(padX + leftW + gap / 2, y + topSectionH);
+      ctx.moveTo(rightX - gap / 2, y);
+      ctx.lineTo(rightX - gap / 2, y + topSectionH);
+      ctx.stroke();
+
+      // Center Hero Frame
+      const heroH = 1090;
+      ctx.fillStyle = "#FFFDF8";
+      ctx.fillRect(centerX, y, centerW, heroH);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(centerX, y, centerW, heroH);
+      drawImageCover(ctx, img0, centerX + 8, y + 8, centerW - 16, heroH - 16, photoFilter);
+
+      ctx.fillStyle = inkMuted;
+      ctx.font = "18px 'Libre Baskerville', Georgia, serif";
+      wrapCanvasText(
+        ctx,
+        `FRONT-PAGE SPOTLIGHT: ${names} pose for the official Merry Times press camera during Pasko sa Shu-Te 2026.`,
+        centerX, y + heroH + 30, centerW, 25, 3, "left"
+      );
+
+      // Right Column: Guest Box + Raffle Story
+      drawGuestBox(rightX, y, rightW, 380, "★ FEATURED GUESTS TONIGHT");
+
+      let ry = y + 435;
+      ctx.fillStyle = ink;
+      ctx.font = "900 25px 'Playfair Display', Georgia, serif";
+      ry = wrapCanvasText(ctx, "25 Mystery Prizes Spark Raffle Fever", rightX, ry, rightW, 31, 3, "left");
+
+      ctx.fillStyle = crimsonDark;
+      ctx.font = "bold 16px 'Libre Baskerville', Georgia, serif";
+      ctx.fillText("EVENING HIGHLIGHTS", rightX, ry + 12);
+      ry += 44;
+
+      ctx.fillStyle = ink;
+      ctx.font = "18.5px 'Libre Baskerville', Georgia, serif";
+      wrapCanvasText(
+        ctx,
+        "Anticipation peaked throughout the program as 25 mystery raffle prizes were drawn between vocal showdowns and group challenges, reminding every attendee that Christmas joy shines brightest when shared together.",
+        rightX, ry, rightW, 28, 16, "left"
+      );
+
+      // Bottom 3-Column Strip
+      const botY = y + topSectionH + 26;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(padX, botY);
+      ctx.lineTo(W - padX, botY);
+      ctx.stroke();
+
+      const colW = (innerW - 48) / 3;
+      const cols = [
+        {
+          title: "PROGRAM & FESTIVITIES",
+          body: "• 16:00: Plaza Gates & Parol Lighting\n• 17:30: Festive Dinner & Karaoke\n• 19:30: Games, Raffle & Gift Swap"
+        },
+        {
+          title: "FiSO HOLIDAY GREETINGS",
+          body: "From the Filipino Student Organization (FiSO) family to yours: Maligayang Pasko at Manigong Bagong Taon!"
+        },
+        {
+          title: "EDITION DETAILS",
+          body: "Event: Pasko sa Shu-Te 2026\nTheme: Liwanag ng Pasko\nVenue: Admin Bldg. B2 Plaza"
+        }
+      ];
+
+      cols.forEach((col, idx) => {
+        const cx = padX + idx * (colW + 24);
+        ctx.fillStyle = crimsonDark;
+        ctx.font = "bold 20px 'Playfair Display', Georgia, serif";
+        ctx.textAlign = "left";
+        ctx.fillText(col.title, cx, botY + 34);
+
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, botY + 44);
+        ctx.lineTo(cx + colW, botY + 44);
+        ctx.stroke();
+
+        ctx.fillStyle = ink;
+        ctx.font = "17.5px 'Libre Baskerville', Georgia, serif";
+        let lineY = botY + 72;
+        col.body.split("\n").forEach(para => {
+          lineY = wrapCanvasText(ctx, para, cx, lineY, colW, 25, 4, "left");
+        });
+      });
+
+    } else if (state.layout === "2") {
+      const stripW = 468;
+      const stripH = footerY - y - 24;
+      const rightX = padX + stripW + 32;
+      const rightW = innerW - stripW - 32;
+
+      // Dark Photobooth Strip Column
+      ctx.fillStyle = ink;
+      ctx.fillRect(padX, y, stripW, stripH);
+
+      const frameGap = 18;
+      const frameH = Math.floor((stripH - 76 - frameGap * 2) / 3);
+      [img0, img1, img2].forEach((im, idx) => {
+        const fy = y + 18 + idx * (frameH + frameGap);
+        ctx.fillStyle = "#FFFDF8";
+        ctx.fillRect(padX + 18, fy, stripW - 36, frameH);
+        drawImageCover(ctx, im, padX + 26, fy + 8, stripW - 52, frameH - 16, photoFilter);
+      });
+
+      ctx.fillStyle = paperBg;
+      ctx.font = "bold 18px 'Playfair Display', Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText("PASKO SA SHU-TE • 3-POSE SERIES", padX + stripW / 2, y + stripH - 22);
+
+      // Right Side: Official FiSO Greeting Banner
+      const bannerH = 385;
+      ctx.fillStyle = "rgba(236, 224, 200, 0.72)";
+      ctx.fillRect(rightX, y, rightW, bannerH);
+      ctx.strokeStyle = crimson;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(rightX, y, rightW, bannerH);
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(rightX + 8, y + 8, rightW - 16, bannerH - 16);
+
+      if (logoImg) {
+        drawImageContain(ctx, logoImg, rightX + rightW / 2 - 115, y + 24, 230, 145);
+      }
+
+      ctx.fillStyle = crimsonDark;
+      ctx.font = "900 42px 'Playfair Display', Georgia, serif";
+      ctx.textAlign = "center";
+      wrapCanvasText(ctx, "MALIGAYANG PASKO & MERRY CHRISTMAS!", rightX + rightW / 2, y + 225, rightW - 44, 48, 2, "center");
+
+      ctx.fillStyle = ink;
+      ctx.font = "italic 22px 'Playfair Display', Georgia, serif";
+      ctx.fillText("Warmest Holiday Wishes from the Filipino Student Organization (FiSO)", rightX + rightW / 2, y + 345);
+
+      // Guest Box
+      const guestY = y + bannerH + 26;
+      drawGuestBox(rightX, guestY, rightW, 330, "★ COLLECTOR'S STRIP STARRING");
+
+      // Two-Column Article Below
+      const artY = guestY + 356;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(rightX, artY);
+      ctx.lineTo(rightX + rightW, artY);
+      ctx.stroke();
+
+      const halfW = (rightW - 24) / 2;
+      ctx.textAlign = "left";
+      ctx.fillStyle = ink;
+      ctx.font = "900 24px 'Playfair Display', Georgia, serif";
+      ctx.fillText("The Spirit of Liwanag ng Pasko", rightX, artY + 36);
+      ctx.fillText("Songs, Raffles & Gift Swaps", rightX + halfW + 24, artY + 36);
+
+      ctx.font = "18.5px 'Libre Baskerville', Georgia, serif";
+      wrapCanvasText(
+        ctx,
+        "Gathered at the Admin Building B2 Outdoor Plaza on December 24, 2026, Shu-Te's Filipino community and friends celebrated Christmas traditions with music, hearty dishes, and fellowship that turned campus into home.",
+        rightX, artY + 72, halfW, 28, 12, "left"
+      );
+      wrapCanvasText(
+        ctx,
+        "From powerhouse karaoke performances to 25 mystery raffle prizes and the NT$200 unisex exchange gift tradition, tonight's three-pose photo strip preserves the joy of Pasko sa Shu-Te 2026.",
+        rightX + halfW + 24, artY + 72, halfW, 28, 12, "left"
+      );
+
+    } else if (state.layout === "3") {
+      const mainW = 865;
+      const sideW = innerW - mainW - 20;
+      const sideX = padX + mainW + 20;
+      const photoBlockH = 850;
+
+      // Main Feature Photo
+      ctx.fillStyle = "#FFFDF8";
+      ctx.fillRect(padX, y, mainW, photoBlockH);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(padX, y, mainW, photoBlockH);
+      drawImageCover(ctx, img0, padX + 8, y + 8, mainW - 16, photoBlockH - 54, photoFilter);
+
+      ctx.fillStyle = inkMuted;
+      ctx.font = "17px 'Libre Baskerville', Georgia, serif";
+      ctx.textAlign = "left";
+      ctx.fillText(`LEAD PHOTOGRAPH: ${names} at Pasko sa Shu-Te 2026.`, padX + 12, y + photoBlockH - 16);
+
+      // Two Side Photos
+      const subH = (photoBlockH - 18) / 2;
+      [img1, img2].forEach((im, idx) => {
+        const sy = y + idx * (subH + 18);
+        ctx.fillStyle = "#FFFDF8";
+        ctx.fillRect(sideX, sy, sideW, subH);
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 3;
+        ctx.strokeRect(sideX, sy, sideW, subH);
+        drawImageCover(ctx, im, sideX + 8, sy + 8, sideW - 16, subH - 46, photoFilter);
+
+        ctx.fillStyle = inkMuted;
+        ctx.font = "16px 'Libre Baskerville', Georgia, serif";
+        ctx.fillText(idx === 0 ? "SCENE II: Holiday cheer at B2 Plaza." : "SCENE III: Celebrating Liwanag ng Pasko.", sideX + 10, sy + subH - 14);
+      });
+
+      // 3-Column Bottom Editorial Row
+      const newsY = y + photoBlockH + 26;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(padX, newsY);
+      ctx.lineTo(W - padX, newsY);
+      ctx.stroke();
+
+      const col1W = 540;
+      const remW = (innerW - col1W - 48) / 2;
+      drawGuestBox(padX, newsY + 18, col1W, footerY - newsY - 36, "★ FEATURED GUESTS");
+
+      const c2X = padX + col1W + 24;
+      const c3X = c2X + remW + 24;
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = crimsonDark;
+      ctx.font = "bold 20px 'Playfair Display', Georgia, serif";
+      ctx.fillText("PLAZA CHRONICLE", c2X, newsY + 46);
+      ctx.fillText("FiSO & CAMPUS NOTE", c3X, newsY + 46);
+
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(c2X, newsY + 56);
+      ctx.lineTo(c2X + remW, newsY + 56);
+      ctx.moveTo(c3X, newsY + 56);
+      ctx.lineTo(c3X + remW, newsY + 56);
+      ctx.stroke();
+
+      ctx.fillStyle = ink;
+      ctx.font = "18.5px 'Libre Baskerville', Georgia, serif";
+      wrapCanvasText(
+        ctx,
+        "Students and guests filled Admin Bldg. B2 Outdoor Plaza on Dec 24, 2026 for karaoke, dinner, games, 25 mystery raffle prizes, and our NT$200 gift exchange.",
+        c2X, newsY + 86, remW, 28, 12, "left"
+      );
+      wrapCanvasText(
+        ctx,
+        "Presented by the Filipino Student Organization (FiSO) at Shu-Te University. Sa bawat tala, may tahanang nadarama.",
+        c3X, newsY + 86, remW, 28, 12, "left"
+      );
+
+    } else if (state.layout === "4") {
+      // Full-Bleed Collector's Magazine Cover
+      const coverH = footerY - y - 18;
+      ctx.fillStyle = ink;
+      ctx.fillRect(padX, y, innerW, coverH);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(padX, y, innerW, coverH);
+      drawImageCover(ctx, img0, padX + 4, y + 4, innerW - 8, coverH - 8, photoFilter);
+
+      // Top-Left FiSO Crest Card
+      const crestW = 240;
+      const crestH = 195;
+      ctx.fillStyle = "rgba(246, 239, 224, 0.96)";
+      ctx.fillRect(padX + 28, y + 28, crestW, crestH);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(padX + 28, y + 28, crestW, crestH);
+      if (logoImg) {
+        drawImageContain(ctx, logoImg, padX + 44, y + 40, crestW - 32, 125);
+      }
+      ctx.fillStyle = crimsonDark;
+      ctx.font = "bold 15px 'Libre Baskerville', Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText("OFFICIAL FiSO EDITION", padX + 28 + crestW / 2, y + 198);
+
+      // Top-Right Guest Card + Bonus Snapshot
+      const gCardW = 490;
+      const gCardH = 270;
+      const gCardX = W - padX - 28 - gCardW;
+      drawGuestBox(gCardX, y + 28, gCardW, gCardH, "★ FEATURED COVER GUESTS");
+
+      const insW = 270;
+      const insH = 225;
+      const insX = W - padX - 28 - insW;
+      const insY = y + 28 + gCardH + 18;
+      ctx.fillStyle = "#FFFDF8";
+      ctx.fillRect(insX, insY, insW, insH);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(insX, insY, insW, insH);
+      drawImageCover(ctx, img1, insX + 8, insY + 8, insW - 16, insH - 42, photoFilter);
+      ctx.fillStyle = crimsonDark;
+      ctx.font = "bold 15px 'Libre Baskerville', Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText("PLAZA SNAPSHOT", insX + insW / 2, insY + insH - 12);
+
+      // Bottom Gradient Overlay + Cover Headline
+      const gradH = 440;
+      const gradY = y + coverH - gradH;
+      const grad = ctx.createLinearGradient(0, gradY, 0, y + coverH);
+      grad.addColorStop(0, "rgba(16, 14, 12, 0)");
+      grad.addColorStop(0.35, "rgba(16, 14, 12, 0.84)");
+      grad.addColorStop(1, "rgba(16, 14, 12, 0.97)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(padX + 4, gradY, innerW - 8, gradH - 4);
+
+      const bx = padX + 44;
+      ctx.fillStyle = "#D4A853";
+      ctx.fillRect(bx, gradY + 95, 580, 36);
+      ctx.fillStyle = "#191510";
+      ctx.font = "bold 17px 'Libre Baskerville', Georgia, serif";
+      ctx.textAlign = "left";
+      ctx.fillText("PASKO SA SHU-TE 2026 • COLLECTOR'S COVER", bx + 16, gradY + 119);
+
+      ctx.fillStyle = "#FFFDF8";
+      ctx.font = "900 62px 'Playfair Display', Georgia, serif";
+      wrapCanvasText(ctx, "LIWANAG NG PASKO SHINES BRIGHT AT SHU-TE!", bx, gradY + 195, innerW - 88, 68, 2, "left");
+
+      ctx.fillStyle = "#F6EFE0";
+      ctx.font = "20px 'Libre Baskerville', Georgia, serif";
+      wrapCanvasText(
+        ctx,
+        "Celebrating Filipino Christmas traditions with karaoke, festive dinner, games, 25 mystery raffle prizes, and the NT$200 unisex exchange gift at Admin Bldg. B2 Outdoor Plaza.",
+        bx, gradY + 312, innerW - 100, 28, 3, "left"
+      );
+
+      ctx.strokeStyle = "rgba(246, 239, 224, 0.35)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(bx, y + coverH - 58);
+      ctx.lineTo(W - padX - 44, y + coverH - 58);
+      ctx.stroke();
+
+      ctx.fillStyle = "#D4A853";
+      ctx.font = "bold 22px 'Playfair Display', Georgia, serif";
+      ctx.fillText("FILIPINO STUDENT ORGANIZATION (FiSO) • SHU-TE UNIVERSITY", bx, y + coverH - 24);
+      ctx.textAlign = "right";
+      ctx.fillText(`EDITION #${claim}`, W - padX - 44, y + coverH - 24);
+    }
+
+    // 5. Bottom Newspaper Footer
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(padX, footerY);
+    ctx.lineTo(W - padX, footerY);
+    ctx.stroke();
+
+    ctx.fillStyle = inkMuted;
+    ctx.font = "bold 15px 'Libre Baskerville', Georgia, serif";
+    ctx.textAlign = "left";
+    ctx.fillText("THE MERRY TIMES • OFFICIAL PUBLICATION OF FiSO SHU-TE", padX, footerY + 26);
+
+    ctx.textAlign = "right";
+    ctx.fillText("DECEMBER 24, 2026 • PORTRAIT A4 COLLECTOR'S PRINT", W - padX, footerY + 26);
+
+    return canvas;
+  }
+
+  async function renderHighResPngBlob() {
+    const canvas = await renderNewspaperCanvas();
+    const pngBlob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+    if (!pngBlob) throw new Error("PNG generation returned an empty file.");
+    return pngBlob;
+  }
+
+  async function renderPrintReadyA4PdfBlob() {
+    if (!window.jspdf?.jsPDF) {
+      throw new Error("PDF generator library is still loading. Please wait 2 seconds and try again.");
+    }
+    const canvas = await renderNewspaperCanvas();
+    const jpegDataUrl = canvas.toDataURL("image/jpeg", 0.95);
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({
+      orientation: "portrait",
+      unit: "mm",
+      format: "a4",
+      compress: true
+    });
+    // Exact A4 portrait dimensions: 210mm x 297mm, print-ready full bleed
+    pdf.addImage(jpegDataUrl, "JPEG", 0, 0, 210, 297, undefined, "FAST");
+    return pdf.output("blob");
+  }
+
+  function buildSouvenirFileName(extension = "pdf") {
     const claim = (state.claimNum || "001").trim().replace(/[^a-zA-Z0-9_-]/g, "") || "001";
     const guest = (state.guestNames || "Guest").trim().replace(/[^a-zA-Z0-9_-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48) || "Guest";
     const layout = state.layout || "1";
     return `THE-MERRY-TIMES_Claim-${claim}_${guest}_Layout-${layout}.${extension}`;
-  }
-
-  async function downloadHighResPng() {
-    try {
-      const pngBlob = await renderHighResPngBlob();
-      const url = URL.createObjectURL(pngBlob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = buildSouvenirFileName();
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 2000);
-    } catch (err) {
-      alert(err.message || "PNG export failed. Use Print A4 -> Save as PDF as a fallback.");
-    }
   }
 
   function driveConfigReady() {
@@ -2570,21 +3227,25 @@
     const needed = getRequiredPhotoCount();
     els.btnDriveConnect.disabled = !configured || connected;
     els.btnDriveSignOut.disabled = !connected;
-    const alreadyUploadedForClaim = state.souvenirUploadedFor.startsWith(`${state.claimNum}|`);
-    const pdfAlreadyUploadedForClaim = state.pdfUploadedFor.startsWith(`${state.claimNum}|`);
-    els.btnUploadSouvenir.disabled = !configured || !connected || driveUploadBusy || !readyPhotos || alreadyUploadedForClaim;
-    els.btnUploadPdfSouvenir.disabled = !configured || !connected || driveUploadBusy || !readyPhotos || pdfAlreadyUploadedForClaim;
+    const pdfAlreadyUploadedForClaim = state.souvenirUploadedFor.startsWith(`${state.claimNum}|`);
+    const pngAlreadyUploadedForClaim = state.pngUploadedFor.startsWith(`${state.claimNum}|`);
+
+    const disablePdfUpload = !configured || !connected || driveUploadBusy || !readyPhotos || pdfAlreadyUploadedForClaim;
+    els.btnUploadSouvenir.disabled = disablePdfUpload;
+    if (els.btnTopUploadPdf) els.btnTopUploadPdf.disabled = disablePdfUpload;
+    if (els.btnTvDirectUploadPdf) els.btnTvDirectUploadPdf.disabled = disablePdfUpload;
+    els.btnUploadPngFallback.disabled = !configured || !connected || driveUploadBusy || !readyPhotos || pngAlreadyUploadedForClaim;
 
     if (!configured) {
       driveSetStatus("Setup required: add the FiSO Google OAuth Web Client ID and the exact FiSO account email in GOOGLE_DRIVE_CONFIG.");
     } else if (connected && !driveUploadBusy) {
       if (!readyPhotos) {
-        driveSetStatus(`Connected as ${driveAccountEmail}. Capture or upload ${needed} photo${needed > 1 ? "s" : ""} for Layout ${state.layout} to enable Drive upload.`, "normal");
+        driveSetStatus(`Connected as ${driveAccountEmail}. Capture or upload ${needed} photo${needed > 1 ? "s" : ""} for Layout ${state.layout} to enable direct Drive PDF upload.`, "normal");
       } else {
-        driveSetStatus(`Connected as ${driveAccountEmail}. Ready to upload Claim #${state.claimNum} to FiSO Drive.`, "success");
+        driveSetStatus(`Connected as ${driveAccountEmail}. Ready to upload print-ready A4 PDF for Claim #${state.claimNum} straight to Drive.`, "success");
       }
     } else if (!connected && !driveUploadBusy) {
-      driveSetStatus("Not connected. Sign in with the dedicated FiSO Google account to upload finished souvenirs.");
+      driveSetStatus("Not connected. Sign in with the FiSO Google account to upload print-ready A4 PDFs directly to Drive.");
     }
   }
 
@@ -2693,7 +3354,7 @@
       name: fileName,
       mimeType,
       parents: [folderId],
-      description: `THE MERRY TIMES — Pasko sa Shu-Te 2026. Claim ${state.claimNum}. Layout ${state.layout}. Private FiSO souvenir archive.`
+      description: `THE MERRY TIMES — Pasko sa Shu-Te 2026. Claim ${state.claimNum}. Layout ${state.layout}. Print-ready A4 souvenir.`
     };
     const body = new Blob([
       `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n`,
@@ -2710,15 +3371,19 @@
     });
   }
 
-  async function uploadFinishedSouvenir() {
+  async function uploadDirectPrintReadyPdf() {
     if (driveUploadBusy) return;
     if (!hasRequiredPhotos()) {
       const needed = getRequiredPhotoCount();
-      driveSetStatus(`This layout needs ${needed} real photo${needed > 1 ? "s" : ""} before uploading.`, "error");
+      const msg = `This layout needs ${needed} real photo${needed > 1 ? "s" : ""} before uploading.`;
+      driveSetStatus(msg, "error");
+      if (state.mode === "tv") alert(msg);
       return;
     }
     if (!driveAccessToken) {
-      driveSetStatus("Connect the FiSO Google account before uploading.", "error");
+      driveSetStatus("Connect the FiSO Google account in Station 2 before uploading.", "error");
+      switchMode("print");
+      requestGoogleDriveSignIn();
       return;
     }
 
@@ -2726,25 +3391,29 @@
     els.driveFileLink.classList.remove("visible");
     els.driveFileLink.removeAttribute("href");
     updateDrivePanel();
-    driveSetStatus("Rendering the finished A4 newspaper…");
+    driveSetStatus("Generating print-ready A4 PDF in memory (zero local disk storage)…");
 
     let finalStatusMessage = "";
     let finalStatusKind = "normal";
     try {
-      const pngBlob = await renderHighResPngBlob();
-      driveSetStatus("Preparing the private FiSO archive folder…");
+      const pdfBlob = await renderPrintReadyA4PdfBlob();
+      driveSetStatus("Preparing the private FiSO Drive archive folder…");
       const folderId = await getOrCreateDriveFolder();
-      driveSetStatus("Uploading the finished souvenir to Google Drive…");
-      const file = await uploadBlobToDrive(pngBlob, buildSouvenirFileName("png"), folderId, "image/png");
+      driveSetStatus("Uploading print-ready A4 PDF directly to Google Drive…");
+      const file = await uploadBlobToDrive(pdfBlob, buildSouvenirFileName("pdf"), folderId, "application/pdf");
       state.souvenirUploadedFor = `${state.claimNum}|${state.guestNames}|${state.layout}`;
       const fileUrl = file.webViewLink || `https://drive.google.com/file/d/${file.id}/view`;
       els.driveFileLink.href = fileUrl;
       els.driveFileLink.classList.add("visible");
-      finalStatusMessage = `Successfully uploaded ${file.name}. The file remains private in the FiSO Google Drive.`;
+      finalStatusMessage = `Uploaded ${file.name} directly to Google Drive (0 bytes saved on laptop).`;
       finalStatusKind = "success";
+      if (state.mode === "tv") {
+        alert(`Uploaded ${file.name} directly to FiSO Google Drive! Ready for the printing laptop.`);
+      }
     } catch (err) {
-      finalStatusMessage = err.message || "Upload failed. Keep the local PNG backup and retry when the connection is stable.";
+      finalStatusMessage = err.message || "PDF upload failed. Check internet connection and retry.";
       finalStatusKind = "error";
+      if (state.mode === "tv") alert(finalStatusMessage);
     } finally {
       driveUploadBusy = false;
       updateDrivePanel();
@@ -2752,42 +3421,30 @@
     }
   }
 
-  async function uploadSavedPdfSouvenir(file) {
-    if (!file) return;
-    if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
-      driveSetStatus("Please choose a PDF created from the A4 print dialog.", "error");
-      return;
-    }
-    if (!driveAccessToken || !hasRequiredPhotos()) {
-      const needed = getRequiredPhotoCount();
-      driveSetStatus(`Connect the FiSO account and load ${needed} photo${needed > 1 ? "s" : ""} for Layout ${state.layout} first.`, "error");
-      return;
-    }
-    if (driveUploadBusy) return;
-
+  async function uploadPngCopyToDrive() {
+    if (driveUploadBusy || !driveAccessToken || !hasRequiredPhotos()) return;
     driveUploadBusy = true;
     updateDrivePanel();
+    driveSetStatus("Rendering PNG copy in memory and uploading to Drive…");
     let finalStatusMessage = "";
     let finalStatusKind = "normal";
     try {
-      driveSetStatus("Preparing the private FiSO archive folder…");
+      const pngBlob = await renderHighResPngBlob();
       const folderId = await getOrCreateDriveFolder();
-      driveSetStatus("Uploading the saved A4 PDF to Google Drive…");
-      const fileRecord = await uploadBlobToDrive(file, buildSouvenirFileName("pdf"), folderId, "application/pdf");
-      state.pdfUploadedFor = `${state.claimNum}|${state.guestNames}|${state.layout}`;
-      const fileUrl = fileRecord.webViewLink || `https://drive.google.com/file/d/${fileRecord.id}/view`;
+      const file = await uploadBlobToDrive(pngBlob, buildSouvenirFileName("png"), folderId, "image/png");
+      state.pngUploadedFor = `${state.claimNum}|${state.guestNames}|${state.layout}`;
+      const fileUrl = file.webViewLink || `https://drive.google.com/file/d/${file.id}/view`;
       els.driveFileLink.href = fileUrl;
       els.driveFileLink.classList.add("visible");
-      finalStatusMessage = `Successfully uploaded ${fileRecord.name}. The PDF remains private in the FiSO Google Drive.`;
+      finalStatusMessage = `Uploaded PNG copy ${file.name} directly to Google Drive.`;
       finalStatusKind = "success";
     } catch (err) {
-      finalStatusMessage = err.message || "PDF upload failed. Keep the local PDF backup and retry when the connection is stable.";
+      finalStatusMessage = err.message || "PNG upload failed.";
       finalStatusKind = "error";
     } finally {
       driveUploadBusy = false;
       updateDrivePanel();
       if (finalStatusMessage) driveSetStatus(finalStatusMessage, finalStatusKind);
-      els.pdfSouvenirInput.value = "";
     }
   }
 
@@ -2888,8 +3545,6 @@
   document.getElementById("btnPrintA4").addEventListener("click", () => window.print());
   document.getElementById("btnPrintA4Bottom").addEventListener("click", () => window.print());
   document.getElementById("btnTopPrint").addEventListener("click", () => window.print());
-  document.getElementById("btnDownloadPngTop").addEventListener("click", downloadHighResPng);
-  document.getElementById("btnDownloadPngDesk").addEventListener("click", downloadHighResPng);
 
   document.getElementById("btnNextPaidGuest").addEventListener("click", () => {
     if (state.isBurstRunning) {
@@ -2908,7 +3563,7 @@
     state.capturedFlags = [false, false, false];
     state.nextCaptureIdx = 0;
     state.souvenirUploadedFor = "";
-    state.pdfUploadedFor = "";
+    state.pngUploadedFor = "";
     els.driveFileLink.classList.remove("visible");
     els.driveFileLink.removeAttribute("href");
     updateDrivePanel();
@@ -2917,9 +3572,10 @@
 
   els.btnDriveConnect.addEventListener("click", requestGoogleDriveSignIn);
   els.btnDriveSignOut.addEventListener("click", signOutGoogleDrive);
-  els.btnUploadSouvenir.addEventListener("click", uploadFinishedSouvenir);
-  els.btnUploadPdfSouvenir.addEventListener("click", () => els.pdfSouvenirInput.click());
-  els.pdfSouvenirInput.addEventListener("change", e => uploadSavedPdfSouvenir(e.target.files[0]));
+  els.btnUploadSouvenir.addEventListener("click", uploadDirectPrintReadyPdf);
+  els.btnTopUploadPdf.addEventListener("click", uploadDirectPrintReadyPdf);
+  els.btnTvDirectUploadPdf.addEventListener("click", uploadDirectPrintReadyPdf);
+  els.btnUploadPngFallback.addEventListener("click", uploadPngCopyToDrive);
 
   // Set Official FiSO Logo file path across Masthead, Top Bar, Layout 2 & Layout 4
   document.getElementById("topBarLogo").src = OFFICIAL_FISO_LOGO;
