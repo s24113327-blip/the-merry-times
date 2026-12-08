@@ -275,6 +275,80 @@
     box-shadow: 0 0 10px #38C172;
   }
 
+
+  /* Option B: Split TV Monitor View (Live Camera Feed + Live Miniature A4 Newspaper Preview) */
+  .tv-split-stage {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: 1fr 272px;
+    gap: 14px;
+    padding: 82px 16px 16px;
+    align-items: center;
+  }
+
+  @media (max-width: 860px) {
+    .tv-split-stage {
+      grid-template-columns: 1fr;
+      padding-top: 88px;
+    }
+  }
+
+  .tv-cam-pane {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 430px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0B0A09;
+    border: 1px solid rgba(246, 239, 224, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tv-mini-paper-pane {
+    background: rgba(24, 21, 18, 0.94);
+    border: 1px solid rgba(212, 168, 83, 0.45);
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  }
+
+  .tv-mini-paper-head {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.66rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .tv-mini-a4-canvas {
+    width: 248px;
+    height: 351px;
+    background: var(--paper);
+    border: 1px solid #C8B89A;
+    border-radius: 3px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+    display: block;
+  }
+
+  .tv-mini-paper-foot {
+    font-size: 0.66rem;
+    color: var(--ui-muted);
+    text-align: center;
+    line-height: 1.3;
+  }
+
   .tv-live-box {
     flex: 1;
     position: relative;
@@ -1495,15 +1569,30 @@
           </div>
         </div>
 
-        <video id="camVideo" class="tv-video mirrored" autoplay playsinline muted></video>
+        <div class="tv-split-stage">
+          <div class="tv-cam-pane">
+            <video id="camVideo" class="tv-video mirrored" autoplay playsinline muted></video>
 
-        <div class="tv-placeholder" id="camPlaceholder">
-          <h3>Multi-Device Camera Booth Ready</h3>
-          <p>
-            Supports <strong>DSLR Camera</strong> (USB Webcam Utility / HDMI Capture / Tethered Folder), <strong>Laptop Webcam</strong>, <strong>iPad</strong>, and <strong>iPhone</strong>.<br /><br />
-            Reminder for guests: <strong>No retakes</strong> once captured—re-queue &amp; re-purchase a ticket for another turn!
-          </p>
-          <button type="button" class="btn btn-gold" id="btnPlaceholderStart">Start Live Camera Now</button>
+            <div class="tv-placeholder" id="camPlaceholder">
+              <h3>Multi-Device Camera Booth Ready</h3>
+              <p>
+                Supports <strong>DSLR Camera</strong> (USB Webcam Utility / HDMI Capture / Tethered Folder), <strong>Laptop Webcam</strong>, <strong>iPad</strong>, and <strong>iPhone</strong>.<br /><br />
+                Reminder for guests: <strong>No retakes</strong> once captured—re-queue &amp; re-purchase a ticket for another turn!
+              </p>
+              <button type="button" class="btn btn-gold" id="btnPlaceholderStart">Start Live Camera Now</button>
+            </div>
+          </div>
+
+          <aside class="tv-mini-paper-pane" aria-label="Live Newspaper Preview">
+            <div class="tv-mini-paper-head">
+              <span>LIVE A4 PREVIEW</span>
+              <span id="tvMiniLayoutTag">LAYOUT 1</span>
+            </div>
+            <canvas id="tvMiniA4Canvas" class="tv-mini-a4-canvas" width="496" height="702"></canvas>
+            <div class="tv-mini-paper-foot" id="tvMiniPaperFoot">
+              Updates live as each pose is captured
+            </div>
+          </aside>
         </div>
 
         <div class="countdown-overlay" id="countdownOverlay">
@@ -1579,6 +1668,16 @@
         <div class="shot-badge-box" id="shotStatus0">Shot 1: Waiting</div>
         <div class="shot-badge-box" id="shotStatus1">Shot 2: Waiting</div>
         <div class="shot-badge-box" id="shotStatus2">Shot 3: Waiting</div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="tvQuickLayout">Guest’s Chosen Newspaper Layout</label>
+        <select id="tvQuickLayout" class="select-ctrl">
+          <option value="1">Layout 1 — Classic Broadsheet (1 Photo)</option>
+          <option value="2">Layout 2 — 3-Photo Strip + FiSO Greeting (3 Photos)</option>
+          <option value="3">Layout 3 — Photo Front Page (3 Photos)</option>
+          <option value="4">Layout 4 — Collector’s Cover (1 Photo)</option>
+        </select>
       </div>
 
       <div class="field-group">
@@ -2155,8 +2254,11 @@
     const isCover = state.layout === "4";
     document.getElementById("uniformHeadlineWrap").classList.toggle("hidden", isCover);
     els.previewMeta.innerHTML = `Active: <strong>${LAYOUT_LABELS[state.layout]}</strong> • Portrait A4 (210 × 297 mm)`;
+    const tvQL = document.getElementById("tvQuickLayout");
+    if (tvQL) tvQL.value = state.layout;
     syncTvBanner();
     updateDrivePanel();
+    updateTvMiniPreview();
   }
 
   function updateSessionLockUI() {
@@ -2215,6 +2317,7 @@
     els.newspaperSheet.classList.remove("newsprint-bw", "newsprint-warm");
     els.newspaperSheet.classList.add(state.inkTone);
     updateDrivePanel();
+    updateTvMiniPreview();
   }
 
   // Multi-Camera Device Enumeration & Connection
@@ -3159,6 +3262,30 @@
     return canvas;
   }
 
+  let tvPreviewRenderSeq = 0;
+  async function updateTvMiniPreview() {
+    const miniCanvas = document.getElementById("tvMiniA4Canvas");
+    if (!miniCanvas) return;
+    const tag = document.getElementById("tvMiniLayoutTag");
+    const foot = document.getElementById("tvMiniPaperFoot");
+    if (tag) tag.textContent = `LAYOUT ${state.layout}`;
+    const needed = getRequiredPhotoCount();
+    const taken = state.capturedFlags.slice(0, needed).filter(Boolean).length;
+    if (foot) {
+      foot.textContent = taken >= needed
+        ? `Ready! ${taken}/${needed} pose${needed > 1 ? "s" : ""} locked in layout`
+        : `Poses captured: ${taken}/${needed} • Claim #${(state.claimNum || "001").trim() || "001"}`;
+    }
+    const seq = ++tvPreviewRenderSeq;
+    try {
+      const fullCanvas = await renderNewspaperCanvas();
+      if (seq !== tvPreviewRenderSeq) return;
+      const mctx = miniCanvas.getContext("2d");
+      mctx.clearRect(0, 0, miniCanvas.width, miniCanvas.height);
+      mctx.drawImage(fullCanvas, 0, 0, miniCanvas.width, miniCanvas.height);
+    } catch {}
+  }
+
   async function renderHighResPngBlob() {
     const canvas = await renderNewspaperCanvas();
     const pngBlob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
@@ -3521,6 +3648,11 @@
     card.addEventListener("click", () => selectLayout(card.dataset.layout));
   });
 
+  const tvQuickLayoutEl = document.getElementById("tvQuickLayout");
+  if (tvQuickLayoutEl) {
+    tvQuickLayoutEl.addEventListener("change", e => selectLayout(e.target.value));
+  }
+
   els.tvQuickNames.addEventListener("input", e => {
     state.guestNames = e.target.value;
     els.guestNamesInput.value = state.guestNames;
@@ -3595,4 +3727,4 @@
 </script>
 </body>
 </html>
-Processed and analyzed in code
+Analyzing
