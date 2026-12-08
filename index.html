@@ -6,7 +6,7 @@
 <title>THE MERRY TIMES — Pasko sa Shu-Te 2026 | Official FiSO Press &amp; Photo Booth</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet" />
 <style>
   :root {
     --paper: #F6EFE0;
@@ -15,12 +15,12 @@
     --ink-muted: #4A443D;
     --crimson: #9E2A2B;
     --crimson-dark: #741B1C;
-    --ui-bg: #12100E;
-    --ui-panel: #1E1B18;
-    --ui-panel-2: #282420;
-    --ui-border: rgba(246, 239, 224, 0.14);
+    --ui-bg: #110F0D;
+    --ui-panel: #1B1815;
+    --ui-panel-2: #25211D;
+    --ui-border: rgba(246, 239, 224, 0.13);
     --ui-text: #F6EFE0;
-    --ui-muted: #B8AEA0;
+    --ui-muted: #B4AA9B;
     --gold: #D4A853;
     --green: #3D8B5E;
     --a4-w: 794px;
@@ -35,29 +35,29 @@
 
   body {
     font-family: 'Libre Baskerville', Georgia, serif;
-    background: radial-gradient(circle at top, #241F1B 0%, var(--ui-bg) 72%);
+    background: radial-gradient(circle at top, #231E1A 0%, var(--ui-bg) 72%);
     color: var(--ui-text);
     min-height: 100vh;
     line-height: 1.5;
   }
 
   .app-shell {
-    max-width: 1620px;
+    max-width: 1580px;
     margin: 0 auto;
     padding: 14px 18px 40px;
   }
 
-  /* Top Mode & Status Bar */
+  /* Clean, Streamlined Top Navigation Bar */
   .top-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    padding: 12px 18px;
+    padding: 11px 18px;
     background: var(--ui-panel);
     border: 1px solid var(--ui-border);
-    border-radius: 12px;
+    border-radius: 14px;
     margin-bottom: 16px;
   }
 
@@ -68,8 +68,8 @@
   }
 
   .brand-logo-thumb {
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     border-radius: 8px;
     background: #FFFDF8;
     border: 1px solid rgba(212, 168, 83, 0.55);
@@ -79,49 +79,45 @@
   }
 
   .brand-title {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 1.15rem;
+    font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+    font-size: 1.12rem;
     font-weight: 900;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
     color: var(--paper);
   }
 
   .brand-sub {
-    font-size: 0.72rem;
+    font-size: 0.71rem;
     color: var(--ui-muted);
   }
 
   .mode-switcher {
     display: flex;
-    flex-wrap: wrap;
     gap: 6px;
-    background: #141210;
+    background: #12100E;
     padding: 4px;
     border-radius: 10px;
     border: 1px solid var(--ui-border);
   }
 
   .mode-btn {
-    padding: 7px 14px;
+    padding: 8px 16px;
     border-radius: 7px;
     border: none;
     background: transparent;
     color: var(--ui-muted);
     font-family: inherit;
-    font-size: 0.76rem;
+    font-size: 0.77rem;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.15s ease;
   }
 
-  .mode-btn:hover {
-    color: var(--paper);
-  }
-
+  .mode-btn:hover { color: var(--paper); }
   .mode-btn.active {
     background: var(--crimson);
     color: #FFFDF9;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
   }
 
   .top-actions {
@@ -135,7 +131,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: #141210;
+    background: #12100E;
     border: 1px solid rgba(212, 168, 83, 0.45);
     border-radius: 8px;
     padding: 6px 10px;
@@ -145,7 +141,7 @@
   }
 
   .claim-pill input {
-    width: 54px;
+    width: 52px;
     background: transparent;
     border: none;
     border-bottom: 1px solid var(--gold);
@@ -155,10 +151,7 @@
     font-size: 0.8rem;
     text-align: center;
   }
-
-  .claim-pill input:focus {
-    outline: none;
-  }
+  .claim-pill input:focus { outline: none; }
 
   .btn {
     padding: 8px 13px;
@@ -175,72 +168,69 @@
     justify-content: center;
     gap: 6px;
   }
+  .btn:hover:not(:disabled) { border-color: var(--gold); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--crimson); border-color: var(--crimson); color: #FFFDF9; font-weight: 700; }
+  .btn-primary:hover:not(:disabled) { background: var(--crimson-dark); border-color: var(--gold); }
+  .btn-gold { background: var(--gold); border-color: var(--gold); color: #191510; font-weight: 700; }
+  .btn-gold:hover:not(:disabled) { filter: brightness(1.06); }
+  .btn-green { background: var(--green); border-color: var(--green); color: #FFFDF9; font-weight: 700; }
 
-  .btn:hover:not(:disabled) {
-    border-color: var(--gold);
+  /* Collapsible Accordion Sections to Keep Controls Decluttered */
+  details.ctrl-section {
+    background: #141210;
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
   }
 
-  .btn:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-  }
-
-  .btn-primary {
-    background: var(--crimson);
-    border-color: var(--crimson);
-    color: #FFFDF9;
+  details.ctrl-section > summary {
+    cursor: pointer;
+    list-style: none;
+    font-size: 0.76rem;
     font-weight: 700;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
   }
 
-  .btn-primary:hover:not(:disabled) {
-    background: var(--crimson-dark);
-    border-color: var(--gold);
+  details.ctrl-section > summary::-webkit-details-marker { display: none; }
+  details.ctrl-section > summary::after {
+    content: "▾";
+    font-size: 0.85rem;
+    color: var(--ui-muted);
+    transition: transform 0.15s ease;
   }
-
-  .btn-gold {
-    background: var(--gold);
-    border-color: var(--gold);
-    color: #191510;
-    font-weight: 700;
-  }
-
-  .btn-gold:hover:not(:disabled) {
-    filter: brightness(1.06);
-  }
-
-  .btn-green {
-    background: var(--green);
-    border-color: var(--green);
-    color: #FFFDF9;
-    font-weight: 700;
-  }
+  details.ctrl-section[open] > summary::after { transform: rotate(180deg); }
+  .ctrl-section-body { margin-top: 10px; }
 
   /* =========================================================
-     VIEW 1: MULTI-CAMERA & TV MONITOR BOOTH STAGE (NO-RETAKE LOCKED FLOW)
+     VIEW 1: TV MONITOR BOOTH + CLEAN OPERATOR SIDEBAR
      ========================================================= */
   .tv-stage {
     display: grid;
-    grid-template-columns: 1fr 390px;
+    grid-template-columns: 1fr 370px;
     gap: 18px;
     align-items: stretch;
   }
 
   @media (max-width: 1120px) {
-    .tv-stage {
-      grid-template-columns: 1fr;
-    }
+    .tv-stage { grid-template-columns: 1fr; }
   }
 
   .tv-monitor-frame {
     background: #0D0C0B;
     border: 2px solid rgba(212, 168, 83, 0.35);
     border-radius: 16px;
-    padding: 16px;
+    padding: 14px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     position: relative;
-    min-height: 680px;
+    min-height: 670px;
   }
 
   .tv-hud-top {
@@ -258,8 +248,8 @@
     gap: 8px;
     padding: 6px 12px;
     border-radius: 999px;
-    background: rgba(255,255,255,0.06);
-    font-size: 0.76rem;
+    background: rgba(255, 255, 255, 0.06);
+    font-size: 0.75rem;
     color: var(--paper);
   }
 
@@ -269,29 +259,36 @@
     border-radius: 50%;
     background: #888;
   }
-
   .status-dot.live {
     background: #38C172;
     box-shadow: 0 0 10px #38C172;
   }
 
+  .tv-live-box {
+    flex: 1;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #070606;
+    border: 1px solid rgba(246, 239, 224, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+  }
 
-  /* Option B: Split TV Monitor View (Live Camera Feed + Live Miniature A4 Newspaper Preview) */
   .tv-split-stage {
     width: 100%;
     height: 100%;
     display: grid;
-    grid-template-columns: 1fr 272px;
+    grid-template-columns: 1fr 276px;
     gap: 14px;
     padding: 82px 16px 16px;
     align-items: center;
   }
 
   @media (max-width: 860px) {
-    .tv-split-stage {
-      grid-template-columns: 1fr;
-      padding-top: 88px;
-    }
+    .tv-split-stage { grid-template-columns: 1fr; padding-top: 88px; }
   }
 
   .tv-cam-pane {
@@ -307,6 +304,29 @@
     align-items: center;
     justify-content: center;
   }
+
+  video.tv-video {
+    width: 100%;
+    height: 100%;
+    max-height: 72vh;
+    object-fit: cover;
+    display: block;
+  }
+  video.tv-video.mirrored { transform: scaleX(-1); }
+
+  .tv-placeholder {
+    text-align: center;
+    padding: 24px;
+    max-width: 500px;
+    color: var(--ui-muted);
+  }
+  .tv-placeholder h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 1.38rem;
+    color: var(--paper);
+    margin-bottom: 8px;
+  }
+  .tv-placeholder p { font-size: 0.82rem; margin-bottom: 14px; }
 
   .tv-mini-paper-pane {
     background: rgba(24, 21, 18, 0.94);
@@ -333,8 +353,8 @@
   }
 
   .tv-mini-a4-canvas {
-    width: 248px;
-    height: 351px;
+    width: 252px;
+    height: 356px;
     background: var(--paper);
     border: 1px solid #C8B89A;
     border-radius: 3px;
@@ -349,53 +369,9 @@
     line-height: 1.3;
   }
 
-  .tv-live-box {
-    flex: 1;
-    position: relative;
-    border-radius: 12px;
-    overflow: hidden;
-    background: #070606;
-    border: 1px solid rgba(246, 239, 224, 0.14);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 500px;
-  }
-
-  video.tv-video {
-    width: 100%;
-    height: 100%;
-    max-height: 72vh;
-    object-fit: cover;
-    display: block;
-  }
-
-  video.tv-video.mirrored {
-    transform: scaleX(-1);
-  }
-
-  .tv-placeholder {
-    text-align: center;
-    padding: 28px;
-    max-width: 560px;
-    color: var(--ui-muted);
-  }
-
-  .tv-placeholder h3 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 1.45rem;
-    color: var(--paper);
-    margin-bottom: 8px;
-  }
-
-  .tv-placeholder p {
-    font-size: 0.84rem;
-    margin-bottom: 14px;
-  }
-
   .tv-guest-banner {
     position: absolute;
-    top: 16px;
+    top: 14px;
     left: 16px;
     right: 16px;
     display: flex;
@@ -404,7 +380,7 @@
     gap: 12px;
     padding: 10px 16px;
     border-radius: 10px;
-    background: rgba(18, 16, 14, 0.85);
+    background: rgba(18, 16, 14, 0.88);
     backdrop-filter: blur(6px);
     border: 1px solid rgba(212, 168, 83, 0.45);
     z-index: 4;
@@ -412,22 +388,18 @@
 
   .tv-guest-banner .now-posing {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     font-weight: 700;
     color: var(--gold);
   }
-
-  .tv-guest-banner .pose-sub {
-    font-size: 0.75rem;
-    color: var(--paper);
-  }
+  .tv-guest-banner .pose-sub { font-size: 0.74rem; color: var(--paper); }
 
   .no-retake-pill {
     display: inline-block;
     background: rgba(158, 42, 43, 0.92);
     border: 1px solid var(--gold);
     color: #FFFDF8;
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -438,7 +410,7 @@
   .countdown-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(12, 10, 9, 0.52);
+    background: rgba(12, 10, 9, 0.55);
     display: none;
     flex-direction: column;
     align-items: center;
@@ -447,10 +419,7 @@
     text-align: center;
     padding: 20px;
   }
-
-  .countdown-overlay.show {
-    display: flex;
-  }
+  .countdown-overlay.show { display: flex; }
 
   .countdown-num {
     font-family: 'Playfair Display', Georgia, serif;
@@ -460,9 +429,8 @@
     color: var(--gold);
     text-shadow: 0 6px 28px rgba(0, 0, 0, 0.9);
   }
-
   .countdown-label {
-    font-size: 1.1rem;
+    font-size: 1.08rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: #FFFDF8;
@@ -479,11 +447,7 @@
     transition: opacity 0.25s ease;
     z-index: 7;
   }
-
-  .flash-overlay.pop {
-    opacity: 0.96;
-    transition: none;
-  }
+  .flash-overlay.pop { opacity: 0.96; transition: none; }
 
   .tv-hud-bottom {
     display: flex;
@@ -498,21 +462,21 @@
     background: var(--ui-panel);
     border: 1px solid var(--ui-border);
     border-radius: 14px;
-    padding: 18px;
+    padding: 16px;
   }
 
   .panel-kicker {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     text-transform: uppercase;
     letter-spacing: 0.12em;
     color: var(--gold);
     font-weight: 700;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
 
   .panel-heading {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 1.12rem;
+    font-size: 1.08rem;
     font-weight: 700;
     color: var(--paper);
     margin-bottom: 12px;
@@ -520,61 +484,40 @@
     border-bottom: 1px solid var(--ui-border);
   }
 
-  .field-group {
-    margin-bottom: 12px;
-  }
-
+  .field-group { margin-bottom: 11px; }
   .field-label {
     display: block;
-    font-size: 0.74rem;
+    font-size: 0.73rem;
     color: var(--paper);
-    margin-bottom: 5px;
+    margin-bottom: 4px;
     font-weight: 700;
   }
-
-  .field-hint {
-    font-size: 0.68rem;
-    color: var(--ui-muted);
-    font-weight: 400;
-  }
+  .field-hint { font-size: 0.67rem; color: var(--ui-muted); font-weight: 400; }
 
   .input-ctrl, .select-ctrl, .textarea-ctrl {
     width: 100%;
-    padding: 9px 11px;
+    padding: 8px 10px;
     border-radius: 8px;
-    background: #141210;
+    background: #12100E;
     border: 1px solid rgba(246, 239, 224, 0.2);
     color: var(--paper);
     font-family: inherit;
-    font-size: 0.82rem;
+    font-size: 0.81rem;
   }
+  .input-ctrl:focus, .select-ctrl:focus, .textarea-ctrl:focus { outline: none; border-color: var(--gold); }
+  .textarea-ctrl { min-height: 68px; resize: vertical; }
 
-  .input-ctrl:focus, .select-ctrl:focus, .textarea-ctrl:focus {
-    outline: none;
-    border-color: var(--gold);
-  }
-
-  .textarea-ctrl {
-    min-height: 76px;
-    resize: vertical;
-  }
-
-  .btn-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin-bottom: 10px;
-  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 10px; }
 
   .device-presets {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 7px;
-    margin-bottom: 12px;
+    gap: 6px;
+    margin-bottom: 10px;
   }
 
   .dev-preset-btn {
-    padding: 8px 10px;
+    padding: 7px 9px;
     border-radius: 8px;
     background: var(--ui-panel-2);
     border: 1px solid var(--ui-border);
@@ -584,109 +527,70 @@
     font-family: inherit;
     transition: all 0.15s ease;
   }
-
-  .dev-preset-btn:hover {
-    border-color: var(--gold);
-  }
-
-  .dev-preset-btn.active {
-    background: rgba(158, 42, 43, 0.28);
-    border-color: var(--gold);
-  }
-
-  .dev-preset-title {
-    font-size: 0.76rem;
-    font-weight: 700;
-    color: var(--paper);
-    display: block;
-  }
-
-  .dev-preset-sub {
-    font-size: 0.65rem;
-    color: var(--ui-muted);
-    display: block;
-  }
-
-  .policy-notice {
-    background: rgba(158, 42, 43, 0.22);
-    border: 1px solid rgba(212, 168, 83, 0.45);
-    border-radius: 9px;
-    padding: 9px 11px;
-    font-size: 0.73rem;
-    color: var(--paper);
-    margin-bottom: 12px;
-    line-height: 1.42;
-  }
-
-  .policy-notice strong {
-    color: var(--gold);
-  }
+  .dev-preset-btn:hover { border-color: var(--gold); }
+  .dev-preset-btn.active { background: rgba(158, 42, 43, 0.28); border-color: var(--gold); }
+  .dev-preset-title { font-size: 0.74rem; font-weight: 700; color: var(--paper); display: block; }
+  .dev-preset-sub { font-size: 0.63rem; color: var(--ui-muted); display: block; }
 
   .session-progress {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-bottom: 12px;
+    gap: 7px;
+    margin-bottom: 11px;
   }
 
   .shot-badge-box {
-    background: #141210;
+    background: #12100E;
     border: 1px solid rgba(246, 239, 224, 0.18);
     border-radius: 8px;
-    padding: 7px 6px;
+    padding: 6px 5px;
     text-align: center;
-    font-size: 0.7rem;
+    font-size: 0.69rem;
     color: var(--ui-muted);
   }
-
   .shot-badge-box.captured {
     border-color: var(--green);
-    background: rgba(61, 139, 94, 0.18);
+    background: rgba(61, 139, 94, 0.2);
     color: #FFFDF8;
     font-weight: 700;
   }
 
   .dslr-guide-box {
-    background: #141210;
-    border: 1px solid rgba(212, 168, 83, 0.3);
-    border-radius: 9px;
-    padding: 9px 11px;
-    font-size: 0.72rem;
+    background: #12100E;
+    border: 1px solid rgba(212, 168, 83, 0.28);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.71rem;
     color: var(--ui-muted);
-    margin-bottom: 12px;
-    line-height: 1.42;
+    margin-bottom: 10px;
+    line-height: 1.4;
   }
-
-  .dslr-guide-box strong {
-    color: var(--gold);
-  }
+  .dslr-guide-box strong { color: var(--gold); }
 
   /* =========================================================
-     VIEW 2: BACK-LAPTOP PRINT DESK & 4 AUTHENTIC NEWSPAPER LAYOUTS
+     VIEW 2: BACK-LAPTOP PRINT DESK & 4 RICH NEWSPAPER LAYOUTS
      ========================================================= */
   .print-desk {
     display: grid;
-    grid-template-columns: minmax(440px, 1fr) 390px;
-    gap: 20px;
+    grid-template-columns: minmax(440px, 1fr) 385px;
+    gap: 18px;
     align-items: start;
   }
 
   @media (max-width: 1120px) {
-    .print-desk {
-      grid-template-columns: 1fr;
-    }
+    .print-desk { grid-template-columns: 1fr; }
   }
 
   .layout-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   .layout-card {
     text-align: left;
-    padding: 10px 11px;
+    padding: 9px 10px;
     border-radius: 9px;
     background: var(--ui-panel-2);
     border: 1px solid var(--ui-border);
@@ -695,44 +599,17 @@
     font-family: inherit;
     transition: all 0.15s ease;
   }
-
-  .layout-card:hover {
-    border-color: rgba(212, 168, 83, 0.55);
-  }
-
+  .layout-card:hover { border-color: rgba(212, 168, 83, 0.55); }
   .layout-card.selected {
     background: rgba(158, 42, 43, 0.28);
     border-color: var(--gold);
     box-shadow: inset 0 0 0 1px rgba(212, 168, 83, 0.35);
   }
+  .layout-num { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--gold); font-weight: 700; }
+  .layout-name { font-family: 'Playfair Display', Georgia, serif; font-size: 0.84rem; font-weight: 700; margin: 2px 0; }
+  .layout-desc { font-size: 0.66rem; color: var(--ui-muted); line-height: 1.3; }
 
-  .layout-num {
-    font-size: 0.64rem;
-    text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: var(--gold);
-    font-weight: 700;
-  }
-
-  .layout-name {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 0.86rem;
-    font-weight: 700;
-    margin: 2px 0;
-  }
-
-  .layout-desc {
-    font-size: 0.68rem;
-    color: var(--ui-muted);
-    line-height: 1.32;
-  }
-
-  .preview-col {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
+  .preview-col { display: flex; flex-direction: column; align-items: center; }
   .preview-toolbar {
     width: 100%;
     display: flex;
@@ -744,11 +621,7 @@
     padding-bottom: 10px;
     border-bottom: 1px solid var(--ui-border);
   }
-
-  .preview-meta {
-    font-size: 0.75rem;
-    color: var(--ui-muted);
-  }
+  .preview-meta { font-size: 0.75rem; color: var(--ui-muted); }
 
   .sheet-viewport {
     width: 100%;
@@ -766,7 +639,7 @@
     min-height: var(--a4-h);
     background: var(--paper);
     color: var(--ink);
-    padding: 24px 30px;
+    padding: 22px 28px;
     box-shadow: 0 22px 60px rgba(0, 0, 0, 0.6);
     position: relative;
     border: 1px solid #C8B89A;
@@ -790,15 +663,15 @@
     filter: sepia(26%) contrast(1.08) saturate(0.95);
   }
 
-  /* Authentic Newspaper Masthead with Official FiSO Logo */
+  /* Crisp, High-Readability Masthead ("THE MERRY TIMES" in Cinzel Serif) */
   .masthead {
     display: grid;
-    grid-template-columns: 118px 1fr 118px;
+    grid-template-columns: 112px 1fr 112px;
     align-items: center;
     gap: 10px;
     border-bottom: 3.5px double var(--ink);
     padding-bottom: 8px;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
   }
 
   .masthead-logo-box {
@@ -806,24 +679,19 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    text-align: center;
   }
-
   .masthead-logo-box img {
-    width: 104px;
+    width: 102px;
     height: auto;
-    max-height: 68px;
+    max-height: 66px;
     object-fit: contain;
     display: block;
   }
 
-  .masthead-center {
-    text-align: center;
-  }
-
+  .masthead-center { text-align: center; }
   .masthead-kicker {
-    font-size: 8.5px;
-    letter-spacing: 0.2em;
+    font-size: 8.2px;
+    letter-spacing: 0.19em;
     text-transform: uppercase;
     color: var(--crimson);
     font-weight: 700;
@@ -831,17 +699,19 @@
   }
 
   .masthead-title {
-    font-family: 'UnifrakturMaguntia', 'Playfair Display', Georgia, serif;
-    font-size: 46px;
-    line-height: 0.98;
+    font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    line-height: 1.02;
     color: var(--ink);
   }
 
   .masthead-sub {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 10px;
+    font-size: 9.8px;
     font-weight: 700;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.13em;
     text-transform: uppercase;
     color: var(--crimson-dark);
     margin-top: 3px;
@@ -851,9 +721,8 @@
     border: 1.5px solid var(--ink);
     padding: 5px 6px;
     text-align: center;
-    background: rgba(236, 224, 200, 0.55);
+    background: rgba(236, 224, 200, 0.58);
   }
-
   .ear-edition {
     font-size: 8.5px;
     font-weight: 700;
@@ -864,389 +733,312 @@
     padding-bottom: 2px;
     margin-bottom: 3px;
   }
+  .ear-weather { font-size: 7.7px; line-height: 1.3; color: var(--ink); }
 
-  .ear-weather {
-    font-size: 7.8px;
-    line-height: 1.3;
-    color: var(--ink);
-  }
-
-  /* Newspaper Dateline Bar */
+  /* Dateline Bar */
   .dateline-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 8.6px;
+    font-size: 8.4px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     border-top: 1px solid var(--ink);
     border-bottom: 2px solid var(--ink);
     padding: 4px 8px;
-    margin-bottom: 11px;
+    margin-bottom: 10px;
     background: rgba(236, 224, 200, 0.5);
   }
+  .dateline-bar strong { color: var(--crimson); }
 
-  .dateline-bar strong {
-    color: var(--crimson);
-  }
-
-  /* Uniform Banner Headline */
+  /* Uniform Headline Wrap */
   .uniform-headline-wrap {
     text-align: center;
-    margin-bottom: 11px;
-    padding-bottom: 9px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
     border-bottom: 1.5px solid var(--ink);
   }
-
   .kicker-pill {
     display: inline-block;
     background: var(--crimson);
     color: #FFFDF8;
-    font-size: 8.5px;
+    font-size: 8.3px;
     font-weight: 700;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     padding: 2px 10px;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
   }
-
   .uniform-main-headline {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 31px;
+    font-size: 29px;
     font-weight: 900;
     line-height: 1.05;
     text-transform: uppercase;
     color: var(--ink);
-    letter-spacing: 0.01em;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
-
   .uniform-subhead {
     font-family: 'Playfair Display', Georgia, serif;
     font-style: italic;
-    font-size: 12.5px;
+    font-size: 12px;
     color: var(--ink-muted);
   }
 
-  /* Editorial Article Column Utilities */
-  .article-hed {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-weight: 900;
-    color: var(--ink);
-    line-height: 1.12;
-    margin-bottom: 4px;
-  }
-
+  /* Editorial Helpers */
+  .article-hed { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; color: var(--ink); line-height: 1.12; margin-bottom: 4px; }
   .article-byline {
-    font-size: 8.2px;
+    font-size: 8px;
     text-transform: uppercase;
     letter-spacing: 0.09em;
     color: var(--crimson-dark);
     font-weight: 700;
     border-top: 1px solid rgba(25, 23, 21, 0.35);
     border-bottom: 1px solid rgba(25, 23, 21, 0.35);
-    padding: 3px 0;
-    margin-bottom: 6px;
+    padding: 2.5px 0;
+    margin-bottom: 5px;
   }
-
-  .article-copy {
-    font-size: 9.3px;
-    line-height: 1.48;
-    text-align: justify;
-    color: var(--ink);
-  }
-
+  .article-copy { font-size: 9px; line-height: 1.44; text-align: justify; color: var(--ink); }
   .dropcap::first-letter {
     float: left;
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 33px;
+    font-size: 30px;
     line-height: 0.85;
-    padding-right: 6px;
+    padding-right: 5px;
     padding-top: 3px;
     font-weight: 900;
     color: var(--crimson);
   }
-
   .photo-cutline {
-    font-size: 8.5px;
-    line-height: 1.35;
+    font-size: 8.2px;
+    line-height: 1.32;
     color: var(--ink-muted);
-    padding-top: 4px;
+    padding-top: 3px;
     border-bottom: 1px solid rgba(25, 23, 21, 0.3);
-    padding-bottom: 4px;
+    padding-bottom: 3px;
   }
+  .photo-cutline strong { text-transform: uppercase; font-size: 7.8px; letter-spacing: 0.05em; color: var(--ink); }
 
-  .photo-cutline strong {
-    text-transform: uppercase;
-    font-size: 8px;
-    letter-spacing: 0.05em;
-    color: var(--ink);
-  }
-
-  /* Personalized Guest Dispatch Box (Short Section with Names) */
+  /* Featured Guest Dispatch Box */
   .guest-dispatch-box {
     border: 1.5px solid var(--ink);
-    background: rgba(236, 224, 200, 0.48);
-    padding: 9px 11px;
+    background: rgba(236, 224, 200, 0.52);
+    padding: 8px 10px;
   }
-
   .guest-dispatch-kicker {
-    font-size: 8px;
+    font-size: 7.8px;
     text-transform: uppercase;
     letter-spacing: 0.14em;
     color: var(--crimson);
     font-weight: 700;
     margin-bottom: 2px;
   }
-
   .guest-dispatch-names {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 900;
     color: var(--ink);
     border-bottom: 1px solid rgba(25, 23, 21, 0.35);
-    padding-bottom: 4px;
-    margin-bottom: 5px;
+    padding-bottom: 3px;
+    margin-bottom: 4px;
   }
+  .guest-dispatch-note { font-size: 8.8px; line-height: 1.4; color: var(--ink); }
 
-  .guest-dispatch-note {
-    font-size: 9.1px;
-    line-height: 1.44;
-    color: var(--ink);
+  /* Vintage Newspaper Ad / Greeting Box */
+  .vintage-ad-box {
+    border: 1.5px dashed var(--crimson-dark);
+    background: rgba(255, 253, 248, 0.65);
+    padding: 7px 9px;
+    text-align: center;
   }
+  .vintage-ad-kicker {
+    font-size: 7.4px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .vintage-ad-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .vintage-ad-copy { font-size: 8.1px; line-height: 1.34; color: var(--ink-muted); }
 
   /* =========================================================
-     LAYOUT 1: CLASSIC FRONT PAGE BROADSHEET
+     LAYOUT 1: CLASSIC 3-PHOTO FRONT PAGE BROADSHEET (ALL 3 PHOTOS!)
      ========================================================= */
   .l1-grid {
     display: grid;
     grid-template-columns: 175px 1fr 185px;
-    gap: 13px;
-    margin-bottom: 10px;
+    gap: 12px;
+    margin-bottom: 9px;
   }
-
   .l1-col-left {
     border-right: 1px solid rgba(25, 23, 21, 0.35);
-    padding-right: 11px;
+    padding-right: 10px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 7px;
   }
-
   .l1-col-right {
     border-left: 1px solid rgba(25, 23, 21, 0.35);
-    padding-left: 11px;
+    padding-left: 10px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 9px;
+    gap: 7px;
   }
-
   .l1-hero-frame {
     border: 1.5px solid var(--ink);
     padding: 4px;
     background: #FFFDF8;
   }
-
-  .l1-hero-frame img {
-    width: 100%;
-    height: 365px;
-    object-fit: cover;
-    display: block;
-  }
-
+  .l1-hero-frame img { width: 100%; height: 378px; object-fit: cover; display: block; }
   .l1-inset-frame {
     border: 1px solid var(--ink);
     padding: 3px;
     background: #FFFDF8;
-    margin-top: 8px;
   }
-
-  .l1-inset-frame img {
-    width: 100%;
-    height: 112px;
-    object-fit: cover;
-    display: block;
-  }
+  .l1-inset-frame img { width: 100%; height: 106px; object-fit: cover; display: block; }
 
   .l1-bottom-rule {
     border-top: 2px solid var(--ink);
-    padding-top: 9px;
+    padding-top: 8px;
     display: grid;
     grid-template-columns: 1.15fr 1fr 1fr;
-    gap: 12px;
+    gap: 11px;
   }
-
-  .bottom-col {
-    border-right: 1px solid rgba(25, 23, 21, 0.3);
-    padding-right: 10px;
-  }
-
-  .bottom-col:last-child {
-    border-right: none;
-    padding-right: 0;
-  }
-
+  .bottom-col { border-right: 1px solid rgba(25, 23, 21, 0.3); padding-right: 9px; }
+  .bottom-col:last-child { border-right: none; padding-right: 0; }
   .bottom-col h4 {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 10px;
+    font-size: 9.8px;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--crimson-dark);
     border-bottom: 1px solid var(--ink);
-    padding-bottom: 3px;
-    margin-bottom: 5px;
+    padding-bottom: 2px;
+    margin-bottom: 4px;
   }
-
-  .bottom-col p, .bottom-col li {
-    font-size: 8.9px;
-    line-height: 1.4;
-  }
-
-  .bottom-col ul {
-    padding-left: 13px;
-  }
+  .bottom-col p, .bottom-col li { font-size: 8.6px; line-height: 1.38; }
+  .bottom-col ul { padding-left: 13px; }
 
   /* =========================================================
-     LAYOUT 2: 3-PHOTO STRIP + OFFICIAL FiSO GREETING & ARTICLE
+     LAYOUT 2: 3-PHOTO STRIP + FiSO CREST + FESTIVE ADS & GREETING
      ========================================================= */
   .l2-grid {
     display: grid;
-    grid-template-columns: 232px 1fr;
-    gap: 16px;
+    grid-template-columns: 230px 1fr;
+    gap: 15px;
     margin-bottom: 8px;
   }
-
   .l2-strip-box {
     background: #191715;
-    padding: 9px;
+    padding: 8px;
     border: 1.5px solid var(--ink);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 8px;
+    gap: 7px;
   }
-
-  .l2-strip-item {
-    background: #FFFDF8;
-    padding: 4px;
-  }
-
-  .l2-strip-item img {
-    width: 100%;
-    height: 196px;
-    object-fit: cover;
-    display: block;
-  }
-
+  .l2-strip-item { background: #FFFDF8; padding: 4px; }
+  .l2-strip-item img { width: 100%; height: 202px; object-fit: cover; display: block; }
   .l2-strip-caption {
     color: var(--paper);
     text-align: center;
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 9px;
+    font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+    font-size: 8.8px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
-
   .l2-right-col {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 10px;
+    gap: 9px;
   }
-
   .fiso-greeting-banner {
     border: 2px double var(--crimson);
-    background: linear-gradient(135deg, rgba(255, 253, 248, 0.92) 0%, rgba(236, 224, 200, 0.85) 100%);
-    padding: 13px 15px;
+    background: linear-gradient(135deg, rgba(255, 253, 248, 0.94) 0%, rgba(236, 224, 200, 0.88) 100%);
+    padding: 12px 14px;
     text-align: center;
   }
-
   .fiso-greeting-logo {
-    width: 116px;
+    width: 114px;
     height: auto;
-    max-height: 74px;
+    max-height: 70px;
     object-fit: contain;
-    margin: 0 auto 6px;
+    margin: 0 auto 5px;
     display: block;
   }
-
   .fiso-greeting-headline {
     font-family: 'Playfair Display', Georgia, serif;
-    font-size: 23px;
+    font-size: 22px;
     font-weight: 900;
     line-height: 1.08;
     color: var(--crimson-dark);
     text-transform: uppercase;
     margin-bottom: 3px;
   }
-
-  .fiso-greeting-sub {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-style: italic;
-    font-size: 11.5px;
-    color: var(--ink);
-  }
-
+  .fiso-greeting-sub { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 11px; color: var(--ink); }
   .l2-two-col-story {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    gap: 11px;
     border-top: 1px solid var(--ink);
     border-bottom: 1px solid var(--ink);
-    padding: 9px 0;
+    padding: 8px 0;
+  }
+  .l2-ad-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
   }
 
   /* =========================================================
-     LAYOUT 3: PHOTO-FORWARD SUNDAY EDITION (LARGE PHOTOS + REAL COLUMNS)
+     LAYOUT 3: PHOTO FRONT PAGE + FiSO CREST & CLASSIFIED ADS
      ========================================================= */
   .l3-photo-grid {
     display: grid;
     grid-template-columns: 1.48fr 1fr;
     gap: 10px;
-    margin-bottom: 11px;
+    margin-bottom: 10px;
   }
-
-  .l3-main-frame {
-    border: 1.5px solid var(--ink);
-    background: #FFFDF8;
-    padding: 4px;
-  }
-
-  .l3-main-frame img {
-    width: 100%;
-    height: 315px;
-    object-fit: cover;
-    display: block;
-  }
-
-  .l3-side-stack {
-    display: grid;
-    grid-template-rows: 1fr 1fr;
-    gap: 9px;
-  }
-
-  .l3-sub-frame {
-    border: 1.5px solid var(--ink);
-    background: #FFFDF8;
-    padding: 4px;
-  }
-
-  .l3-sub-frame img {
-    width: 100%;
-    height: 141px;
-    object-fit: cover;
-    display: block;
-  }
+  .l3-main-frame { border: 1.5px solid var(--ink); background: #FFFDF8; padding: 4px; }
+  .l3-main-frame img { width: 100%; height: 315px; object-fit: cover; display: block; }
+  .l3-side-stack { display: grid; grid-template-rows: 1fr 1fr; gap: 9px; }
+  .l3-sub-frame { border: 1.5px solid var(--ink); background: #FFFDF8; padding: 4px; }
+  .l3-sub-frame img { width: 100%; height: 141px; object-fit: cover; display: block; }
 
   .l3-news-grid {
     display: grid;
-    grid-template-columns: 1.25fr 1fr 1fr;
-    gap: 12px;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 11px;
     border-top: 2px solid var(--ink);
-    padding-top: 9px;
+    padding-top: 8px;
     margin-bottom: 8px;
   }
+  .l3-lower-strip {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 10px;
+    align-items: stretch;
+  }
+  .l3-crest-card {
+    border: 1.5px solid var(--ink);
+    background: rgba(255, 253, 248, 0.72);
+    padding: 7px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .l3-crest-card img { width: 68px; height: 48px; object-fit: contain; flex-shrink: 0; }
 
   /* =========================================================
      LAYOUT 4: COLLECTOR'S SPECIAL COVER EDITION
@@ -1259,15 +1051,7 @@
     overflow: hidden;
     margin-bottom: 8px;
   }
-
-  .l4-cover-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    opacity: 0.94;
-  }
-
+  .l4-cover-img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.94; }
   .l4-top-overlay {
     position: absolute;
     top: 14px;
@@ -1278,95 +1062,37 @@
     align-items: flex-start;
     gap: 10px;
   }
-
   .l4-fiso-crest-card {
     background: rgba(246, 239, 224, 0.96);
     border: 1.5px solid var(--ink);
     padding: 7px 10px;
     text-align: center;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
   }
-
-  .l4-fiso-crest-card img {
-    width: 96px;
-    height: auto;
-    max-height: 60px;
-    object-fit: contain;
-    display: block;
-    margin: 0 auto 3px;
-  }
-
-  .l4-fiso-crest-card span {
-    display: block;
-    font-size: 7.5px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--crimson-dark);
-  }
-
-  .l4-right-stack {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 8px;
-  }
-
+  .l4-fiso-crest-card img { width: 96px; height: auto; max-height: 60px; object-fit: contain; display: block; margin: 0 auto 3px; }
+  .l4-fiso-crest-card span { display: block; font-size: 7.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--crimson-dark); }
+  .l4-right-stack { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
   .l4-guest-card {
     background: rgba(246, 239, 224, 0.96);
     color: var(--ink);
     border: 1.5px solid var(--ink);
     padding: 9px 12px;
     max-width: 245px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
   }
-
-  .l4-guest-card h4 {
-    font-size: 8px;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--crimson);
-    margin-bottom: 2px;
-  }
-
-  .l4-guest-card .card-names {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 13px;
-    font-weight: 900;
-    color: var(--ink);
-    margin-bottom: 3px;
-  }
-
-  .l4-guest-card p {
-    font-size: 8.6px;
-    line-height: 1.38;
-  }
-
+  .l4-guest-card h4 { font-size: 8px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--crimson); margin-bottom: 2px; }
+  .l4-guest-card .card-names { font-family: 'Playfair Display', Georgia, serif; font-size: 13px; font-weight: 900; color: var(--ink); margin-bottom: 3px; }
+  .l4-guest-card p { font-size: 8.6px; line-height: 1.38; }
   .l4-inset-card {
     background: #FFFDF8;
     border: 2px solid var(--ink);
     padding: 4px;
     width: 135px;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.45);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     transform: rotate(2deg);
   }
-
-  .l4-inset-card img {
-    width: 100%;
-    height: 94px;
-    object-fit: cover;
-    display: block;
-  }
-
-  .l4-inset-cap {
-    font-size: 7.5px;
-    text-align: center;
-    font-weight: 700;
-    color: var(--crimson-dark);
-    padding-top: 2px;
-    text-transform: uppercase;
-  }
-
+  .l4-inset-card img { width: 100%; height: 94px; object-fit: cover; display: block; }
+  .l4-inset-cap { font-size: 7.5px; text-align: center; font-weight: 700; color: var(--crimson-dark); padding-top: 2px; text-transform: uppercase; }
   .l4-bottom-overlay {
     position: absolute;
     left: 0;
@@ -1376,7 +1102,6 @@
     background: linear-gradient(to top, rgba(16, 14, 12, 0.97) 0%, rgba(16, 14, 12, 0.84) 65%, transparent 100%);
     color: #FFFDF8;
   }
-
   .l4-kicker {
     display: inline-block;
     background: var(--gold);
@@ -1388,7 +1113,6 @@
     padding: 2px 10px;
     margin-bottom: 6px;
   }
-
   .l4-title {
     font-family: 'Playfair Display', Georgia, serif;
     font-size: 33px;
@@ -1398,14 +1122,7 @@
     margin-bottom: 5px;
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
   }
-
-  .l4-sub {
-    font-size: 10.2px;
-    line-height: 1.42;
-    color: #F6EFE0;
-    max-width: 650px;
-  }
-
+  .l4-sub { font-size: 10.2px; line-height: 1.42; color: #F6EFE0; max-width: 650px; }
   .l4-meta-bar {
     margin-top: 8px;
     padding-top: 7px;
@@ -1418,94 +1135,61 @@
     justify-content: space-between;
   }
 
+  /* High-Contrast, Crisp Newspaper Footer ("THE MERRY TIMES") */
   .sheet-footer {
-    margin-top: 8px;
-    padding-top: 5px;
-    border-top: 1.5px solid var(--ink);
+    margin-top: 9px;
+    padding: 7px 10px;
+    border-top: 2.5px double var(--ink);
+    border-bottom: 1px solid var(--ink);
+    background: rgba(236, 224, 200, 0.65);
     display: flex;
     justify-content: space-between;
-    font-size: 7.8px;
+    align-items: center;
+    font-size: 9px;
     text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .sheet-footer .footer-brand {
+    font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+    font-size: 10.5px;
+    font-weight: 900;
+    color: var(--crimson-dark);
     letter-spacing: 0.08em;
-    color: var(--ink-muted);
   }
 
-  .hidden {
-    display: none !important;
-  }
+  .hidden { display: none !important; }
 
   /* Private Google Drive souvenir archive */
   .drive-panel {
     border: 1px solid rgba(61, 139, 94, 0.48);
     background: linear-gradient(145deg, rgba(61, 139, 94, 0.12), rgba(30, 27, 24, 0.98));
     border-radius: 11px;
-    padding: 13px;
-    margin: 12px 0;
+    padding: 12px;
+    margin-bottom: 10px;
   }
-  .drive-panel-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-  .drive-panel-title {
-    color: var(--paper);
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 0.98rem;
-    font-weight: 700;
-  }
-  .drive-status {
-    font-size: 0.72rem;
-    line-height: 1.45;
-    color: var(--ui-muted);
-    margin: 8px 0;
-    overflow-wrap: anywhere;
-  }
+  .drive-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .drive-panel-title { color: var(--paper); font-family: 'Playfair Display', Georgia, serif; font-size: 0.94rem; font-weight: 700; }
+  .drive-status { font-size: 0.71rem; line-height: 1.42; color: var(--ui-muted); margin: 6px 0; overflow-wrap: anywhere; }
   .drive-status.success { color: #9BE0B4; }
   .drive-status.error { color: #FFB4A9; }
   .drive-actions { display: flex; flex-wrap: wrap; gap: 7px; }
-  .drive-actions .btn { flex: 1 1 140px; }
-  .drive-file-link {
-    display: none;
-    color: #D9E9FF;
-    font-size: 0.72rem;
-    text-decoration: underline;
-    margin-top: 6px;
-    overflow-wrap: anywhere;
-  }
+  .drive-actions .btn { flex: 1 1 130px; }
+  .drive-file-link { display: none; color: #D9E9FF; font-size: 0.72rem; text-decoration: underline; margin-top: 6px; overflow-wrap: anywhere; }
   .drive-file-link.visible { display: inline-block; }
 
   @media print {
-    @page {
-      size: A4 portrait;
-      margin: 0;
-    }
-    body {
-      background: var(--paper) !important;
-      margin: 0 !important;
-      padding: 0 !important;
-    }
-    .top-bar, .tv-stage, .editor-col, .preview-toolbar {
-      display: none !important;
-    }
+    @page { size: A4 portrait; margin: 0; }
+    body { background: var(--paper) !important; margin: 0 !important; padding: 0 !important; }
+    .top-bar, .tv-stage, .editor-col, .preview-toolbar { display: none !important; }
     .app-shell, .print-desk, .preview-col, .sheet-viewport {
-      display: block !important;
-      width: 100% !important;
-      max-width: none !important;
-      padding: 0 !important;
-      margin: 0 !important;
-      background: transparent !important;
-      border: none !important;
+      display: block !important; width: 100% !important; max-width: none !important;
+      padding: 0 !important; margin: 0 !important; background: transparent !important; border: none !important;
     }
     .newspaper-sheet {
-      width: 210mm !important;
-      min-height: 297mm !important;
-      box-shadow: none !important;
-      border: none !important;
-      margin: 0 auto !important;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
+      width: 210mm !important; min-height: 297mm !important; box-shadow: none !important;
+      border: none !important; margin: 0 auto !important; -webkit-print-color-adjust: exact; print-color-adjust: exact;
     }
   }
 </style>
@@ -1520,7 +1204,7 @@
       <img id="topBarLogo" class="brand-logo-thumb" src="Official FiSO Logo-2.png" alt="Official FiSO Logo" />
       <div>
         <div class="brand-title">THE MERRY TIMES — Pasko sa Shu-Te 2026</div>
-        <div class="brand-sub">Official FiSO Edition • Liwanag ng Pasko • Dec 24, 2026 (16:00–21:30) • Admin Bldg. B2 Outdoor Plaza</div>
+        <div class="brand-sub">Liwanag ng Pasko • Dec 24, 2026 (16:00–21:30) • Admin Bldg. B2 Outdoor Plaza</div>
       </div>
     </div>
 
@@ -1540,7 +1224,7 @@
   </header>
 
   <!-- =========================================================
-       STATION 1: MULTI-CAMERA (LAPTOP / IPAD / IPHONE / DSLR) & TV BOOTH
+       STATION 1: CAMERA & TV MONITOR BOOTH
        ========================================================= -->
   <section class="tv-stage" id="tvStageView">
     <div class="tv-monitor-frame">
@@ -1550,9 +1234,9 @@
           <span id="dslrStatusText">Camera Standby — Select Device on Right</span>
         </div>
         <div class="btn-row" style="margin-bottom:0;">
-          <button type="button" class="btn btn-green" id="btnConnectDslr">Start Live Camera</button>
-          <button type="button" class="btn btn-gold" id="btnTvSingleSnap">1-Shot Capture</button>
-          <button type="button" class="btn btn-primary" id="btnTvBurst3">3-Shot Auto Sequence</button>
+          <button type="button" class="btn btn-green" id="btnConnectDslr">Start Camera</button>
+          <button type="button" class="btn btn-gold" id="btnTvSingleSnap">1-Shot</button>
+          <button type="button" class="btn btn-primary" id="btnTvBurst3">3-Shot Sequence</button>
           <button type="button" class="btn" id="btnTvFullscreen">Full-Screen TV</button>
         </div>
       </div>
@@ -1561,25 +1245,21 @@
         <div class="tv-guest-banner">
           <div>
             <div class="now-posing" id="tvNowPosing">NOW POSING: Maria Santos &amp; Barkada</div>
-            <div class="pose-sub" id="tvLayoutBadge">Layout 1 — Classic Broadsheet • Claim #001</div>
+            <div class="pose-sub" id="tvLayoutBadge">Layout 1 — Classic Broadsheet (3 Photos) • Claim #001</div>
           </div>
           <div style="text-align:right;">
             <span class="no-retake-pill">ONE TAKE ONLY • NO RETAKES</span>
-            <div style="font-size:0.72rem; color:var(--paper); margin-top:3px;">Get ready before the countdown!</div>
+            <div style="font-size:0.71rem; color:var(--paper); margin-top:2px;">Re-queue &amp; re-pay for another turn</div>
           </div>
         </div>
 
         <div class="tv-split-stage">
           <div class="tv-cam-pane">
             <video id="camVideo" class="tv-video mirrored" autoplay playsinline muted></video>
-
             <div class="tv-placeholder" id="camPlaceholder">
-              <h3>Multi-Device Camera Booth Ready</h3>
-              <p>
-                Supports <strong>DSLR Camera</strong> (USB Webcam Utility / HDMI Capture / Tethered Folder), <strong>Laptop Webcam</strong>, <strong>iPad</strong>, and <strong>iPhone</strong>.<br /><br />
-                Reminder for guests: <strong>No retakes</strong> once captured—re-queue &amp; re-purchase a ticket for another turn!
-              </p>
-              <button type="button" class="btn btn-gold" id="btnPlaceholderStart">Start Live Camera Now</button>
+              <h3>Camera Booth Ready</h3>
+              <p>Supports <strong>DSLR</strong>, <strong>Laptop Webcam</strong>, <strong>iPad</strong>, and <strong>iPhone</strong>. Pick your camera on the right and press <strong>Start Camera</strong>.</p>
+              <button type="button" class="btn btn-gold" id="btnPlaceholderStart">Start Live Camera</button>
             </div>
           </div>
 
@@ -1588,10 +1268,8 @@
               <span>LIVE A4 PREVIEW</span>
               <span id="tvMiniLayoutTag">LAYOUT 1</span>
             </div>
-            <canvas id="tvMiniA4Canvas" class="tv-mini-a4-canvas" width="496" height="702"></canvas>
-            <div class="tv-mini-paper-foot" id="tvMiniPaperFoot">
-              Updates live as each pose is captured
-            </div>
+            <canvas id="tvMiniA4Canvas" class="tv-mini-a4-canvas" width="504" height="712"></canvas>
+            <div class="tv-mini-paper-foot" id="tvMiniPaperFoot">Updates live as each pose is captured</div>
           </aside>
         </div>
 
@@ -1604,118 +1282,128 @@
       </div>
 
       <div class="tv-hud-bottom">
-        <div style="font-size:0.75rem; color:var(--ui-muted);">
-          Cast or HDMI-mirror this window to your <strong>TV Monitor</strong> so guests see themselves live!
+        <div style="font-size:0.74rem; color:var(--ui-muted);">
+          Cast or HDMI-mirror to your <strong>TV Monitor</strong> • Strict <strong>No-Retake</strong> Queue
         </div>
         <div class="btn-row" style="margin-bottom:0;">
-          <button type="button" class="btn" id="btnFlipFacing">Switch Front/Back Cam</button>
-          <button type="button" class="btn" id="btnMirrorToggle">Mirror View: ON</button>
-          <button type="button" class="btn btn-primary" id="btnGoToPrintStation">Send to Print Desk →</button>
+          <button type="button" class="btn" id="btnFlipFacing">Flip Cam</button>
+          <button type="button" class="btn" id="btnMirrorToggle">Mirror: ON</button>
+          <button type="button" class="btn btn-primary" id="btnGoToPrintStation">Print &amp; Drive Desk →</button>
         </div>
       </div>
     </div>
 
-    <!-- Right-side Multi-Camera & Session Lock Controls -->
+    <!-- Decluttered Operator Sidebar -->
     <aside class="panel-card">
-      <div class="panel-kicker">Step 1 • Camera &amp; Queue Policy</div>
-      <h2 class="panel-heading">Laptop, iPad, iPhone &amp; DSLR</h2>
+      <div class="panel-kicker">Booth Operator</div>
+      <h2 class="panel-heading">Guest Ticket &amp; Camera</h2>
 
-      <div class="policy-notice">
-        <strong>Strict No-Retake Queue Policy:</strong> Once a guest’s shot(s) are captured, that session locks automatically to keep the line moving. Guests wanting another take must line up again and pay for a new ticket (<strong>Next Paid Guest</strong>).
-      </div>
-
-      <div class="device-presets" id="devicePresets">
-        <button type="button" class="dev-preset-btn active" data-devmode="dslr">
-          <span class="dev-preset-title">📷 DSLR Camera</span>
-          <span class="dev-preset-sub">USB Webcam / HDMI / Folder</span>
-        </button>
-        <button type="button" class="dev-preset-btn" data-devmode="laptop">
-          <span class="dev-preset-title">💻 Laptop Webcam</span>
-          <span class="dev-preset-sub">FaceTime / Built-in Cam</span>
-        </button>
-        <button type="button" class="dev-preset-btn" data-devmode="ipad">
-          <span class="dev-preset-title">📱 iPad Camera</span>
-          <span class="dev-preset-sub">Front / Rear Tablet Cam</span>
-        </button>
-        <button type="button" class="dev-preset-btn" data-devmode="iphone">
-          <span class="dev-preset-title">📲 iPhone Camera</span>
-          <span class="dev-preset-sub">Continuity Cam / Mobile</span>
-        </button>
-      </div>
-
-      <div class="dslr-guide-box" id="deviceTipBox">
-        <strong>DSLR Mode:</strong> Plug in via USB (EOS Webcam Utility / Nikon / Sony) or HDMI Capture Card and select it below, or click <strong>Watch DSLR Folder</strong> for tethered full-res shots.
+      <div class="field-group">
+        <label class="field-label" for="tvQuickNames">1. Guest Name(s) on Ticket</label>
+        <input type="text" id="tvQuickNames" class="input-ctrl" placeholder="e.g., Maria Santos &amp; Barkada" />
       </div>
 
       <div class="field-group">
-        <label class="field-label" for="cameraSelect">Detected Video Input</label>
-        <select id="cameraSelect" class="select-ctrl">
-          <option value="">Click Start Live Camera to detect devices</option>
+        <label class="field-label" for="tvQuickLayout">2. Chosen Newspaper Layout</label>
+        <select id="tvQuickLayout" class="select-ctrl">
+          <option value="1">Layout 1 — Classic Broadsheet (3 Photos)</option>
+          <option value="2">Layout 2 — 3-Photo Strip + FiSO Greeting (3 Photos)</option>
+          <option value="3">Layout 3 — Photo Front Page + Ads (3 Photos)</option>
+          <option value="4">Layout 4 — Collector’s Cover (2 Photos)</option>
         </select>
       </div>
 
-      <div class="btn-row">
-        <button type="button" class="btn" id="btnRefreshDevices">Refresh Cameras</button>
-        <button type="button" class="btn" id="btnWatchFolder">Watch DSLR Folder</button>
-        <label class="btn" style="cursor:pointer;">
-          Import Files
-          <input type="file" id="fileInput" accept="image/*" multiple hidden />
-        </label>
+      <div class="field-group">
+        <label class="field-label" for="tvInkToneSelect">3. Print Color Tone</label>
+        <select id="tvInkToneSelect" class="select-ctrl">
+          <option value="newsprint-bw">Vintage Newsprint B&amp;W</option>
+          <option value="newsprint-warm">Warm Editorial Sepia / Color</option>
+        </select>
       </div>
 
-      <div class="field-label">Current Paid Session Status <span class="field-hint">(No Retake)</span></div>
+      <div class="field-label">Session Capture Status <span class="field-hint">(No Retakes)</span></div>
       <div class="session-progress">
         <div class="shot-badge-box" id="shotStatus0">Shot 1: Waiting</div>
         <div class="shot-badge-box" id="shotStatus1">Shot 2: Waiting</div>
         <div class="shot-badge-box" id="shotStatus2">Shot 3: Waiting</div>
       </div>
 
-      <div class="field-group">
-        <label class="field-label" for="tvQuickLayout">Guest’s Chosen Newspaper Layout</label>
-        <select id="tvQuickLayout" class="select-ctrl">
-          <option value="1">Layout 1 — Classic Broadsheet (1 Photo)</option>
-          <option value="2">Layout 2 — 3-Photo Strip + FiSO Greeting (3 Photos)</option>
-          <option value="3">Layout 3 — Photo Front Page (3 Photos)</option>
-          <option value="4">Layout 4 — Collector’s Cover (1 Photo)</option>
-        </select>
-      </div>
+      <details class="ctrl-section" open>
+        <summary>Camera Source (DSLR / Laptop / iPad / iPhone)</summary>
+        <div class="ctrl-section-body">
+          <div class="device-presets" id="devicePresets">
+            <button type="button" class="dev-preset-btn active" data-devmode="dslr">
+              <span class="dev-preset-title">📷 DSLR Camera</span>
+              <span class="dev-preset-sub">USB / HDMI / Folder</span>
+            </button>
+            <button type="button" class="dev-preset-btn" data-devmode="laptop">
+              <span class="dev-preset-title">💻 Laptop Cam</span>
+              <span class="dev-preset-sub">Built-in Webcam</span>
+            </button>
+            <button type="button" class="dev-preset-btn" data-devmode="ipad">
+              <span class="dev-preset-title">📱 iPad Cam</span>
+              <span class="dev-preset-sub">Front / Rear Lens</span>
+            </button>
+            <button type="button" class="dev-preset-btn" data-devmode="iphone">
+              <span class="dev-preset-title">📲 iPhone Cam</span>
+              <span class="dev-preset-sub">Continuity / Mobile</span>
+            </button>
+          </div>
+          <div class="dslr-guide-box" id="deviceTipBox">
+            <strong>DSLR Mode:</strong> Plug in via USB Webcam Utility or HDMI Capture Card and pick below, or click <strong>Watch DSLR Folder</strong>.
+          </div>
+          <div class="field-group">
+            <select id="cameraSelect" class="select-ctrl">
+              <option value="">Click Start Camera to detect devices</option>
+            </select>
+          </div>
+          <div class="btn-row" style="margin-bottom:0;">
+            <button type="button" class="btn" id="btnRefreshDevices">Refresh</button>
+            <button type="button" class="btn" id="btnWatchFolder">Watch DSLR Folder</button>
+            <label class="btn" style="cursor:pointer;">
+              Import Files
+              <input type="file" id="fileInput" accept="image/*" multiple hidden />
+            </label>
+          </div>
+        </div>
+      </details>
 
-      <div class="field-group">
-        <label class="field-label" for="tvQuickNames">Guest Name(s) for This Ticket</label>
-        <input type="text" id="tvQuickNames" class="input-ctrl" placeholder="e.g., Maria Santos &amp; Barkada" />
-      </div>
-
-      <div class="panel-kicker" style="margin-top:12px;">Zero-Storage Transfer to Print Laptop</div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-green" id="btnTvDirectUploadPdf">Direct Upload A4 PDF to Drive</button>
-        <button type="button" class="btn btn-gold" id="btnExportPackage">Export Print File (.json)</button>
-      </div>
+      <details class="ctrl-section" open>
+        <summary>Send Print-Ready PDF to Drive</summary>
+        <div class="ctrl-section-body">
+          <div class="btn-row" style="margin-bottom:4px;">
+            <button type="button" class="btn btn-green" id="btnTvDirectUploadPdf" style="flex:1;">Direct Upload A4 PDF</button>
+            <button type="button" class="btn btn-gold" id="btnExportPackage">Export .json</button>
+          </div>
+          <div class="field-hint">Uploads print-ready A4 PDF in current B&amp;W/Warm tone directly to FiSO Drive (0 bytes saved on laptop).</div>
+        </div>
+      </details>
     </aside>
   </section>
 
   <!-- =========================================================
-       STATION 2: BACK-LAPTOP PRINT DESK & 4 AUTHENTIC NEWSPAPER LAYOUTS
+       STATION 2: PRINT LAPTOP & 4 NEWSPAPER LAYOUTS
        ========================================================= -->
   <section class="print-desk hidden" id="printDeskView">
     <!-- Left: Live Portrait A4 Preview -->
     <div class="panel-card preview-col">
       <div class="preview-toolbar">
         <div class="preview-meta" id="previewMeta">
-          Active: <strong>Layout 1 — Classic Broadsheet</strong> • Portrait A4 (210 × 297 mm)
+          Active: <strong>Layout 1 — Classic Broadsheet (3 Photos)</strong> • Portrait A4 (210 × 297 mm)
         </div>
         <div class="btn-row" style="margin-bottom:0;">
           <label class="btn" style="cursor:pointer;">
-            Load Print File (.json)
+            Load .json
             <input type="file" id="importPackageInput" accept=".json,application/json" hidden />
           </label>
           <button type="button" class="btn btn-green" id="btnTopUploadPdf">Upload PDF to Drive</button>
-          <button type="button" class="btn btn-gold" id="btnPrintA4">Print A4 Edition</button>
+          <button type="button" class="btn btn-gold" id="btnPrintA4">Print A4</button>
         </div>
       </div>
 
       <div class="sheet-viewport">
         <article class="newspaper-sheet newsprint-bw" id="newspaperSheet">
-          <!-- AUTHENTIC NEWSPAPER MASTHEAD WITH OFFICIAL FiSO LOGO -->
+          <!-- MASTHEAD -->
           <header class="masthead">
             <div class="masthead-logo-box">
               <img id="mastheadLogoImg" src="Official FiSO Logo-2.png" alt="Official FiSO Logo" />
@@ -1741,7 +1429,7 @@
             <span>OFFICIAL SOUVENIR PRESS • <strong>PRICELESS</strong></span>
           </div>
 
-          <!-- UNIFORM NEWSPAPER HEADLINE ACROSS EDITIONS -->
+          <!-- UNIFORM HEADLINE -->
           <div class="uniform-headline-wrap" id="uniformHeadlineWrap">
             <div class="kicker-pill">PASKO SA SHU-TE 2026 • SPECIAL CHRISTMAS REPORT</div>
             <h1 class="uniform-main-headline">LIWANAG NG PASKO SHINES BRIGHT AT SHU-TE!</h1>
@@ -1751,42 +1439,42 @@
           </div>
 
           <!-- =================================================
-               LAYOUT 1: CLASSIC FRONT PAGE BROADSHEET
-               ========================================================= -->
+               LAYOUT 1: CLASSIC 3-PHOTO FRONT PAGE BROADSHEET
+               ================================================= -->
           <div id="layoutView1">
             <div class="l1-grid">
-              <!-- Left Editorial Column -->
+              <!-- Left Editorial Column + Photo 2 -->
               <div class="l1-col-left">
                 <div>
-                  <h3 class="article-hed" style="font-size:13.5px;">A Home Away From Home Under B2 Stars</h3>
+                  <h3 class="article-hed" style="font-size:13px;">A Home Away From Home Under B2 Stars</h3>
                   <div class="article-byline">By FiSO Press Desk • Dec 24</div>
                   <p class="article-copy dropcap">
                     The Admin Building B2 Outdoor Plaza transformed into a glowing Filipino Christmas village tonight as students, officers, and friends gathered for <strong>Pasko sa Shu-Te 2026</strong>, themed <em>“Liwanag ng Pasko.”</em>
                   </p>
-                  <p class="article-copy" style="margin-top:5px;">
-                    Laughter echoed across the plaza with live karaoke battles, shared holiday dinner tables, party games, and the much-anticipated NT$200 unisex exchange gift swap.
+                  <p class="article-copy" style="margin-top:4px;">
+                    Laughter echoed across the plaza with live karaoke battles, shared dinner tables, games, and our NT$200 unisex exchange gift swap.
                   </p>
                 </div>
 
                 <div class="l1-inset-frame">
-                  <img id="l1InsetImg" class="photo-render" alt="Secondary Event Scene" />
+                  <img id="l1InsetImg" class="photo-render" alt="Pose 2 Scene" />
                   <div class="photo-cutline">
-                    <strong>Plaza Cheer:</strong> Guests celebrate the holiday spirit at Shu-Te University.
+                    <strong>Pose II:</strong> Festive moments at B2 Plaza.
                   </div>
                 </div>
               </div>
 
-              <!-- Center Hero Photograph -->
+              <!-- Center Hero Photo 1 -->
               <div>
                 <div class="l1-hero-frame">
                   <img id="l1HeroImg" class="photo-render" alt="Main Front Page Portrait" />
                 </div>
-                <div class="photo-cutline" style="font-size:9px; margin-top:4px;">
+                <div class="photo-cutline" style="font-size:8.8px; margin-top:4px;">
                   <strong>Front-Page Spotlight:</strong> <span id="outL1CaptionNames">Maria Santos &amp; Barkada</span> pose for the official <em>Merry Times</em> press camera during Pasko sa Shu-Te 2026.
                 </div>
               </div>
 
-              <!-- Right Column: Short Guest Name Section + Event Dispatch -->
+              <!-- Right Column: Guest Box + Photo 3 + Raffle Dispatch -->
               <div class="l1-col-right">
                 <div class="guest-dispatch-box">
                   <div class="guest-dispatch-kicker">★ Featured Guests Tonight</div>
@@ -1796,11 +1484,17 @@
                   </p>
                 </div>
 
+                <div class="l1-inset-frame">
+                  <img id="l1InsetImg3" class="photo-render" alt="Pose 3 Scene" />
+                  <div class="photo-cutline">
+                    <strong>Pose III:</strong> Barkada &amp; FiSO holiday cheer.
+                  </div>
+                </div>
+
                 <div>
-                  <h3 class="article-hed" style="font-size:12.5px;">25 Mystery Prizes Spark Raffle Fever</h3>
-                  <div class="article-byline">Evening Highlights</div>
+                  <h3 class="article-hed" style="font-size:11.5px;">25 Mystery Prizes Spark Raffle Fever</h3>
                   <p class="article-copy">
-                    Anticipation peaked throughout the program as 25 mystery raffle prizes were drawn between vocal showdowns and group challenges, reminding every attendee that Christmas joy shines brightest when shared together.
+                    Anticipation peaked as 25 mystery raffle prizes were drawn between karaoke showdowns and group games!
                   </p>
                 </div>
               </div>
@@ -1822,31 +1516,24 @@
                 </p>
               </div>
               <div class="bottom-col">
-                <h4>Edition Details</h4>
+                <h4>Holiday Classifieds</h4>
                 <p>
-                  <strong>Event:</strong> Pasko sa Shu-Te<br />
-                  <strong>Theme:</strong> Liwanag ng Pasko<br />
-                  <strong>Venue:</strong> Admin Bldg. B2 Plaza
+                  <strong>WANTED:</strong> Backup singers for high-note ballads!<br />
+                  <strong>SWAP:</strong> NT$200 mystery gift bag at B2 Plaza.
                 </p>
               </div>
             </div>
           </div>
 
           <!-- =================================================
-               LAYOUT 2: 3-PHOTO STRIP + OFFICIAL FiSO GREETING & ARTICLE
-               ========================================================= -->
+               LAYOUT 2: 3-PHOTO STRIP + FiSO CREST + FESTIVE ADS
+               ================================================= -->
           <div id="layoutView2" class="hidden">
             <div class="l2-grid">
               <div class="l2-strip-box">
-                <div class="l2-strip-item">
-                  <img id="l2StripImg0" class="photo-render" alt="Pose 1" />
-                </div>
-                <div class="l2-strip-item">
-                  <img id="l2StripImg1" class="photo-render" alt="Pose 2" />
-                </div>
-                <div class="l2-strip-item">
-                  <img id="l2StripImg2" class="photo-render" alt="Pose 3" />
-                </div>
+                <div class="l2-strip-item"><img id="l2StripImg0" class="photo-render" alt="Pose 1" /></div>
+                <div class="l2-strip-item"><img id="l2StripImg1" class="photo-render" alt="Pose 2" /></div>
+                <div class="l2-strip-item"><img id="l2StripImg2" class="photo-render" alt="Pose 3" /></div>
                 <div class="l2-strip-caption">PASKO SA SHU-TE • 3-POSE SERIES</div>
               </div>
 
@@ -1857,7 +1544,6 @@
                   <div class="fiso-greeting-sub">Warmest Holiday Wishes from the Filipino Student Organization (FiSO)</div>
                 </div>
 
-                <!-- Short Personalized Guest Name Section -->
                 <div class="guest-dispatch-box">
                   <div class="guest-dispatch-kicker">★ Collector’s Strip Starring</div>
                   <div class="guest-dispatch-names" id="outNames2">Maria Santos &amp; Barkada</div>
@@ -1868,16 +1554,29 @@
 
                 <div class="l2-two-col-story">
                   <div>
-                    <h4 class="article-hed" style="font-size:12px;">The Spirit of Liwanag ng Pasko</h4>
+                    <h4 class="article-hed" style="font-size:11.5px;">The Spirit of Liwanag ng Pasko</h4>
                     <p class="article-copy dropcap">
-                      Gathered at the Admin Building B2 Outdoor Plaza on December 24, 2026, Shu-Te’s Filipino community and friends celebrated Christmas traditions with music, hearty dishes, and fellowship that turned campus into home.
+                      Gathered at Admin Building B2 Outdoor Plaza on December 24, 2026, Shu-Te’s Filipino community celebrated Christmas with music, hearty dishes, and fellowship that turned campus into home.
                     </p>
                   </div>
                   <div>
-                    <h4 class="article-hed" style="font-size:12px;">Songs, Raffles &amp; Gift Swaps</h4>
+                    <h4 class="article-hed" style="font-size:11.5px;">Songs, Raffles &amp; Gift Swaps</h4>
                     <p class="article-copy">
-                      From powerhouse karaoke performances to 25 mystery raffle prizes and the NT$200 unisex exchange gift tradition, tonight’s three-pose photo strip preserves the joy of Pasko sa Shu-Te 2026.
+                      From powerhouse karaoke performances to 25 mystery raffle prizes and our NT$200 unisex exchange gift swap, this three-pose strip preserves the joy of Pasko sa Shu-Te 2026.
                     </p>
+                  </div>
+                </div>
+
+                <div class="l2-ad-row">
+                  <div class="vintage-ad-box">
+                    <div class="vintage-ad-kicker">★ Tonight’s Bulletin ★</div>
+                    <div class="vintage-ad-title">25 Mystery Raffle Prizes</div>
+                    <div class="vintage-ad-copy">Keep your ticket stub ready—lucky numbers drawn all night at B2 Plaza!</div>
+                  </div>
+                  <div class="vintage-ad-box">
+                    <div class="vintage-ad-kicker">★ FiSO Classifieds ★</div>
+                    <div class="vintage-ad-title">Karaoke &amp; Gift Exchange</div>
+                    <div class="vintage-ad-copy">NT$200 unisex gift swap &amp; open-mic Christmas classics under the stars.</div>
                   </div>
                 </div>
               </div>
@@ -1885,8 +1584,8 @@
           </div>
 
           <!-- =================================================
-               LAYOUT 3: PHOTO-FORWARD BROADSHEET EDITION
-               ========================================================= -->
+               LAYOUT 3: PHOTO FRONT PAGE + FiSO CREST & CLASSIFIEDS
+               ================================================= -->
           <div id="layoutView3" class="hidden">
             <div class="l3-photo-grid">
               <div class="l3-main-frame">
@@ -1930,11 +1629,27 @@
                 </p>
               </div>
             </div>
+
+            <div class="l3-lower-strip">
+              <div class="l3-crest-card">
+                <img src="Official FiSO Logo-2.png" alt="Official FiSO Logo" />
+                <div>
+                  <div style="font-size:7.6px; text-transform:uppercase; letter-spacing:0.12em; color:var(--crimson); font-weight:700;">Official Greeting</div>
+                  <div style="font-family:'Playfair Display',Georgia,serif; font-size:12px; font-weight:900; color:var(--ink);">Maligayang Pasko from FiSO!</div>
+                  <div style="font-size:8.2px; color:var(--ink-muted);">Thank you for lighting up Shu-Te University this Christmas Eve.</div>
+                </div>
+              </div>
+              <div class="vintage-ad-box">
+                <div class="vintage-ad-kicker">★ Holiday Classifieds ★</div>
+                <div class="vintage-ad-title">B2 Plaza Night Market &amp; Raffle</div>
+                <div class="vintage-ad-copy">25 mystery prizes • NT$200 unisex gift swap • Karaoke showdown!</div>
+              </div>
+            </div>
           </div>
 
           <!-- =================================================
                LAYOUT 4: COLLECTOR'S SPECIAL COVER EDITION
-               ========================================================= -->
+               ================================================= -->
           <div id="layoutView4" class="hidden">
             <div class="l4-cover-frame">
               <img id="l4CoverImg" class="l4-cover-img photo-render" alt="Collector Cover Portrait" />
@@ -1975,87 +1690,81 @@
             </div>
           </div>
 
+          <!-- CRISP, HIGH-CONTRAST NEWSPAPER FOOTER -->
           <footer class="sheet-footer">
-            <span>THE MERRY TIMES • OFFICIAL PUBLICATION OF FiSO SHU-TE</span>
-            <span>DECEMBER 24, 2026 • PORTRAIT A4 COLLECTOR’S PRINT</span>
+            <span class="footer-brand">THE MERRY TIMES • FiSO SHU-TE UNIVERSITY</span>
+            <span>DEC 24, 2026 • PORTRAIT A4 COLLECTOR’S PRINT</span>
           </footer>
         </article>
       </div>
     </div>
 
-    <!-- Right: Back-Laptop Layout & Short Guest Name Controls -->
+    <!-- Right: Decluttered Print Laptop Controls -->
     <aside class="panel-card editor-col">
-      <div class="panel-kicker">Printing Laptop Controls</div>
-      <h2 class="panel-heading">Select Layout &amp; Guest Names</h2>
+      <div class="panel-kicker">Print &amp; Archive Desk</div>
+      <h2 class="panel-heading">Layout &amp; Guest Details</h2>
 
-      <div class="field-label">1. Choose Newspaper Layout</div>
+      <div class="field-label">1. Newspaper Layout</div>
       <div class="layout-grid">
         <button type="button" class="layout-card selected" data-layout="1">
           <div class="layout-num">Layout 1</div>
           <div class="layout-name">Classic Broadsheet</div>
-          <div class="layout-desc">Editorial columns + large hero portrait + guest box</div>
+          <div class="layout-desc">All 3 photos + editorial columns + guest box</div>
         </button>
         <button type="button" class="layout-card" data-layout="2">
           <div class="layout-num">Layout 2</div>
           <div class="layout-name">3-Photo Strip + FiSO</div>
-          <div class="layout-desc">3-pose strip + Official FiSO Christmas greeting</div>
+          <div class="layout-desc">3-pose strip + FiSO greeting + festive ads</div>
         </button>
         <button type="button" class="layout-card" data-layout="3">
           <div class="layout-num">Layout 3</div>
           <div class="layout-name">Photo Front Page</div>
-          <div class="layout-desc">Large 3-photo showcase + concise press columns</div>
+          <div class="layout-desc">Large 3-photo gallery + FiSO crest + ads</div>
         </button>
         <button type="button" class="layout-card" data-layout="4">
           <div class="layout-num">Layout 4</div>
           <div class="layout-name">Collector’s Cover</div>
-          <div class="layout-desc">Full-bleed portrait + FiSO crest + guest card</div>
+          <div class="layout-desc">Full-bleed portrait + FiSO crest + inset</div>
         </button>
       </div>
 
-      <div class="dslr-guide-box">
-        <strong>Uniform Newspaper Edition:</strong> Every guest receives the official <em>Pasko sa Shu-Te 2026 — Liwanag ng Pasko</em> front-page article with the Official FiSO Logo, personalized with their names in the featured section below.
-      </div>
-
       <div class="field-group">
-        <label class="field-label" for="guestNamesInput">
-          2. Guest Name(s) <span class="field-hint">(Printed in the Featured Guest section)</span>
-        </label>
+        <label class="field-label" for="guestNamesInput">2. Guest Name(s)</label>
         <input type="text" id="guestNamesInput" class="input-ctrl" placeholder="e.g., Maria Santos, Juan Dela Cruz &amp; Barkada" />
       </div>
 
       <div class="field-group">
-        <label class="field-label" for="guestNoteInput">
-          3. Short Shoutout / Caption <span class="field-hint">(Optional short line under their names)</span>
-        </label>
-        <textarea id="guestNoteInput" class="textarea-ctrl" placeholder="Short shoutout or department/barkada note..."></textarea>
-      </div>
-
-      <div class="field-group">
-        <label class="field-label" for="inkToneSelect">Newsprint Photo Tone</label>
+        <label class="field-label" for="inkToneSelect">3. Newsprint Color Tone <span class="field-hint">(Applies to Print &amp; Drive PDF)</span></label>
         <select id="inkToneSelect" class="select-ctrl">
           <option value="newsprint-bw">Vintage Newsprint B&amp;W</option>
           <option value="newsprint-warm">Warm Editorial Sepia / Color</option>
         </select>
       </div>
 
+      <details class="ctrl-section">
+        <summary>Optional Guest Shoutout / Caption</summary>
+        <div class="ctrl-section-body">
+          <textarea id="guestNoteInput" class="textarea-ctrl" placeholder="Short shoutout or department/barkada note..."></textarea>
+        </div>
+      </details>
+
       <section class="drive-panel" aria-labelledby="drivePanelTitle">
         <div class="drive-panel-head">
-          <div class="drive-panel-title" id="drivePanelTitle">☁ FiSO Private Drive Archive (Zero Local Storage)</div>
+          <div class="drive-panel-title" id="drivePanelTitle">☁ FiSO Private Drive Archive</div>
           <span class="status-dot" id="driveStatusDot" aria-hidden="true"></span>
         </div>
         <div class="drive-status" id="driveStatusText" role="status" aria-live="polite">
-          Sign in with the FiSO Google account to upload print-ready A4 PDFs directly to Drive without saving files on your laptop.
+          Sign in with the FiSO Google account to upload print-ready A4 PDFs directly to Drive.
         </div>
         <div class="drive-actions">
-          <button type="button" class="btn" id="btnDriveConnect">Connect FiSO Google Account</button>
+          <button type="button" class="btn" id="btnDriveConnect">Connect FiSO Account</button>
           <button type="button" class="btn" id="btnDriveSignOut" disabled>Sign Out</button>
         </div>
         <div class="drive-actions" style="margin-top:7px;">
-          <button type="button" class="btn btn-green" id="btnUploadSouvenir" disabled>Direct Upload Print-Ready A4 PDF</button>
-          <button type="button" class="btn" id="btnUploadPngFallback" disabled>Upload PNG Copy</button>
+          <button type="button" class="btn btn-green" id="btnUploadSouvenir" disabled>Upload Print-Ready A4 PDF</button>
+          <button type="button" class="btn" id="btnUploadPngFallback" disabled>Upload PNG</button>
         </div>
         <a class="drive-file-link" id="driveFileLink" href="#" target="_blank" rel="noopener noreferrer">Open uploaded PDF in Google Drive</a>
-        <div class="field-hint" style="display:block; margin-top:8px;">Generates the print-ready A4 PDF in browser memory and uploads straight to the private FiSO Google Drive folder—zero files saved to your hard drive.</div>
       </section>
 
       <div class="btn-row">
@@ -2063,20 +1772,15 @@
           Upload Photos Directly
           <input type="file" id="deskFileInput" accept="image/*" multiple hidden />
         </label>
-      </div>
-
-      <div class="btn-row" style="margin-top:8px;">
-        <button type="button" class="btn btn-gold" id="btnPrintA4Bottom" style="width:100%;">Print A4 Newspaper Now</button>
+        <button type="button" class="btn btn-gold" id="btnPrintA4Bottom" style="flex:1;">Print A4 Now</button>
       </div>
     </aside>
   </section>
 </div>
 
 <script>
-  // Uses "Official FiSO Logo-2.png" directly from your GitHub repo root
   const OFFICIAL_FISO_LOGO = "Official FiSO Logo-2.png";
 
-  // Google Drive setup: public OAuth Web Client ID + authorized FiSO organizer email
   const GOOGLE_DRIVE_CONFIG = {
     clientId: "680678521624-n08dpika37t04d1f5s03aqhl8hm18ui5.apps.googleusercontent.com",
     allowedEmail: "fiso.shute@gmail.com",
@@ -2085,7 +1789,7 @@
   };
 
   let driveTokenClient = null;
-  let driveAccessToken = null; // memory only; never persist OAuth access tokens
+  let driveAccessToken = null;
   let driveAccountEmail = "";
   let driveUploadBusy = false;
 
@@ -2133,10 +1837,10 @@
   ];
 
   const DEVICE_TIPS = {
-    dslr: "<strong>DSLR Camera:</strong> Plug via USB (EOS Webcam Utility / Nikon / Sony) or HDMI Capture Card and pick it below, or use <strong>Watch DSLR Folder</strong> for tethered full-res shots.",
-    laptop: "<strong>Laptop Webcam:</strong> Uses your MacBook / Windows built-in camera. Great for desktop mirror booths or quick tests.",
-    ipad: "<strong>iPad Camera:</strong> Open this page on your iPad (or connect iPad via USB/Sidecar) and use <strong>Switch Front/Back Cam</strong> to toggle lenses.",
-    iphone: "<strong>iPhone Camera:</strong> On Mac, your iPhone appears automatically in the list below via <strong>Continuity Camera</strong>! Or open this link directly on iPhone Safari."
+    dslr: "<strong>DSLR Mode:</strong> Plug via USB Webcam Utility or HDMI Capture Card and pick below, or click <strong>Watch DSLR Folder</strong>.",
+    laptop: "<strong>Laptop Webcam:</strong> Uses your built-in MacBook / Windows camera.",
+    ipad: "<strong>iPad Camera:</strong> Open on iPad and use <strong>Flip Cam</strong> to switch front/rear lens.",
+    iphone: "<strong>iPhone Camera:</strong> Appears automatically on Mac via <strong>Continuity Camera</strong>, or open directly on iPhone Safari."
   };
 
   const DEFAULT_NOTE = "Spotted lighting up the Pasko sa Shu-Te celebration with festive smiles, holiday cheer, and unforgettable memories!";
@@ -2163,9 +1867,9 @@
   };
 
   const LAYOUT_LABELS = {
-    "1": "Layout 1 — Classic Broadsheet",
+    "1": "Layout 1 — Classic Broadsheet (3 Photos)",
     "2": "Layout 2 — 3-Photo Strip + FiSO Greeting",
-    "3": "Layout 3 — Photo Front Page",
+    "3": "Layout 3 — Photo Front Page + Ads",
     "4": "Layout 4 — Collector’s Cover"
   };
 
@@ -2192,6 +1896,8 @@
     deskFileInput: document.getElementById("deskFileInput"),
     importPackageInput: document.getElementById("importPackageInput"),
     tvQuickNames: document.getElementById("tvQuickNames"),
+    tvQuickLayout: document.getElementById("tvQuickLayout"),
+    tvInkToneSelect: document.getElementById("tvInkToneSelect"),
     guestNamesInput: document.getElementById("guestNamesInput"),
     guestNoteInput: document.getElementById("guestNoteInput"),
     inkToneSelect: document.getElementById("inkToneSelect"),
@@ -2254,8 +1960,7 @@
     const isCover = state.layout === "4";
     document.getElementById("uniformHeadlineWrap").classList.toggle("hidden", isCover);
     els.previewMeta.innerHTML = `Active: <strong>${LAYOUT_LABELS[state.layout]}</strong> • Portrait A4 (210 × 297 mm)`;
-    const tvQL = document.getElementById("tvQuickLayout");
-    if (tvQL) tvQL.value = state.layout;
+    if (els.tvQuickLayout) els.tvQuickLayout.value = state.layout;
     syncTvBanner();
     updateDrivePanel();
     updateTvMiniPreview();
@@ -2311,11 +2016,14 @@
     });
     document.getElementById("l1HeroImg").src = state.photos[0] || SAMPLE_PHOTOS[0];
     document.getElementById("l1InsetImg").src = state.photos[1] || state.photos[0] || SAMPLE_PHOTOS[1];
+    document.getElementById("l1InsetImg3").src = state.photos[2] || state.photos[0] || SAMPLE_PHOTOS[2];
     document.getElementById("l4CoverImg").src = state.photos[0] || SAMPLE_PHOTOS[0];
     document.getElementById("l4InsetImg").src = state.photos[1] || state.photos[0] || SAMPLE_PHOTOS[1];
 
     els.newspaperSheet.classList.remove("newsprint-bw", "newsprint-warm");
     els.newspaperSheet.classList.add(state.inkTone);
+    if (els.tvInkToneSelect) els.tvInkToneSelect.value = state.inkTone;
+    if (els.inkToneSelect) els.inkToneSelect.value = state.inkTone;
     updateDrivePanel();
     updateTvMiniPreview();
   }
@@ -2372,7 +2080,7 @@
       els.dslrStatusDot.classList.remove("live");
       els.dslrStatusText.textContent = "Camera Permission Needed";
       els.camPlaceholder.style.display = "block";
-      els.camPlaceholder.innerHTML = `<h3>Could Not Open Camera</h3><p>${err.message} — Allow camera access in browser settings or use <strong>Import Files</strong>.</p>`;
+      els.camPlaceholder.innerHTML = `<h3>Could Not Open Camera</h3><p>${err.message} — Allow camera access or use <strong>Import Files</strong>.</p>`;
     }
   }
 
@@ -2458,10 +2166,9 @@
     state.isBurstRunning = false;
   }
 
-  // Tethered DSLR Hot Folder Watch (Chrome / Edge)
   async function watchDslrFolder() {
     if (!window.showDirectoryPicker) {
-      alert("Tethered folder watching works in Chrome or Edge on desktop. On iPad/iPhone/Safari, use Start Live Camera or Import Files.");
+      alert("Tethered folder watching works in Chrome or Edge on desktop. On iPad/iPhone/Safari, use Start Camera or Import Files.");
       return;
     }
     try {
@@ -2556,6 +2263,7 @@
         els.guestNamesInput.value = state.guestNames;
         els.guestNoteInput.value = state.guestNote;
         els.inkToneSelect.value = state.inkTone;
+        els.tvInkToneSelect.value = state.inkTone;
 
         state.souvenirUploadedFor = "";
         state.pngUploadedFor = "";
@@ -2571,7 +2279,7 @@
   }
 
   // =========================================================================
-  // DIRECT HTML5 CANVAS RENDERER (ZERO SVG FOREIGNOBJECT — NEVER TAINTED)
+  // DIRECT HTML5 CANVAS RENDERER WITH PIXEL-LEVEL B&W / SEPIA CONVERSION
   // =========================================================================
   function loadImageSafe(src) {
     return new Promise((resolve) => {
@@ -2589,26 +2297,65 @@
     });
   }
 
-  function drawImageCover(ctx, img, x, y, w, h, filterStr = "none") {
+  // Pixel-level filter processor so B&W / Sepia ALWAYS renders in Safari, Chrome, Edge & PDF export
+  function drawImageCover(ctx, img, x, y, w, h, toneMode = "newsprint-bw") {
     ctx.save();
     ctx.beginPath();
     ctx.rect(x, y, w, h);
     ctx.clip();
+
     if (!img || !img.naturalWidth) {
       ctx.fillStyle = "#E5D8BE";
       ctx.fillRect(x, y, w, h);
       ctx.restore();
       return;
     }
-    ctx.filter = filterStr;
+
     const iw = img.naturalWidth;
     const ih = img.naturalHeight;
     const scale = Math.max(w / iw, h / ih);
-    const dw = iw * scale;
-    const dh = ih * scale;
-    const dx = x + (w - dw) / 2;
-    const dy = y + (h - dh) / 2;
-    ctx.drawImage(img, dx, dy, dw, dh);
+    const dw = Math.round(iw * scale);
+    const dh = Math.round(ih * scale);
+    const dx = Math.round(x + (w - dw) / 2);
+    const dy = Math.round(y + (h - dh) / 2);
+
+    // Draw into an offscreen canvas at target box size and apply deterministic pixel tone
+    const off = document.createElement("canvas");
+    off.width = Math.max(1, Math.round(w));
+    off.height = Math.max(1, Math.round(h));
+    const octx = off.getContext("2d");
+    octx.drawImage(img, dx - Math.round(x), dy - Math.round(y), dw, dh);
+
+    try {
+      const imgData = octx.getImageData(0, 0, off.width, off.height);
+      const d = imgData.data;
+      if (toneMode === "newsprint-bw") {
+        // High-contrast vintage newsprint black & white
+        for (let i = 0; i < d.length; i += 4) {
+          const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+          const contrasted = Math.min(255, Math.max(0, (lum - 128) * 1.18 + 132));
+          d[i] = contrasted;
+          d[i + 1] = contrasted;
+          d[i + 2] = contrasted;
+        }
+      } else {
+        // Warm editorial sepia / vintage color
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          const sr = Math.min(255, r * 0.92 + g * 0.14 + b * 0.04 + 8);
+          const sg = Math.min(255, r * 0.08 + g * 0.88 + b * 0.05 + 4);
+          const sb = Math.min(255, r * 0.05 + g * 0.10 + b * 0.74);
+          d[i] = sr;
+          d[i + 1] = sg;
+          d[i + 2] = sb;
+        }
+      }
+      octx.putImageData(imgData, 0, 0);
+    } catch {
+      // Fallback if external image taints getImageData
+    }
+
+    ctx.drawImage(off, x, y, w, h);
     ctx.restore();
   }
 
@@ -2658,7 +2405,6 @@
       try { await document.fonts.ready; } catch {}
     }
 
-    // 300-DPI-grade Portrait A4 proportion (1588 x 2246 px = 2x of 794 x 1123)
     const W = 1588;
     const H = 2246;
     const canvas = document.createElement("canvas");
@@ -2668,16 +2414,12 @@
     if (!ctx) throw new Error("Could not initialize drawing canvas.");
 
     const paperBg = "#F6EFE0";
-    const paperDeep = "#ECE0C8";
     const ink = "#191715";
     const inkMuted = "#4A443D";
     const crimson = "#9E2A2B";
     const crimsonDark = "#741B1C";
 
-    const photoFilter = state.inkTone === "newsprint-warm"
-      ? "sepia(26%) contrast(1.08) saturate(0.95)"
-      : "grayscale(100%) contrast(1.18) brightness(1.03)";
-
+    const toneMode = state.inkTone;
     const names = state.guestNames.trim() || "Our Valued Pasko Guests";
     const note = state.guestNote.trim() || DEFAULT_NOTE;
     const claim = (state.claimNum || "001").trim() || "001";
@@ -2699,11 +2441,11 @@
 
     const padX = 60;
     const innerW = W - padX * 2;
-    let y = 48;
+    let y = 46;
 
-    // 2. Masthead (Official FiSO Logo | THE MERRY TIMES | Edition Ear Box)
+    // 2. Masthead
     if (logoImg) {
-      drawImageContain(ctx, logoImg, padX + 10, y + 4, 210, 134);
+      drawImageContain(ctx, logoImg, padX + 8, y + 4, 210, 134);
     }
 
     ctx.textAlign = "center";
@@ -2712,12 +2454,12 @@
     ctx.fillText("FILIPINO STUDENT ORGANIZATION • SHU-TE UNIVERSITY", W / 2, y + 24);
 
     ctx.fillStyle = ink;
-    ctx.font = "92px 'UnifrakturMaguntia', 'Playfair Display', Georgia, serif";
-    ctx.fillText("THE MERRY TIMES", W / 2, y + 106);
+    ctx.font = "900 76px 'Cinzel', 'Playfair Display', Georgia, serif";
+    ctx.fillText("THE MERRY TIMES", W / 2, y + 102);
 
     ctx.fillStyle = crimsonDark;
-    ctx.font = "bold 20px 'Playfair Display', Georgia, serif";
-    ctx.fillText("PASKO SA SHU-TE 2026 • LIWANAG NG PASKO SPECIAL EDITION", W / 2, y + 138);
+    ctx.font = "bold 19.5px 'Playfair Display', Georgia, serif";
+    ctx.fillText("PASKO SA SHU-TE 2026 • LIWANAG NG PASKO SPECIAL EDITION", W / 2, y + 136);
 
     // Right Ear Box
     const earW = 228;
@@ -2743,9 +2485,8 @@
     ctx.fillText("Dec 24, 2026", earX + earW / 2, y + 95);
     ctx.fillText("16:00 – 21:30", earX + earW / 2, y + 118);
 
-    y += 156;
+    y += 154;
 
-    // Double Rule under Masthead
     ctx.strokeStyle = ink;
     ctx.lineWidth = 4;
     ctx.beginPath();
@@ -2758,34 +2499,34 @@
     ctx.lineTo(W - padX, y + 7);
     ctx.stroke();
 
-    y += 18;
+    y += 16;
 
     // 3. Dateline Strip
     ctx.fillStyle = "rgba(236, 224, 200, 0.55)";
-    ctx.fillRect(padX, y, innerW, 44);
+    ctx.fillRect(padX, y, innerW, 42);
     ctx.strokeStyle = ink;
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(padX, y);
     ctx.lineTo(W - padX, y);
-    ctx.moveTo(padX, y + 44);
-    ctx.lineTo(W - padX, y + 44);
+    ctx.moveTo(padX, y + 42);
+    ctx.lineTo(W - padX, y + 42);
     ctx.stroke();
 
-    ctx.font = "bold 17px 'Libre Baskerville', Georgia, serif";
+    ctx.font = "bold 16.5px 'Libre Baskerville', Georgia, serif";
     ctx.fillStyle = crimson;
     ctx.textAlign = "left";
-    ctx.fillText("VOL. 2026 • NO. 1224", padX + 14, y + 28);
+    ctx.fillText("VOL. 2026 • NO. 1224", padX + 14, y + 27);
 
     ctx.fillStyle = ink;
     ctx.textAlign = "center";
-    ctx.fillText("ADMIN BLDG. B2 OUTDOOR PLAZA, SHU-TE UNIVERSITY", W / 2, y + 28);
+    ctx.fillText("ADMIN BLDG. B2 OUTDOOR PLAZA, SHU-TE UNIVERSITY", W / 2, y + 27);
 
     ctx.fillStyle = crimson;
     ctx.textAlign = "right";
-    ctx.fillText("SOUVENIR PRESS • PRICELESS", W - padX - 14, y + 28);
+    ctx.fillText("SOUVENIR PRESS • PRICELESS", W - padX - 14, y + 27);
 
-    y += 62;
+    y += 58;
 
     // 4. Uniform Headline Block (Layouts 1, 2, 3)
     if (state.layout !== "4") {
@@ -2797,17 +2538,17 @@
       ctx.textAlign = "center";
       ctx.fillText("PASKO SA SHU-TE 2026 • SPECIAL CHRISTMAS REPORT", W / 2, y + 23);
 
-      y += 88;
+      y += 84;
       ctx.fillStyle = ink;
-      ctx.font = "900 56px 'Playfair Display', Georgia, serif";
+      ctx.font = "900 55px 'Playfair Display', Georgia, serif";
       ctx.fillText("LIWANAG NG PASKO SHINES BRIGHT AT SHU-TE!", W / 2, y);
 
-      y += 38;
+      y += 36;
       ctx.fillStyle = inkMuted;
-      ctx.font = "italic 24px 'Playfair Display', Georgia, serif";
+      ctx.font = "italic 23.5px 'Playfair Display', Georgia, serif";
       ctx.fillText("Filipino Student Organization Unites Campus Under Starlight, Music, Feast & Fellowship", W / 2, y);
 
-      y += 22;
+      y += 20;
       ctx.strokeStyle = ink;
       ctx.lineWidth = 3;
       ctx.beginPath();
@@ -2815,12 +2556,11 @@
       ctx.lineTo(W - padX, y);
       ctx.stroke();
 
-      y += 24;
+      y += 22;
     }
 
-    // Helper for Guest Dispatch Box
     function drawGuestBox(bx, by, bw, bh, kickerText) {
-      ctx.fillStyle = "rgba(236, 224, 200, 0.55)";
+      ctx.fillStyle = "rgba(236, 224, 200, 0.58)";
       ctx.fillRect(bx, by, bw, bh);
       ctx.strokeStyle = ink;
       ctx.lineWidth = 3;
@@ -2828,76 +2568,100 @@
 
       ctx.textAlign = "left";
       ctx.fillStyle = crimson;
-      ctx.font = "bold 16px 'Libre Baskerville', Georgia, serif";
-      ctx.fillText(kickerText, bx + 20, by + 32);
+      ctx.font = "bold 15.5px 'Libre Baskerville', Georgia, serif";
+      ctx.fillText(kickerText, bx + 18, by + 30);
 
       ctx.fillStyle = ink;
-      ctx.font = "900 26px 'Playfair Display', Georgia, serif";
-      const nextY = wrapCanvasText(ctx, names, bx + 20, by + 68, bw - 40, 32, 3, "left");
+      ctx.font = "900 25px 'Playfair Display', Georgia, serif";
+      const nextY = wrapCanvasText(ctx, names, bx + 18, by + 64, bw - 36, 30, 3, "left");
 
       ctx.strokeStyle = "rgba(25, 23, 21, 0.35)";
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(bx + 20, nextY - 12);
-      ctx.lineTo(bx + bw - 20, nextY - 12);
+      ctx.moveTo(bx + 18, nextY - 12);
+      ctx.lineTo(bx + bw - 18, nextY - 12);
       ctx.stroke();
 
       ctx.fillStyle = ink;
-      ctx.font = "18px 'Libre Baskerville', Georgia, serif";
-      wrapCanvasText(ctx, note, bx + 20, nextY + 16, bw - 40, 26, 6, "left");
+      ctx.font = "17.5px 'Libre Baskerville', Georgia, serif";
+      wrapCanvasText(ctx, note, bx + 18, nextY + 14, bw - 36, 25, 5, "left");
+    }
+
+    function drawVintageAdBox(ax, ay, aw, ah, kicker, title, copy) {
+      ctx.fillStyle = "rgba(255, 253, 248, 0.72)";
+      ctx.fillRect(ax, ay, aw, ah);
+      ctx.save();
+      ctx.setLineDash([7, 5]);
+      ctx.strokeStyle = crimsonDark;
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(ax, ay, aw, ah);
+      ctx.restore();
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = crimson;
+      ctx.font = "bold 14.5px 'Libre Baskerville', Georgia, serif";
+      ctx.fillText(kicker, ax + aw / 2, ay + 26);
+
+      ctx.fillStyle = ink;
+      ctx.font = "900 21px 'Playfair Display', Georgia, serif";
+      ctx.fillText(title, ax + aw / 2, ay + 54);
+
+      ctx.fillStyle = inkMuted;
+      ctx.font = "16.5px 'Libre Baskerville', Georgia, serif";
+      wrapCanvasText(ctx, copy, ax + aw / 2, ay + 80, aw - 28, 22, 3, "center");
     }
 
     // =========================================================================
     // RENDER ACTIVE LAYOUT (1, 2, 3, or 4)
     // =========================================================================
-    const footerY = H - 78;
+    const footerY = H - 84;
 
     if (state.layout === "1") {
+      // Layout 1: All 3 Photos + Editorial Columns + Guest Spotlight
       const leftW = 350;
       const rightW = 370;
-      const gap = 26;
+      const gap = 24;
       const centerW = innerW - leftW - rightW - gap * 2;
       const centerX = padX + leftW + gap;
       const rightX = centerX + centerW + gap;
-      const topSectionH = 1230;
+      const topSectionH = 1235;
 
-      // Left Column
+      // Left Column + Photo 2
       ctx.textAlign = "left";
       ctx.fillStyle = ink;
-      ctx.font = "900 27px 'Playfair Display', Georgia, serif";
-      let ly = wrapCanvasText(ctx, "A Home Away From Home Under B2 Stars", padX, y + 28, leftW - 14, 33, 3, "left");
+      ctx.font = "900 26px 'Playfair Display', Georgia, serif";
+      let ly = wrapCanvasText(ctx, "A Home Away From Home Under B2 Stars", padX, y + 26, leftW - 12, 32, 3, "left");
 
       ctx.fillStyle = crimsonDark;
-      ctx.font = "bold 16px 'Libre Baskerville', Georgia, serif";
-      ctx.fillText("BY FISO PRESS DESK • DEC 24", padX, ly + 12);
-      ly += 42;
+      ctx.font = "bold 15.5px 'Libre Baskerville', Georgia, serif";
+      ctx.fillText("BY FISO PRESS DESK • DEC 24", padX, ly + 10);
+      ly += 38;
 
       ctx.fillStyle = ink;
-      ctx.font = "18.5px 'Libre Baskerville', Georgia, serif";
+      ctx.font = "18px 'Libre Baskerville', Georgia, serif";
       ly = wrapCanvasText(
         ctx,
         "The Admin Building B2 Outdoor Plaza transformed into a glowing Filipino Christmas village tonight as students, officers, and friends gathered for Pasko sa Shu-Te 2026, themed \"Liwanag ng Pasko.\"",
-        padX, ly, leftW - 14, 28, 12, "left"
+        padX, ly, leftW - 12, 27, 11, "left"
       );
-      ly += 14;
+      ly += 12;
       wrapCanvasText(
         ctx,
-        "Laughter echoed across the plaza with live karaoke battles, shared holiday dinner tables, party games, and the NT$200 unisex exchange gift swap.",
-        padX, ly, leftW - 14, 28, 9, "left"
+        "Laughter echoed across the plaza with live karaoke battles, shared dinner tables, games, and our NT$200 unisex exchange gift swap.",
+        padX, ly, leftW - 12, 27, 8, "left"
       );
 
-      // Left Inset Photo
-      const insetY = y + topSectionH - 340;
+      const inset2Y = y + topSectionH - 320;
       ctx.fillStyle = "#FFFDF8";
-      ctx.fillRect(padX, insetY, leftW - 14, 248);
+      ctx.fillRect(padX, inset2Y, leftW - 12, 240);
       ctx.strokeStyle = ink;
-      ctx.lineWidth = 2;
-      ctx.strokeRect(padX, insetY, leftW - 14, 248);
-      drawImageCover(ctx, img1, padX + 6, insetY + 6, leftW - 26, 236, photoFilter);
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(padX, inset2Y, leftW - 12, 240);
+      drawImageCover(ctx, img1, padX + 6, inset2Y + 6, leftW - 24, 228, toneMode);
 
       ctx.fillStyle = inkMuted;
-      ctx.font = "16px 'Libre Baskerville', Georgia, serif";
-      wrapCanvasText(ctx, "PLAZA CHEER: Guests celebrate the holiday spirit at Shu-Te.", padX, insetY + 272, leftW - 14, 22, 2, "left");
+      ctx.font = "15.5px 'Libre Baskerville', Georgia, serif";
+      wrapCanvasText(ctx, "POSE II: Festive moments at B2 Plaza.", padX, inset2Y + 264, leftW - 12, 22, 2, "left");
 
       // Vertical Dividers
       ctx.strokeStyle = "rgba(25, 23, 21, 0.35)";
@@ -2909,46 +2673,53 @@
       ctx.lineTo(rightX - gap / 2, y + topSectionH);
       ctx.stroke();
 
-      // Center Hero Frame
-      const heroH = 1090;
+      // Center Hero Photo 1
+      const heroH = 1105;
       ctx.fillStyle = "#FFFDF8";
       ctx.fillRect(centerX, y, centerW, heroH);
       ctx.strokeStyle = ink;
       ctx.lineWidth = 3;
       ctx.strokeRect(centerX, y, centerW, heroH);
-      drawImageCover(ctx, img0, centerX + 8, y + 8, centerW - 16, heroH - 16, photoFilter);
+      drawImageCover(ctx, img0, centerX + 8, y + 8, centerW - 16, heroH - 16, toneMode);
 
       ctx.fillStyle = inkMuted;
-      ctx.font = "18px 'Libre Baskerville', Georgia, serif";
+      ctx.font = "17.5px 'Libre Baskerville', Georgia, serif";
       wrapCanvasText(
         ctx,
         `FRONT-PAGE SPOTLIGHT: ${names} pose for the official Merry Times press camera during Pasko sa Shu-Te 2026.`,
-        centerX, y + heroH + 30, centerW, 25, 3, "left"
+        centerX, y + heroH + 28, centerW, 24, 3, "left"
       );
 
-      // Right Column: Guest Box + Raffle Story
-      drawGuestBox(rightX, y, rightW, 380, "★ FEATURED GUESTS TONIGHT");
+      // Right Column: Guest Box + Photo 3 + Raffle Story
+      drawGuestBox(rightX, y, rightW, 340, "★ FEATURED GUESTS TONIGHT");
 
-      let ry = y + 435;
+      const inset3Y = y + 362;
+      ctx.fillStyle = "#FFFDF8";
+      ctx.fillRect(rightX, inset3Y, rightW, 240);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(rightX, inset3Y, rightW, 240);
+      drawImageCover(ctx, img2, rightX + 6, inset3Y + 6, rightW - 12, 228, toneMode);
+
+      ctx.fillStyle = inkMuted;
+      ctx.font = "15.5px 'Libre Baskerville', Georgia, serif";
+      wrapCanvasText(ctx, "POSE III: Barkada & FiSO holiday cheer.", rightX, inset3Y + 264, rightW, 22, 2, "left");
+
+      let ry = inset3Y + 324;
       ctx.fillStyle = ink;
-      ctx.font = "900 25px 'Playfair Display', Georgia, serif";
-      ry = wrapCanvasText(ctx, "25 Mystery Prizes Spark Raffle Fever", rightX, ry, rightW, 31, 3, "left");
-
-      ctx.fillStyle = crimsonDark;
-      ctx.font = "bold 16px 'Libre Baskerville', Georgia, serif";
-      ctx.fillText("EVENING HIGHLIGHTS", rightX, ry + 12);
-      ry += 44;
+      ctx.font = "900 24px 'Playfair Display', Georgia, serif";
+      ry = wrapCanvasText(ctx, "25 Mystery Prizes Spark Raffle Fever", rightX, ry, rightW, 30, 3, "left");
 
       ctx.fillStyle = ink;
-      ctx.font = "18.5px 'Libre Baskerville', Georgia, serif";
+      ctx.font = "18px 'Libre Baskerville', Georgia, serif";
       wrapCanvasText(
         ctx,
-        "Anticipation peaked throughout the program as 25 mystery raffle prizes were drawn between vocal showdowns and group challenges, reminding every attendee that Christmas joy shines brightest when shared together.",
-        rightX, ry, rightW, 28, 16, "left"
+        "Anticipation peaked throughout the program as 25 mystery raffle prizes were drawn between vocal showdowns and group games at B2 Plaza!",
+        rightX, ry + 10, rightW, 26, 8, "left"
       );
 
       // Bottom 3-Column Strip
-      const botY = y + topSectionH + 26;
+      const botY = y + topSectionH + 22;
       ctx.strokeStyle = ink;
       ctx.lineWidth = 4;
       ctx.beginPath();
@@ -2967,38 +2738,38 @@
           body: "From the Filipino Student Organization (FiSO) family to yours: Maligayang Pasko at Manigong Bagong Taon!"
         },
         {
-          title: "EDITION DETAILS",
-          body: "Event: Pasko sa Shu-Te 2026\nTheme: Liwanag ng Pasko\nVenue: Admin Bldg. B2 Plaza"
+          title: "HOLIDAY CLASSIFIEDS",
+          body: "WANTED: Backup singers for high-note Christmas ballads!\nFOR SWAP: One NT$200 mystery gift bag at B2 Plaza."
         }
       ];
 
       cols.forEach((col, idx) => {
         const cx = padX + idx * (colW + 24);
         ctx.fillStyle = crimsonDark;
-        ctx.font = "bold 20px 'Playfair Display', Georgia, serif";
+        ctx.font = "bold 19.5px 'Playfair Display', Georgia, serif";
         ctx.textAlign = "left";
-        ctx.fillText(col.title, cx, botY + 34);
+        ctx.fillText(col.title, cx, botY + 32);
 
         ctx.strokeStyle = ink;
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(cx, botY + 44);
-        ctx.lineTo(cx + colW, botY + 44);
+        ctx.moveTo(cx, botY + 42);
+        ctx.lineTo(cx + colW, botY + 42);
         ctx.stroke();
 
         ctx.fillStyle = ink;
-        ctx.font = "17.5px 'Libre Baskerville', Georgia, serif";
-        let lineY = botY + 72;
+        ctx.font = "17px 'Libre Baskerville', Georgia, serif";
+        let lineY = botY + 68;
         col.body.split("\n").forEach(para => {
-          lineY = wrapCanvasText(ctx, para, cx, lineY, colW, 25, 4, "left");
+          lineY = wrapCanvasText(ctx, para, cx, lineY, colW, 24, 4, "left");
         });
       });
 
     } else if (state.layout === "2") {
       const stripW = 468;
-      const stripH = footerY - y - 24;
-      const rightX = padX + stripW + 32;
-      const rightW = innerW - stripW - 32;
+      const stripH = footerY - y - 22;
+      const rightX = padX + stripW + 30;
+      const rightW = innerW - stripW - 30;
 
       // Dark Photobooth Strip Column
       ctx.fillStyle = ink;
@@ -3010,16 +2781,16 @@
         const fy = y + 18 + idx * (frameH + frameGap);
         ctx.fillStyle = "#FFFDF8";
         ctx.fillRect(padX + 18, fy, stripW - 36, frameH);
-        drawImageCover(ctx, im, padX + 26, fy + 8, stripW - 52, frameH - 16, photoFilter);
+        drawImageCover(ctx, im, padX + 26, fy + 8, stripW - 52, frameH - 16, toneMode);
       });
 
       ctx.fillStyle = paperBg;
-      ctx.font = "bold 18px 'Playfair Display', Georgia, serif";
+      ctx.font = "bold 17.5px 'Cinzel', 'Playfair Display', Georgia, serif";
       ctx.textAlign = "center";
       ctx.fillText("PASKO SA SHU-TE • 3-POSE SERIES", padX + stripW / 2, y + stripH - 22);
 
       // Right Side: Official FiSO Greeting Banner
-      const bannerH = 385;
+      const bannerH = 370;
       ctx.fillStyle = "rgba(236, 224, 200, 0.72)";
       ctx.fillRect(rightX, y, rightW, bannerH);
       ctx.strokeStyle = crimson;
@@ -3029,24 +2800,24 @@
       ctx.strokeRect(rightX + 8, y + 8, rightW - 16, bannerH - 16);
 
       if (logoImg) {
-        drawImageContain(ctx, logoImg, rightX + rightW / 2 - 115, y + 24, 230, 145);
+        drawImageContain(ctx, logoImg, rightX + rightW / 2 - 112, y + 22, 224, 140);
       }
 
       ctx.fillStyle = crimsonDark;
-      ctx.font = "900 42px 'Playfair Display', Georgia, serif";
+      ctx.font = "900 41px 'Playfair Display', Georgia, serif";
       ctx.textAlign = "center";
-      wrapCanvasText(ctx, "MALIGAYANG PASKO & MERRY CHRISTMAS!", rightX + rightW / 2, y + 225, rightW - 44, 48, 2, "center");
+      wrapCanvasText(ctx, "MALIGAYANG PASKO & MERRY CHRISTMAS!", rightX + rightW / 2, y + 216, rightW - 44, 46, 2, "center");
 
       ctx.fillStyle = ink;
-      ctx.font = "italic 22px 'Playfair Display', Georgia, serif";
-      ctx.fillText("Warmest Holiday Wishes from the Filipino Student Organization (FiSO)", rightX + rightW / 2, y + 345);
+      ctx.font = "italic 21.5px 'Playfair Display', Georgia, serif";
+      ctx.fillText("Warmest Holiday Wishes from the Filipino Student Organization (FiSO)", rightX + rightW / 2, y + 334);
 
       // Guest Box
-      const guestY = y + bannerH + 26;
-      drawGuestBox(rightX, guestY, rightW, 330, "★ COLLECTOR'S STRIP STARRING");
+      const guestY = y + bannerH + 22;
+      drawGuestBox(rightX, guestY, rightW, 300, "★ COLLECTOR'S STRIP STARRING");
 
       // Two-Column Article Below
-      const artY = guestY + 356;
+      const artY = guestY + 324;
       ctx.strokeStyle = ink;
       ctx.lineWidth = 2;
       ctx.beginPath();
@@ -3057,27 +2828,33 @@
       const halfW = (rightW - 24) / 2;
       ctx.textAlign = "left";
       ctx.fillStyle = ink;
-      ctx.font = "900 24px 'Playfair Display', Georgia, serif";
-      ctx.fillText("The Spirit of Liwanag ng Pasko", rightX, artY + 36);
-      ctx.fillText("Songs, Raffles & Gift Swaps", rightX + halfW + 24, artY + 36);
+      ctx.font = "900 23px 'Playfair Display', Georgia, serif";
+      ctx.fillText("The Spirit of Liwanag ng Pasko", rightX, artY + 34);
+      ctx.fillText("Songs, Raffles & Gift Swaps", rightX + halfW + 24, artY + 34);
 
-      ctx.font = "18.5px 'Libre Baskerville', Georgia, serif";
+      ctx.font = "18px 'Libre Baskerville', Georgia, serif";
       wrapCanvasText(
         ctx,
-        "Gathered at the Admin Building B2 Outdoor Plaza on December 24, 2026, Shu-Te's Filipino community and friends celebrated Christmas traditions with music, hearty dishes, and fellowship that turned campus into home.",
-        rightX, artY + 72, halfW, 28, 12, "left"
+        "Gathered at Admin Building B2 Outdoor Plaza on December 24, 2026, Shu-Te's Filipino community celebrated Christmas with music, hearty dishes, and fellowship that turned campus into home.",
+        rightX, artY + 68, halfW, 26, 9, "left"
       );
       wrapCanvasText(
         ctx,
-        "From powerhouse karaoke performances to 25 mystery raffle prizes and the NT$200 unisex exchange gift tradition, tonight's three-pose photo strip preserves the joy of Pasko sa Shu-Te 2026.",
-        rightX + halfW + 24, artY + 72, halfW, 28, 12, "left"
+        "From powerhouse karaoke performances to 25 mystery raffle prizes and our NT$200 unisex exchange gift swap, this three-pose strip preserves the joy of Pasko sa Shu-Te 2026.",
+        rightX + halfW + 24, artY + 68, halfW, 26, 9, "left"
       );
+
+      // Bottom Vintage Holiday Ad Boxes
+      const adY = y + stripH - 142;
+      const adW = (rightW - 20) / 2;
+      drawVintageAdBox(rightX, adY, adW, 142, "★ TONIGHT'S BULLETIN ★", "25 Mystery Raffle Prizes", "Keep your ticket stub ready—lucky numbers drawn all night at B2 Plaza!");
+      drawVintageAdBox(rightX + adW + 20, adY, adW, 142, "★ FiSO CLASSIFIEDS ★", "Karaoke & Gift Swap", "NT$200 unisex gift swap & open-mic Christmas classics under the stars.");
 
     } else if (state.layout === "3") {
       const mainW = 865;
       const sideW = innerW - mainW - 20;
       const sideX = padX + mainW + 20;
-      const photoBlockH = 850;
+      const photoBlockH = 845;
 
       // Main Feature Photo
       ctx.fillStyle = "#FFFDF8";
@@ -3085,7 +2862,7 @@
       ctx.strokeStyle = ink;
       ctx.lineWidth = 3;
       ctx.strokeRect(padX, y, mainW, photoBlockH);
-      drawImageCover(ctx, img0, padX + 8, y + 8, mainW - 16, photoBlockH - 54, photoFilter);
+      drawImageCover(ctx, img0, padX + 8, y + 8, mainW - 16, photoBlockH - 54, toneMode);
 
       ctx.fillStyle = inkMuted;
       ctx.font = "17px 'Libre Baskerville', Georgia, serif";
@@ -3101,15 +2878,15 @@
         ctx.strokeStyle = ink;
         ctx.lineWidth = 3;
         ctx.strokeRect(sideX, sy, sideW, subH);
-        drawImageCover(ctx, im, sideX + 8, sy + 8, sideW - 16, subH - 46, photoFilter);
+        drawImageCover(ctx, im, sideX + 8, sy + 8, sideW - 16, subH - 46, toneMode);
 
         ctx.fillStyle = inkMuted;
         ctx.font = "16px 'Libre Baskerville', Georgia, serif";
         ctx.fillText(idx === 0 ? "SCENE II: Holiday cheer at B2 Plaza." : "SCENE III: Celebrating Liwanag ng Pasko.", sideX + 10, sy + subH - 14);
       });
 
-      // 3-Column Bottom Editorial Row
-      const newsY = y + photoBlockH + 26;
+      // 3-Column Editorial Row
+      const newsY = y + photoBlockH + 22;
       ctx.strokeStyle = ink;
       ctx.lineWidth = 4;
       ctx.beginPath();
@@ -3119,7 +2896,7 @@
 
       const col1W = 540;
       const remW = (innerW - col1W - 48) / 2;
-      drawGuestBox(padX, newsY + 18, col1W, footerY - newsY - 36, "★ FEATURED GUESTS");
+      drawGuestBox(padX, newsY + 18, col1W, 330, "★ FEATURED GUESTS");
 
       const c2X = padX + col1W + 24;
       const c3X = c2X + remW + 24;
@@ -3140,17 +2917,42 @@
       ctx.stroke();
 
       ctx.fillStyle = ink;
-      ctx.font = "18.5px 'Libre Baskerville', Georgia, serif";
+      ctx.font = "18px 'Libre Baskerville', Georgia, serif";
       wrapCanvasText(
         ctx,
         "Students and guests filled Admin Bldg. B2 Outdoor Plaza on Dec 24, 2026 for karaoke, dinner, games, 25 mystery raffle prizes, and our NT$200 gift exchange.",
-        c2X, newsY + 86, remW, 28, 12, "left"
+        c2X, newsY + 84, remW, 26, 9, "left"
       );
       wrapCanvasText(
         ctx,
         "Presented by the Filipino Student Organization (FiSO) at Shu-Te University. Sa bawat tala, may tahanang nadarama.",
-        c3X, newsY + 86, remW, 28, 12, "left"
+        c3X, newsY + 84, remW, 26, 9, "left"
       );
+
+      // Lower Crest & Classifieds Strip
+      const lowY = newsY + 368;
+      const lowH = footerY - lowY - 18;
+      const crestBoxW = 820;
+      ctx.fillStyle = "rgba(255, 253, 248, 0.75)";
+      ctx.fillRect(padX, lowY, crestBoxW, lowH);
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(padX, lowY, crestBoxW, lowH);
+      if (logoImg) {
+        drawImageContain(ctx, logoImg, padX + 18, lowY + 14, 150, lowH - 28);
+      }
+      ctx.textAlign = "left";
+      ctx.fillStyle = crimson;
+      ctx.font = "bold 15px 'Libre Baskerville', Georgia, serif";
+      ctx.fillText("OFFICIAL FiSO HOLIDAY GREETING", padX + 186, lowY + 38);
+      ctx.fillStyle = ink;
+      ctx.font = "900 24px 'Playfair Display', Georgia, serif";
+      ctx.fillText("Maligayang Pasko & Manigong Bagong Taon!", padX + 186, lowY + 72);
+      ctx.fillStyle = inkMuted;
+      ctx.font = "17px 'Libre Baskerville', Georgia, serif";
+      ctx.fillText("Thank you for celebrating Liwanag ng Pasko with FiSO at Shu-Te University.", padX + 186, lowY + 104);
+
+      drawVintageAdBox(padX + crestBoxW + 20, lowY, innerW - crestBoxW - 20, lowH, "★ HOLIDAY CLASSIFIEDS ★", "B2 Plaza Night Market & Raffle", "25 mystery prizes • NT$200 gift swap • Karaoke showdown!");
 
     } else if (state.layout === "4") {
       // Full-Bleed Collector's Magazine Cover
@@ -3160,7 +2962,7 @@
       ctx.strokeStyle = ink;
       ctx.lineWidth = 4;
       ctx.strokeRect(padX, y, innerW, coverH);
-      drawImageCover(ctx, img0, padX + 4, y + 4, innerW - 8, coverH - 8, photoFilter);
+      drawImageCover(ctx, img0, padX + 4, y + 4, innerW - 8, coverH - 8, toneMode);
 
       // Top-Left FiSO Crest Card
       const crestW = 240;
@@ -3193,7 +2995,7 @@
       ctx.strokeStyle = ink;
       ctx.lineWidth = 3;
       ctx.strokeRect(insX, insY, insW, insH);
-      drawImageCover(ctx, img1, insX + 8, insY + 8, insW - 16, insH - 42, photoFilter);
+      drawImageCover(ctx, img1, insX + 8, insY + 8, insW - 16, insH - 42, toneMode);
       ctx.fillStyle = crimsonDark;
       ctx.font = "bold 15px 'Libre Baskerville', Georgia, serif";
       ctx.textAlign = "center";
@@ -3243,21 +3045,27 @@
       ctx.fillText(`EDITION #${claim}`, W - padX - 44, y + coverH - 24);
     }
 
-    // 5. Bottom Newspaper Footer
+    // 5. Crisp, High-Contrast Bottom Newspaper Footer ("THE MERRY TIMES")
+    ctx.fillStyle = "rgba(236, 224, 200, 0.72)";
+    ctx.fillRect(padX, footerY, innerW, 44);
     ctx.strokeStyle = ink;
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(padX, footerY);
     ctx.lineTo(W - padX, footerY);
+    ctx.moveTo(padX, footerY + 44);
+    ctx.lineTo(W - padX, footerY + 44);
     ctx.stroke();
 
-    ctx.fillStyle = inkMuted;
-    ctx.font = "bold 15px 'Libre Baskerville', Georgia, serif";
+    ctx.fillStyle = crimsonDark;
+    ctx.font = "900 20px 'Cinzel', 'Playfair Display', Georgia, serif";
     ctx.textAlign = "left";
-    ctx.fillText("THE MERRY TIMES • OFFICIAL PUBLICATION OF FiSO SHU-TE", padX, footerY + 26);
+    ctx.fillText("THE MERRY TIMES • FiSO SHU-TE UNIVERSITY", padX + 14, footerY + 29);
 
+    ctx.fillStyle = ink;
+    ctx.font = "bold 16.5px 'Libre Baskerville', Georgia, serif";
     ctx.textAlign = "right";
-    ctx.fillText("DECEMBER 24, 2026 • PORTRAIT A4 COLLECTOR'S PRINT", W - padX, footerY + 26);
+    ctx.fillText("DEC 24, 2026 • PORTRAIT A4 COLLECTOR'S PRINT", W - padX - 14, footerY + 29);
 
     return canvas;
   }
@@ -3306,7 +3114,6 @@
       format: "a4",
       compress: true
     });
-    // Exact A4 portrait dimensions: 210mm x 297mm, print-ready full bleed
     pdf.addImage(jpegDataUrl, "JPEG", 0, 0, 210, 297, undefined, "FAST");
     return pdf.output("blob");
   }
@@ -3315,7 +3122,8 @@
     const claim = (state.claimNum || "001").trim().replace(/[^a-zA-Z0-9_-]/g, "") || "001";
     const guest = (state.guestNames || "Guest").trim().replace(/[^a-zA-Z0-9_-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 48) || "Guest";
     const layout = state.layout || "1";
-    return `THE-MERRY-TIMES_Claim-${claim}_${guest}_Layout-${layout}.${extension}`;
+    const toneTag = state.inkTone === "newsprint-bw" ? "BW" : "Color";
+    return `THE-MERRY-TIMES_Claim-${claim}_${guest}_Layout-${layout}_${toneTag}.${extension}`;
   }
 
   function driveConfigReady() {
@@ -3332,7 +3140,7 @@
   }
 
   function getRequiredPhotoCount() {
-    return (state.layout === "2" || state.layout === "3") ? 3 : 1;
+    return state.layout === "4" ? 1 : 3;
   }
 
   function hasRequiredPhotos() {
@@ -3364,12 +3172,12 @@
     els.btnUploadPngFallback.disabled = !configured || !connected || driveUploadBusy || !readyPhotos || pngAlreadyUploadedForClaim;
 
     if (!configured) {
-      driveSetStatus("Setup required: add the FiSO Google OAuth Web Client ID and the exact FiSO account email in GOOGLE_DRIVE_CONFIG.");
+      driveSetStatus("Setup required: add the FiSO Google OAuth Web Client ID and FiSO email in GOOGLE_DRIVE_CONFIG.");
     } else if (connected && !driveUploadBusy) {
       if (!readyPhotos) {
         driveSetStatus(`Connected as ${driveAccountEmail}. Capture or upload ${needed} photo${needed > 1 ? "s" : ""} for Layout ${state.layout} to enable direct Drive PDF upload.`, "normal");
       } else {
-        driveSetStatus(`Connected as ${driveAccountEmail}. Ready to upload print-ready A4 PDF for Claim #${state.claimNum} straight to Drive.`, "success");
+        driveSetStatus(`Connected as ${driveAccountEmail}. Ready to upload print-ready A4 PDF (${state.inkTone === "newsprint-bw" ? "B&W" : "Warm Color"}) for Claim #${state.claimNum}.`, "success");
       }
     } else if (!connected && !driveUploadBusy) {
       driveSetStatus("Not connected. Sign in with the FiSO Google account to upload print-ready A4 PDFs directly to Drive.");
@@ -3618,7 +3426,7 @@
     state.facingMode = state.facingMode === "user" ? "environment" : "user";
     state.mirrored = state.facingMode === "user";
     els.camVideo.classList.toggle("mirrored", state.mirrored);
-    els.btnMirrorToggle.textContent = "Mirror View: " + (state.mirrored ? "ON" : "OFF");
+    els.btnMirrorToggle.textContent = "Mirror: " + (state.mirrored ? "ON" : "OFF");
     startCamera(true);
   });
 
@@ -3637,7 +3445,7 @@
   els.btnMirrorToggle.addEventListener("click", () => {
     state.mirrored = !state.mirrored;
     els.camVideo.classList.toggle("mirrored", state.mirrored);
-    els.btnMirrorToggle.textContent = "Mirror View: " + (state.mirrored ? "ON" : "OFF");
+    els.btnMirrorToggle.textContent = "Mirror: " + (state.mirrored ? "ON" : "OFF");
   });
 
   document.getElementById("btnWatchFolder").addEventListener("click", watchDslrFolder);
@@ -3648,9 +3456,8 @@
     card.addEventListener("click", () => selectLayout(card.dataset.layout));
   });
 
-  const tvQuickLayoutEl = document.getElementById("tvQuickLayout");
-  if (tvQuickLayoutEl) {
-    tvQuickLayoutEl.addEventListener("change", e => selectLayout(e.target.value));
+  if (els.tvQuickLayout) {
+    els.tvQuickLayout.addEventListener("change", e => selectLayout(e.target.value));
   }
 
   els.tvQuickNames.addEventListener("input", e => {
@@ -3667,6 +3474,7 @@
   els.claimNumInput.addEventListener("input", e => { state.claimNum = e.target.value; syncAll(); });
   els.guestNoteInput.addEventListener("input", e => { state.guestNote = e.target.value; syncAll(); });
   els.inkToneSelect.addEventListener("change", e => { state.inkTone = e.target.value; syncAll(); });
+  els.tvInkToneSelect.addEventListener("change", e => { state.inkTone = e.target.value; syncAll(); });
 
   document.getElementById("btnExportPackage").addEventListener("click", exportGuestPackage);
   els.importPackageInput.addEventListener("change", e => {
@@ -3709,7 +3517,6 @@
   els.btnTvDirectUploadPdf.addEventListener("click", uploadDirectPrintReadyPdf);
   els.btnUploadPngFallback.addEventListener("click", uploadPngCopyToDrive);
 
-  // Set Official FiSO Logo file path across Masthead, Top Bar, Layout 2 & Layout 4
   document.getElementById("topBarLogo").src = OFFICIAL_FISO_LOGO;
   document.getElementById("mastheadLogoImg").src = OFFICIAL_FISO_LOGO;
   document.getElementById("crestLogoImg").src = OFFICIAL_FISO_LOGO;
@@ -3727,4 +3534,4 @@
 </script>
 </body>
 </html>
-Analyzing
+Processed and analyzed in code
