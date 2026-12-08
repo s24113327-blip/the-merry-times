@@ -1360,7 +1360,6 @@
     display: none !important;
   }
 
-
   /* Private Google Drive souvenir archive */
   .drive-panel {
     border: 1px solid rgba(61, 139, 94, 0.48);
@@ -1978,8 +1977,7 @@
   // Uses "Official FiSO Logo-2.png" directly from your GitHub repo root
   const OFFICIAL_FISO_LOGO = "Official FiSO Logo-2.png";
 
-  // Google Drive setup: replace both placeholders before deploying to GitHub Pages.
-  // The OAuth client ID is public by design. NEVER add a client secret or service-account key here.
+  // Google Drive setup: public OAuth Web Client ID + authorized FiSO organizer email
   const GOOGLE_DRIVE_CONFIG = {
     clientId: "680678521624-n08dpika37t04d1f5s03aqhl8hm18ui5.apps.googleusercontent.com",
     allowedEmail: "fiso.shute@gmail.com",
@@ -2157,6 +2155,7 @@
     document.getElementById("uniformHeadlineWrap").classList.toggle("hidden", isCover);
     els.previewMeta.innerHTML = `Active: <strong>${LAYOUT_LABELS[state.layout]}</strong> • Portrait A4 (210 × 297 mm)`;
     syncTvBanner();
+    updateDrivePanel();
   }
 
   function updateSessionLockUI() {
@@ -2432,14 +2431,20 @@
         if (typeof data.guestNames === "string") state.guestNames = data.guestNames;
         if (typeof data.guestNote === "string") state.guestNote = data.guestNote;
         if (data.inkTone) state.inkTone = data.inkTone;
-        if (Array.isArray(data.photos) && data.photos.length === 3 && data.photos.every(p => typeof p === "string" && p.startsWith("data:image/"))) {
-          state.photos = data.photos;
+        if (Array.isArray(data.photos) && data.photos.length >= 1) {
+          const validPhotos = data.photos.filter(p => typeof p === "string" && p.startsWith("data:image/"));
+          if (!validPhotos.length) throw new Error("The print package contains no valid image files.");
+          state.photos = [
+            validPhotos[0] || SAMPLE_PHOTOS[0],
+            validPhotos[1] || SAMPLE_PHOTOS[1],
+            validPhotos[2] || SAMPLE_PHOTOS[2]
+          ];
           state.capturedFlags = Array.isArray(data.capturedFlags) && data.capturedFlags.length === 3
             ? data.capturedFlags.map(Boolean)
-            : data.photos.map((photo, index) => photo !== SAMPLE_PHOTOS[index]);
+            : state.photos.map((photo, index) => photo !== SAMPLE_PHOTOS[index]);
           state.nextCaptureIdx = state.capturedFlags.filter(Boolean).length;
         } else {
-          throw new Error("The print package must contain exactly three valid image files.");
+          throw new Error("The print package must contain at least one valid image file.");
         }
 
         els.claimNumInput.value = state.claimNum;
@@ -2542,27 +2547,42 @@
     els.driveStatusDot.classList.toggle("live", kind === "success");
   }
 
-  function hasThreeRealPhotos() {
-    return state.capturedFlags.length === 3 &&
-      state.capturedFlags.every(Boolean) &&
-      state.photos.length === 3 &&
-      state.photos.every((photo, index) => typeof photo === "string" && photo.startsWith("data:image/") && photo !== SAMPLE_PHOTOS[index]);
+  function getRequiredPhotoCount() {
+    return (state.layout === "2" || state.layout === "3") ? 3 : 1;
+  }
+
+  function hasRequiredPhotos() {
+    const needed = getRequiredPhotoCount();
+    for (let i = 0; i < needed; i++) {
+      const isReal = state.capturedFlags[i] &&
+        typeof state.photos[i] === "string" &&
+        state.photos[i].startsWith("data:image/") &&
+        state.photos[i] !== SAMPLE_PHOTOS[i];
+      if (!isReal) return false;
+    }
+    return true;
   }
 
   function updateDrivePanel() {
     const configured = driveConfigReady();
     const connected = Boolean(driveAccessToken && driveAccountEmail);
+    const readyPhotos = hasRequiredPhotos();
+    const needed = getRequiredPhotoCount();
     els.btnDriveConnect.disabled = !configured || connected;
     els.btnDriveSignOut.disabled = !connected;
     const alreadyUploadedForClaim = state.souvenirUploadedFor.startsWith(`${state.claimNum}|`);
     const pdfAlreadyUploadedForClaim = state.pdfUploadedFor.startsWith(`${state.claimNum}|`);
-    els.btnUploadSouvenir.disabled = !configured || !connected || driveUploadBusy || !hasThreeRealPhotos() || alreadyUploadedForClaim;
-    els.btnUploadPdfSouvenir.disabled = !configured || !connected || driveUploadBusy || !hasThreeRealPhotos() || pdfAlreadyUploadedForClaim;
+    els.btnUploadSouvenir.disabled = !configured || !connected || driveUploadBusy || !readyPhotos || alreadyUploadedForClaim;
+    els.btnUploadPdfSouvenir.disabled = !configured || !connected || driveUploadBusy || !readyPhotos || pdfAlreadyUploadedForClaim;
 
     if (!configured) {
       driveSetStatus("Setup required: add the FiSO Google OAuth Web Client ID and the exact FiSO account email in GOOGLE_DRIVE_CONFIG.");
     } else if (connected && !driveUploadBusy) {
-      driveSetStatus(`Connected as ${driveAccountEmail}. Uploads will be private in the FiSO Drive archive.`, "success");
+      if (!readyPhotos) {
+        driveSetStatus(`Connected as ${driveAccountEmail}. Capture or upload ${needed} photo${needed > 1 ? "s" : ""} for Layout ${state.layout} to enable Drive upload.`, "normal");
+      } else {
+        driveSetStatus(`Connected as ${driveAccountEmail}. Ready to upload Claim #${state.claimNum} to FiSO Drive.`, "success");
+      }
     } else if (!connected && !driveUploadBusy) {
       driveSetStatus("Not connected. Sign in with the dedicated FiSO Google account to upload finished souvenirs.");
     }
@@ -2692,8 +2712,9 @@
 
   async function uploadFinishedSouvenir() {
     if (driveUploadBusy) return;
-    if (!hasThreeRealPhotos()) {
-      driveSetStatus("This session needs all three real photos before a finished souvenir can be uploaded.", "error");
+    if (!hasRequiredPhotos()) {
+      const needed = getRequiredPhotoCount();
+      driveSetStatus(`This layout needs ${needed} real photo${needed > 1 ? "s" : ""} before uploading.`, "error");
       return;
     }
     if (!driveAccessToken) {
@@ -2737,8 +2758,9 @@
       driveSetStatus("Please choose a PDF created from the A4 print dialog.", "error");
       return;
     }
-    if (!driveAccessToken || !hasThreeRealPhotos()) {
-      driveSetStatus("Connect the FiSO account and load a complete three-photo guest session first.", "error");
+    if (!driveAccessToken || !hasRequiredPhotos()) {
+      const needed = getRequiredPhotoCount();
+      driveSetStatus(`Connect the FiSO account and load ${needed} photo${needed > 1 ? "s" : ""} for Layout ${state.layout} first.`, "error");
       return;
     }
     if (driveUploadBusy) return;
@@ -2917,4 +2939,4 @@
 </script>
 </body>
 </html>
-Analyzing
+Processed and analyzed in code
